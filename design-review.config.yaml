@@ -1,0 +1,61 @@
+# ─────────────────────────────────────────────────────────────
+# Design Review Agent — Configuration
+# ─────────────────────────────────────────────────────────────
+
+# Target repository to review
+targetRepo:
+  url: "https://github.com/your-org/your-app"
+  branch: main
+  provider: github          # github | azure-devops | local
+  include:
+    - "**/src/**/*.tsx"
+    - "**/src/**/*.ts"
+    - "**/src/**/*.jsx"
+    - "**/src/**/*.js"
+    - "**/src/**/*.css"
+    - "**/src/**/*.scss"
+    - "**/src/**/*.html"
+  exclude:
+    - "**/*.test.*"
+    - "**/*.spec.*"
+    - "**/__tests__/**"
+    - "**/__mocks__/**"
+    - "**/node_modules/**"
+    - "**/dist/**"
+
+# Design system source (separate repo or local path)
+designSystem:
+  repoUrl: "https://github.com/your-org/design-system"
+  branch: main
+  # localPath: "./path/to/local/design-system"   # alternative to repoUrl
+  tokenFiles:
+    - "tokens/**/*.json"
+    - "src/tokens/**/*.ts"
+  componentFiles:
+    - "src/components/**/*.tsx"
+    - "src/components/**/*.ts"
+
+# Storybook instance (optional)
+storybook:
+  url: "https://storybook.your-org.com"
+  # url: "http://localhost:6006"  # for local development
+
+# Supernova guidelines (optional)
+supernova:
+  guidelinesFile: "./supernova-guidelines.json"
+  # apiUrl: "https://api.supernova.io/v1/..."      # alternative: Supernova API
+  # apiToken: "your-supernova-token"
+
+# Accessibility validation
+accessibility:
+  level: AA                  # A | AA | AAA
+
+# AI configuration (powered by GitHub Copilot / GitHub Models)
+ai:
+  model: gpt-4o
+  # apiKey: "ghp_..."        # or set GITHUB_TOKEN env var (same token used for repo access)
+
+# Report output
+output:
+  format: markdown           # json | markdown | html
+  file: design-review-report.md

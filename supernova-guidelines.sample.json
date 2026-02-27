@@ -1,0 +1,51 @@
+[
+  {
+    "id": "sn-btn-01",
+    "title": "Use Button component for actions",
+    "category": "components",
+    "description": "All clickable actions should use the design system Button component, not native <button> or styled <div> elements.",
+    "doExamples": ["<Button variant=\"primary\" onClick={handleClick}>Submit</Button>"],
+    "dontExamples": ["<button class=\"custom-btn\">", "<div onClick="],
+    "rule": "<div[^>]*onClick"
+  },
+  {
+    "id": "sn-color-01",
+    "title": "Use semantic color tokens",
+    "category": "tokens",
+    "description": "Colors should always reference semantic design tokens (e.g. --color-primary) instead of raw hex or RGB values.",
+    "doExamples": ["color: var(--color-primary);"],
+    "dontExamples": ["color: #1a73e8;", "color: rgb(26, 115, 232);"]
+  },
+  {
+    "id": "sn-spacing-01",
+    "title": "Use spacing scale tokens",
+    "category": "tokens",
+    "description": "Margins and paddings should use the spacing scale tokens (--space-xs, --space-sm, --space-md, etc.) to maintain visual consistency.",
+    "doExamples": ["padding: var(--space-md);"],
+    "dontExamples": ["padding: 16px;", "margin: 24px;"]
+  },
+  {
+    "id": "sn-typo-01",
+    "title": "Use text style classes",
+    "category": "typography",
+    "description": "Typography must use the defined text style classes (e.g. .text-heading-lg) rather than custom font-size/weight combinations.",
+    "doExamples": ["className=\"text-heading-lg\""],
+    "dontExamples": ["font-size: 24px; font-weight: 700;"]
+  },
+  {
+    "id": "sn-icon-01",
+    "title": "Use Icon component from design system",
+    "category": "iconography",
+    "description": "Icons should be rendered via the design system's Icon component to ensure consistent sizing, color, and accessibility.",
+    "doExamples": ["<Icon name=\"search\" size=\"md\" />"],
+    "dontExamples": ["<svg", "<i class=\"fa-"]
+  },
+  {
+    "id": "sn-layout-01",
+    "title": "Use layout primitives",
+    "category": "layout",
+    "description": "Page layouts should use design system layout primitives (Stack, Grid, Container) rather than custom flex/grid CSS.",
+    "doExamples": ["<Stack direction=\"row\" gap=\"md\">"],
+    "dontExamples": ["display: flex; gap: 16px;"]
+  }
+]

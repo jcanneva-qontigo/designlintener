@@ -1,0 +1,63 @@
+# ─────────────────────────────────────────────────────────────
+# Design Review Agent — Configuration
+# ─────────────────────────────────────────────────────────────
+
+# Target repository to review
+targetRepo:
+  url: "https://dev.azure.com/SimCorpCloud/OrderManager/_git/OrderManagerCloud"
+  branch: main
+  provider: azure-devops    # github | azure-devops | local
+  include:
+    - "ui/src/**/*.tsx"
+    - "ui/src/**/*.ts"
+    - "ui/src/**/*.jsx"
+    - "ui/src/**/*.js"
+    - "ui/src/**/*.css"
+    - "ui/src/**/*.scss"
+    - "ui/src/**/*.html"
+  exclude:
+    - "**/*.test.*"
+    - "**/*.spec.*"
+    - "**/__tests__/**"
+    - "**/__mocks__/**"
+    - "**/node_modules/**"
+    - "**/dist/**"
+
+# Design system source (separate repo or local path)
+designSystem:
+  repoUrl: "https://dev.azure.com/SimCorpCloud/_git/SimComponent"
+  branch: main
+  # localPath: "./path/to/local/design-system"   # alternative to repoUrl
+  tokenFiles:
+    - "packages/tokens/**/*.json"
+    - "packages/tokens/**/*.ts"
+    - "packages/tokens/**/*.css"
+    - "packages/tokens/**/*.scss"
+  componentFiles:
+    - "packages/components/**/*.ts"
+    - "packages/components/**/*.js"
+
+# Storybook instance (optional)
+storybook:
+  url: "https://icy-moss-0fb990703.5.azurestaticapps.net/next"
+  # url: "http://localhost:6006"  # for local development
+
+# Supernova guidelines (optional)
+supernova:
+  guidelinesFile: "./supernova-guidelines.json"
+  # apiUrl: "https://api.supernova.io/v1/..."      # alternative: Supernova API
+  # apiToken: "your-supernova-token"
+
+# Accessibility validation
+accessibility:
+  level: AA                  # A | AA | AAA
+
+# AI configuration (powered by GitHub Copilot / GitHub Models)
+ai:
+  model: gpt-4o
+  # apiKey: "ghp_..."        # or set GITHUB_TOKEN env var (same token used for repo access)
+
+# Report output
+output:
+  format: markdown           # json | markdown | html
+  file: design-review-report.md
