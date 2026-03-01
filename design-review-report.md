@@ -2,153 +2,839 @@
 
 **Repository:** https://dev.azure.com/SimCorpCloud/OrderManager/_git/OrderManagerCloud
 **Branch:** main
-**Date:** 2026-02-27T05:35:09.905Z
+**Date:** 2026-03-01T09:26:57.620Z
 **Files analyzed:** 843
-**Duration:** 841.1s
+**Duration:** 651.9s
 
 ## Alignment Score: 🔴 0/100
 
 | Metric | Count |
 |--------|-------|
-| **Errors** | 24 |
-| **Warnings** | 166 |
-| **Info** | 2307 |
-| **Total** | 2497 |
+| **Errors** | 161 |
+| **Warnings** | 355 |
+| **Info** | 2341 |
+| **Total** | 2857 |
 
 ### Findings by Category
 
 | Category | Count |
 |----------|-------|
-| color | 1673 |
-| spacing | 669 |
-| component-usage | 62 |
-| accessibility | 59 |
-| design-token | 27 |
-| text-style | 7 |
+| color | 1685 |
+| spacing | 685 |
+| accessibility | 247 |
+| component-usage | 121 |
+| design-token | 107 |
+| text-style | 10 |
+| general | 2 |
 
-## 🔴 Errors (24)
-
-### accessibility — WCAG 2.1 AA 1.3.1
-**File:** `ui/src/app/action-center/action-center.component.html:10`
-**Issue:** The `aria-label` attribute on the div with role `tablist` is not descriptive enough. It should provide more context about the purpose of the tabs.
-**Suggestion:** Update the `aria-label` to something more descriptive, such as 'Action Center Tabs for Alerts, Actions, and Opportunities'.
-
-### accessibility — WCAG 2.1 AA 4.1.2
-**File:** `ui/src/app/action-center/action-center.component.html:19`
-**Issue:** The `role='tab'` elements are missing `aria-selected` attributes, which are required for proper accessibility of tab components.
-**Suggestion:** Add `aria-selected` attributes to the elements with `role='tab'` to indicate their selected state.
-
-### accessibility — WCAG 2.1 AA 4.1.2
-**File:** `ui/src/app/action-center/action-center.component.html:19`
-**Issue:** The `role='tab'` elements are missing `id` and `aria-controls` attributes, which are required for proper association with their respective tab panels.
-**Suggestion:** Add unique `id` attributes to each `role='tab'` element and corresponding `aria-controls` attributes to associate them with their respective tab panels.
-
-### accessibility — WCAG 2.1 AA 2.1.1
-**File:** `ui/src/app/action-center/action-center.component.html:19`
-**Issue:** The `role='tab'` elements are missing keyboard navigation support for accessibility. Users should be able to navigate between tabs using arrow keys.
-**Suggestion:** Implement keyboard navigation for the tabs using the arrow keys (e.g., left/right or up/down).
-
-### accessibility — WCAG 2.1 AA 1.3.1
-**File:** `ui/src/app/action-center/action-center.component.html:35`
-**Issue:** The `@if` directive is used to conditionally render content, but the resulting DOM structure may not be accessible if the active tab's content is not rendered or is removed from the DOM.
-**Suggestion:** Ensure that the content of the active tab is always present in the DOM and use `aria-hidden` to hide inactive content instead of removing it.
-
-### accessibility — WCAG 1.4.13
-**File:** `ui/src/app/action-center/change-request/assignment-requests/cell-renderer-assignment-control/cell-renderer-assignment-control.component.html:3`
-**Issue:** The 'tooltip' attribute is used but does not provide a mechanism for keyboard users to access the tooltip content.
-**Suggestion:** Ensure that the tooltip content is accessible via keyboard navigation, such as using ARIA roles or providing a focusable element.
-
-### accessibility — WCAG 1.4.13
-**File:** `ui/src/app/action-center/change-request/assignment-requests/cell-renderer-assignment-control/cell-renderer-assignment-control.component.html:12`
-**Issue:** The 'tooltip' attribute is used but does not provide a mechanism for keyboard users to access the tooltip content.
-**Suggestion:** Ensure that the tooltip content is accessible via keyboard navigation, such as using ARIA roles or providing a focusable element.
-
-### accessibility — WCAG 2.1.1
-**File:** `ui/src/app/action-center/change-request/change-request-grid/reject-modal/reject-modal.component.html:11`
-**Issue:** The button `<om-sc-button>` lacks a clear accessible name for screen readers.
-**Suggestion:** Ensure the button has an `aria-label` or `aria-labelledby` attribute to describe its purpose.
-
-### accessibility — WCAG 1.1.1
-**File:** `ui/src/app/action-center/change-request/change-request-grid/reject-modal/reject-modal.component.html:12`
-**Issue:** The icon `<om-sc-icon>` lacks an accessible name.
-**Suggestion:** Add an `aria-hidden='true'` attribute if the icon is decorative, or provide an `aria-label` if it conveys information.
-
-### accessibility — WCAG 2.1.1
-**File:** `ui/src/app/action-center/change-request/change-request-grid/request-handler/request-handler.component.html:1`
-**Issue:** The button `<om-sc-iconbutton>` lacks a clear accessible name for screen readers.
-**Suggestion:** Ensure the button has an `aria-label` or `aria-labelledby` attribute to describe its purpose.
-
-### accessibility — WCAG 2.1.1
-**File:** `ui/src/app/action-center/change-request/change-request-grid/request-handler/request-handler.component.html:10`
-**Issue:** The button `<om-sc-iconbutton>` lacks a clear accessible name for screen readers.
-**Suggestion:** Ensure the button has an `aria-label` or `aria-labelledby` attribute to describe its purpose.
-
-### accessibility — WCAG 2.1.1
-**File:** `ui/src/app/action-center/placement-rejection/execution-exceptions-grid/execution-exceptions-grid.component.html:2`
-**Issue:** The button `<om-sc-button>` lacks a clear accessible name for screen readers.
-**Suggestion:** Ensure the button has an `aria-label` or `aria-labelledby` attribute to describe its purpose.
-
-### accessibility — WCAG 2.1 AA 4.1.2
-**File:** `ui/src/app/action-center/placement-rejection/placement-rejection.component.html:14`
-**Issue:** The 'om-sc-button' component does not have an accessible name or label.
-**Suggestion:** Ensure the button has an accessible name by providing an 'aria-label' or meaningful text content.
-
-### accessibility — WCAG 2.1 AA 4.1.2
-**File:** `ui/src/app/action-center/placement-rejection/placement-rejection.component.html:30`
-**Issue:** The 'om-sc-button' component does not have an accessible name or label.
-**Suggestion:** Ensure the button has an accessible name by providing an 'aria-label' or meaningful text content.
-
-### accessibility — WCAG 2.1 AA - 4.1.2 Name, Role, Value
-**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregation-opportunities.component.html:3`
-**Issue:** The 'ag-grid-angular' component does not include ARIA attributes or roles for accessibility.
-**Suggestion:** Add appropriate ARIA roles and attributes to the 'ag-grid-angular' component to ensure it is accessible to screen readers. For example, use 'role="grid"' and ensure all interactive elements within the grid are keyboard-navigable.
-
-### accessibility — WCAG 2.1 AA - 2.5.1 Pointer Gestures
-**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregation-opportunities.component.html:3`
-**Issue:** The 'tooltipShowDelay' property is set to 0, which may cause tooltips to appear too quickly and disrupt users with motor impairments.
-**Suggestion:** Consider increasing the 'tooltipShowDelay' to a value that provides a better user experience, such as 500ms.
-
-### accessibility — WCAG 2.1 AA 4.1.2
-**File:** `ui/src/app/audit/audit.component.html:26`
-**Issue:** The <om-sc-date-picker> component does not have an accessible name or description for screen readers.
-**Suggestion:** Ensure that the label or aria-label is properly set for <om-sc-date-picker>.
-
-### accessibility — WCAG 2.1 AA 4.1.2
-**File:** `ui/src/app/audit/audit.component.html:34`
-**Issue:** The <om-sc-date-picker> component does not have an accessible name or description for screen readers.
-**Suggestion:** Ensure that the label or aria-label is properly set for <om-sc-date-picker>.
-
-### accessibility — WCAG 2.1 AA 4.1.2
-**File:** `ui/src/app/audit/audit.component.html:41`
-**Issue:** The <om-sc-select> component does not have an accessible name or description for screen readers.
-**Suggestion:** Ensure that the label or aria-label is properly set for <om-sc-select>.
-
-### accessibility — WCAG 2.1 AA 4.1.2
-**File:** `ui/src/app/audit/audit.component.html:48`
-**Issue:** The <om-sc-select> component does not have an accessible name or description for screen readers.
-**Suggestion:** Ensure that the label or aria-label is properly set for <om-sc-select>.
+## 🔴 Errors (161)
 
 ### accessibility — WCAG 2.1 AA 1.1.1
-**File:** `ui/src/app/main-blotter/download/main-blotter-download.component.html:1`
-**Issue:** The `aria-label` attribute is present, but the `tooltip` attribute is also used. This may cause redundancy for screen readers.
-**Suggestion:** Remove the `tooltip` attribute or ensure it does not duplicate the `aria-label` content.
+**File:** `ui/src/app/action-center/action-center.component.html:18`
+**Issue:** The 'aria-label' attribute on the div with role 'tab' is not descriptive enough for screen readers.
+**Suggestion:** Provide a more descriptive 'aria-label' or use 'aria-labelledby' to reference a visible label.
 
-### accessibility — WCAG 2.1 AA 2.4.7
-**File:** `ui/src/app/main-blotter/drag-preview-orders/drag-preview-blotter-order.component.html:2`
-**Issue:** The `cursor-grabbing` class may not provide sufficient visual indication for users relying on keyboard navigation.
-**Suggestion:** Ensure there is a focus indicator for keyboard users when interacting with draggable elements.
+### accessibility — WCAG 2.1 AA 2.1.1
+**File:** `ui/src/app/action-center/action-center.component.html:22`
+**Issue:** The 'tabindex="0"' on the div with role 'tab' may cause confusion for keyboard users if not properly managed.
+**Suggestion:** Ensure proper keyboard navigation and focus management for elements with role 'tab'.
 
-### accessibility — WCAG 2.1 AA 3.1.2
-**File:** `ui/src/app/main-blotter/main-blotter.component.html:5`
-**Issue:** The `overlayNoRowsTemplate` text 'No orders to display' is not localized.
-**Suggestion:** Use localization for the `overlayNoRowsTemplate` text to ensure accessibility for users in different languages.
+### color — WCAG 2.1 AA 1.4.3
+**File:** `ui/src/app/action-center/action-center.component.html:26`
+**Issue:** The class 'text-negative' may not meet color contrast requirements for text.
+**Suggestion:** Ensure the text color meets WCAG 2.1 AA contrast ratio of at least 4.5:1 against its background.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/action-center/action-center.component.html:28`
+**Issue:** The 'data-testid' attribute is not accessible to screen readers.
+**Suggestion:** Use 'aria-label' or 'aria-labelledby' for accessible labeling instead of 'data-testid'.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/action-center/action-center.component.html:40`
+**Issue:** The 'role="tab"' is used without an associated 'aria-controls' attribute.
+**Suggestion:** Add an 'aria-controls' attribute to reference the associated tab panel.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/action-center/action-center.component.html:50`
+**Issue:** The 'role="tab"' is used without an associated 'aria-selected' attribute.
+**Suggestion:** Add an 'aria-selected' attribute to indicate the selected state of the tab.
+
+### accessibility — WCAG 4.1.2
+**File:** `ui/src/app/action-center/change-request/assignment-requests/assignment-requests-toolbar/assignment-requests-toolbar.component.html:4`
+**Issue:** The button does not have a clear accessible name when 'disabled()' is true. This may cause issues for screen readers.
+**Suggestion:** Ensure the button has a clear accessible name or label even when disabled.
+
+### accessibility — WCAG 1.1.1
+**File:** `ui/src/app/action-center/change-request/assignment-requests/cell-renderer-assignment-control/cell-renderer-assignment-control.component.html:4`
+**Issue:** The 'tooltip' attribute is not a standard ARIA attribute. Consider using 'aria-label' or 'aria-describedby' for accessibility.
+**Suggestion:** Replace 'tooltip' with 'aria-label' or 'aria-describedby' to provide accessible descriptions.
+
+### accessibility — WCAG 1.1.1
+**File:** `ui/src/app/action-center/change-request/assignment-requests/cell-renderer-assignment-control/cell-renderer-assignment-control.component.html:11`
+**Issue:** The 'tooltip' attribute is not a standard ARIA attribute. Consider using 'aria-label' or 'aria-describedby' for accessibility.
+**Suggestion:** Replace 'tooltip' with 'aria-label' or 'aria-describedby' to provide accessible descriptions.
 
 ### accessibility — WCAG 2.1 AA 1.3.1
-**File:** `ui/src/app/main-blotter/main-blotter.component.html:5`
-**Issue:** The `ag-grid-angular` component does not have a `role` attribute explicitly defined.
-**Suggestion:** Add a `role` attribute (e.g., `role='grid'`) to ensure proper semantic structure for assistive technologies.
+**File:** `ui/src/app/action-center/change-request/change-request-grid/reject-modal/reject-modal.component.html:1`
+**Issue:** The modal component `om-sc-modal` does not have an accessible name or description.
+**Suggestion:** Ensure the modal has an accessible name using `aria-labelledby` or `aria-label` attributes.
 
-## 🟡 Warnings (166)
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/action-center/change-request/change-request-grid/reject-modal/reject-modal.component.html:8`
+**Issue:** The `om-sc-textarea-field` component does not have an associated label.
+**Suggestion:** Provide a label for the textarea using `aria-labelledby` or `aria-label`.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/action-center/placement-rejection/execution-exceptions-grid/execution-exceptions-grid.component.html:1`
+**Issue:** The `om-sc-button` component does not have a clear accessible name or description.
+**Suggestion:** Ensure the button has an accessible name using `aria-label` or visible text.
+
+### accessibility — WCAG 2.1.1 Keyboard
+**File:** `ui/src/app/action-center/placement-rejection/placement-rejection.component.html:23`
+**Issue:** The button element has both '(click)' and '(keyup)' events bound to the same handler, which may cause accessibility issues for keyboard users.
+**Suggestion:** Remove the '(keyup)' event binding if it is redundant or ensure it is necessary for accessibility.
+
+### accessibility — WCAG 2.1.1 Keyboard
+**File:** `ui/src/app/action-center/placement-rejection/placement-rejection.component.html:48`
+**Issue:** The button element has both '(click)' and '(keyup)' events bound to the same handler, which may cause accessibility issues for keyboard users.
+**Suggestion:** Remove the '(keyup)' event binding if it is redundant or ensure it is necessary for accessibility.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregate-controls/aggregate-controls.component.html:8`
+**Issue:** The button lacks a clear accessible name or description for screen readers.
+**Suggestion:** Ensure the button text or an aria-label provides a clear description of the button's purpose.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregate-controls/aggregate-controls.component.html:28`
+**Issue:** The 'om-sc-radio-input' components lack an explicit label association for screen readers.
+**Suggestion:** Ensure each radio input has an accessible label using 'aria-labelledby' or 'aria-label'.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregate-into-cell-renderer/aggregate-into-cell-renderer.component.html:2`
+**Issue:** The button lacks a clear accessible name or description for screen readers.
+**Suggestion:** Ensure the button text or an aria-label provides a clear description of the button's purpose.
+
+### accessibility — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregation-rules/aggregation-rules.component.html:24`
+**Issue:** The <om-sc-icon> component is used without an accessible label or alternative text.
+**Suggestion:** Add an aria-label or aria-labelledby attribute to the <om-sc-icon> component to ensure it is accessible.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregation-rules/aggregation-rules.component.html:54`
+**Issue:** The <om-sc-button> component does not have a clear accessible label or text for screen readers.
+**Suggestion:** Ensure the <om-sc-button> component has a descriptive label or aria-label attribute.
+
+### accessibility — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/cell-renderer-aggregate-selection/cell-renderer-aggregate-selection.component.html:2`
+**Issue:** The <om-sc-radiobutton> component does not have an accessible label or description.
+**Suggestion:** Add an aria-label, aria-labelledby, or a visible label to the <om-sc-radiobutton> component.
+
+### accessibility — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/cell-renderer-aggregate-selection/cell-renderer-aggregate-selection.component.html:7`
+**Issue:** The <om-sc-checkbox-input> component does not have an accessible label or description.
+**Suggestion:** Add an aria-label, aria-labelledby, or a visible label to the <om-sc-checkbox-input> component.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/create-block/create-block.component.html:3`
+**Issue:** The <om-sc-button> component does not have a clear accessible label or text for screen readers.
+**Suggestion:** Ensure the <om-sc-button> component has a descriptive label or aria-label attribute.
+
+### accessibility — WCAG 2.1 AA 1.4.13
+**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/work-into-menu-renderer/work-into-menu-renderer.component.html:2`
+**Issue:** The 'richTooltip' directive is used without a fallback for non-hover users or screen readers.
+**Suggestion:** Provide an accessible alternative for the tooltip content, such as an aria-describedby attribute pointing to a hidden element with the same content.
+
+### accessibility — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/audit/audit-modal-side-panel/audit-modal-side-panel.component.html:1`
+**Issue:** The 'om-sc-drawer' component lacks an accessible name or label.
+**Suggestion:** Ensure the 'om-sc-drawer' component has an accessible name using 'aria-label', 'aria-labelledby', or similar attributes.
+
+### accessibility — WCAG 2.1 AA 2.1.1
+**File:** `ui/src/app/audit/audit-modal-side-panel/audit-modal-side-panel.component.html:38`
+**Issue:** The 'om-sc-accordion' component may not provide sufficient keyboard accessibility.
+**Suggestion:** Ensure the 'om-sc-accordion' component supports keyboard navigation (e.g., arrow keys to navigate, Enter/Space to toggle).
+
+### accessibility — WCAG 2.1 AA - 1.3.1
+**File:** `ui/src/app/order-details/order-details.component.html:20`
+**Issue:** The heading level <h4> is used, but it may not follow a logical heading structure.
+**Suggestion:** Ensure that heading levels are used in a logical order (e.g., <h1>, <h2>, <h3>, etc.) to maintain proper document structure.
+
+### accessibility — WCAG 2.1 AA - 1.4.3
+**File:** `ui/src/app/order-details/order-details.component.html:35`
+**Issue:** The text content in <dt> and <dd> elements may not have sufficient color contrast.
+**Suggestion:** Ensure that the text color has a contrast ratio of at least 4.5:1 against its background.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/allocate-form/allocate-form-placement-information/allocate-form-placement-information.component.html:17`
+**Issue:** The 'om-sc-textfield' component has '[readonly]' and '[disabled]' attributes set to true, which may cause confusion for screen reader users.
+**Suggestion:** Consider using '[readonly]' or '[disabled]' but not both. Provide additional context for screen readers if necessary.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/allocate-form/allocate-form-placement-information/allocate-form-placement-information.component.html:24`
+**Issue:** The 'om-sc-select' component for 'Broker' has '[required]' set to true but does not include an ARIA attribute to indicate this requirement.
+**Suggestion:** Add 'aria-required="true"' to the 'om-sc-select' component.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/allocate-form/allocate-form.component.html:2`
+**Issue:** The modal component <om-sc-modal> lacks an accessible description or label for screen readers.
+**Suggestion:** Ensure the modal has an accessible label using aria-labelledby or aria-label attributes.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/allocate-form/allocate-form.component.html:6`
+**Issue:** The conditional rendering logic (@if) may result in inaccessible content for screen readers.
+**Suggestion:** Ensure that all conditional content is accessible and properly announced to screen readers.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/allocate-form/allocate-form.component.html:50`
+**Issue:** The <om-sc-tab-strip> component does not include ARIA roles or properties for tab navigation.
+**Suggestion:** Add ARIA roles such as 'tablist', 'tab', and 'tabpanel' to the <om-sc-tab-strip> component and its children.
+
+### design-token
+**File:** `ui/src/app/order-forms/allocate-form/equity/commission-details/equity-commission-details.component.html:2`
+**Issue:** The class 'gap-xs' is used, but it is unclear if it maps to a valid design token.
+**Suggestion:** Ensure 'gap-xs' is defined in the design tokens (e.g., --gap-xs).
+
+### color
+**File:** `ui/src/app/order-forms/allocate-form/equity/commission-details/equity-commission-details.component.html:5`
+**Issue:** The class 'interactive-negative30-color' is used, but it is unclear if it maps to a valid design token.
+**Suggestion:** Ensure 'interactive-negative30-color' is defined in the design tokens (e.g., --color-interactive-negative30).
+
+### color
+**File:** `ui/src/app/order-forms/allocate-form/equity/commission-details/equity-commission-details.component.html:8`
+**Issue:** The class 'interactive-warning30-color' is used, but it is unclear if it maps to a valid design token.
+**Suggestion:** Ensure 'interactive-warning30-color' is defined in the design tokens (e.g., --color-interactive-warning30).
+
+### accessibility — WCAG 4.1.2
+**File:** `ui/src/app/order-forms/allocate-form/equity/commission-details/equity-commission-details.component.html:11`
+**Issue:** The <om-sc-inline-notification> component is used with role='alert', but it is unclear if it provides sufficient context for screen readers.
+**Suggestion:** Ensure the <om-sc-inline-notification> component provides meaningful and descriptive text for screen readers.
+
+### accessibility — WCAG 1.3.1
+**File:** `ui/src/app/order-forms/allocate-form/equity/commission-details/equity-commission-details.component.html:22`
+**Issue:** The <om-sc-select> component is missing an aria-describedby attribute for error messages.
+**Suggestion:** Add an aria-describedby attribute to associate the error messages with the <om-sc-select> component.
+
+### accessibility — WCAG 1.3.1
+**File:** `ui/src/app/order-forms/allocate-form/equity/commission-details/equity-commission-details.component.html:36`
+**Issue:** The <om-sc-numberfield> component is missing an aria-describedby attribute for error messages.
+**Suggestion:** Add an aria-describedby attribute to associate the error messages with the <om-sc-numberfield> component.
+
+### accessibility — WCAG 1.1.1
+**File:** `ui/src/app/order-forms/allocate-form/equity/trade-details/equity-trade-details.component.html:3`
+**Issue:** The icon 'emergency_home' does not have an accessible label or alternative text.
+**Suggestion:** Add an 'aria-label' or 'aria-hidden' attribute to the 'om-sc-icon' component to ensure accessibility.
+
+### accessibility — WCAG 1.1.1
+**File:** `ui/src/app/order-forms/allocate-form/equity/trade-details/equity-trade-details.component.html:6`
+**Issue:** The icon 'warning' does not have an accessible label or alternative text.
+**Suggestion:** Add an 'aria-label' or 'aria-hidden' attribute to the 'om-sc-icon' component to ensure accessibility.
+
+### accessibility — WCAG 4.1.2
+**File:** `ui/src/app/order-forms/allocate-form/equity/trade-details/equity-trade-details.component.html:10`
+**Issue:** The 'role="alert"' attribute is used on the 'om-sc-inline-notification' component. Ensure that this component is dynamically updated to notify assistive technologies when new warnings are added.
+**Suggestion:** Ensure that the 'om-sc-inline-notification' component dynamically updates its content and triggers appropriate live region announcements.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/allocate-form/fx/fx-allocation-form.component.html:9`
+**Issue:** The 'om-sc-tab-strip' component is missing ARIA roles and properties to indicate its role as a tablist.
+**Suggestion:** Add appropriate ARIA roles such as 'role="tablist"', 'role="tab"', and 'role="tabpanel"' to the 'om-sc-tab-strip' component and its children.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/allocate-form/fx/fx-allocation-form.component.html:10`
+**Issue:** The 'div' element with class 'td-container' is missing a semantic role or ARIA attributes to convey its purpose.
+**Suggestion:** Add a semantic role or ARIA attributes to the 'div' element to improve accessibility.
+
+### design-token
+**File:** `ui/src/app/order-forms/allocate-form/fx/trade-details/fx-forward-trade-detail/fx-forward-trade-detail.html:6`
+**Issue:** The class 'gap-xs' is used, but it is unclear if it maps to a design token.
+**Suggestion:** Ensure 'gap-xs' is defined as a design token (e.g., '--gap-xs') in the design system and is being used correctly.
+
+### design-token
+**File:** `ui/src/app/order-forms/allocate-form/fx/trade-details/fx-forward-trade-detail/fx-forward-trade-detail.html:9`
+**Issue:** The class 'size-3' is used for the icon, but it is unclear if it maps to a design token.
+**Suggestion:** Ensure 'size-3' is defined as a design token (e.g., '--icon-size-3') in the design system and is being used correctly.
+
+### design-token
+**File:** `ui/src/app/order-forms/allocate-form/fx/trade-details/fx-forward-trade-detail/fx-forward-trade-detail.html:9`
+**Issue:** The class 'interactive-negative30-color' is used for the icon color, but it is unclear if it maps to a design token.
+**Suggestion:** Ensure 'interactive-negative30-color' is defined as a design token (e.g., '--color-interactive-negative30') in the design system and is being used correctly.
+
+### design-token
+**File:** `ui/src/app/order-forms/allocate-form/fx/trade-details/fx-forward-trade-detail/fx-forward-trade-detail.html:12`
+**Issue:** The class 'interactive-warning30-color' is used for the icon color, but it is unclear if it maps to a design token.
+**Suggestion:** Ensure 'interactive-warning30-color' is defined as a design token (e.g., '--color-interactive-warning30') in the design system and is being used correctly.
+
+### accessibility — WCAG 2.1 AA - 1.1.1 Non-text Content
+**File:** `ui/src/app/order-forms/allocate-form/fx/trade-details/fx-forward-trade-detail/fx-forward-trade-detail.html:6`
+**Issue:** The 'emergency_home' icon does not have an accessible label or alternative text.
+**Suggestion:** Add an 'aria-label' or 'title' attribute to the 'om-sc-icon' component to provide an accessible name for screen readers.
+
+### accessibility — WCAG 2.1 AA - 1.1.1 Non-text Content
+**File:** `ui/src/app/order-forms/allocate-form/fx/trade-details/fx-forward-trade-detail/fx-forward-trade-detail.html:12`
+**Issue:** The 'warning' icon does not have an accessible label or alternative text.
+**Suggestion:** Add an 'aria-label' or 'title' attribute to the 'om-sc-icon' component to provide an accessible name for screen readers.
+
+### design-token — Supernova Design Tokens
+**File:** `ui/src/app/order-forms/allocate-form/fx/trade-details/fx-swap-trade-detail/fx-swap-trade-detail.html:5`
+**Issue:** The class 'gap-xs' is used, but it is unclear if it maps to a valid design token.
+**Suggestion:** Ensure 'gap-xs' maps to a valid design token such as --gap-xs.
+
+### design-token — Supernova Design Tokens
+**File:** `ui/src/app/order-forms/allocate-form/fx/trade-details/fx-swap-trade-detail/fx-swap-trade-detail.html:6`
+**Issue:** The class 'size-3' is used, but it is unclear if it maps to a valid design token.
+**Suggestion:** Ensure 'size-3' maps to a valid design token such as --icon-size-3.
+
+### design-token — Supernova Design Tokens
+**File:** `ui/src/app/order-forms/allocate-form/fx/trade-details/fx-swap-trade-detail/fx-swap-trade-detail.html:6`
+**Issue:** The class 'interactive-negative30-color' is used, but it is unclear if it maps to a valid design token.
+**Suggestion:** Ensure 'interactive-negative30-color' maps to a valid design token such as --color-interactive-negative30.
+
+### design-token — Supernova Design Tokens
+**File:** `ui/src/app/order-forms/allocate-form/fx/trade-details/fx-swap-trade-detail/fx-swap-trade-detail.html:8`
+**Issue:** The class 'interactive-warning30-color' is used, but it is unclear if it maps to a valid design token.
+**Suggestion:** Ensure 'interactive-warning30-color' maps to a valid design token such as --color-interactive-warning30.
+
+### accessibility — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/order-forms/allocate-form/fx/trade-details/fx-swap-trade-detail/fx-swap-trade-detail.html:6`
+**Issue:** The icon <om-sc-icon> with class 'interactive-negative30-color' does not have an accessible label or alternative text.
+**Suggestion:** Add an aria-label or aria-hidden attribute to the icon to ensure accessibility.
+
+### accessibility — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/order-forms/allocate-form/fx/trade-details/fx-swap-trade-detail/fx-swap-trade-detail.html:8`
+**Issue:** The icon <om-sc-icon> with class 'interactive-warning30-color' does not have an accessible label or alternative text.
+**Suggestion:** Add an aria-label or aria-hidden attribute to the icon to ensure accessibility.
+
+### accessibility — WCAG 2.1 AA - 4.1.2 (Name, Role, Value)
+**File:** `ui/src/app/order-forms/allocate-form/repo/repo-allocation-form.component.html:14`
+**Issue:** The tab component 'om-sc-tab-strip' does not have ARIA roles or properties to indicate its role as a tablist.
+**Suggestion:** Add appropriate ARIA roles (e.g., role='tablist', role='tab', role='tabpanel') and properties (e.g., aria-selected, aria-controls) to the tab component and its children.
+
+### accessibility — WCAG 2.1 AA - 1.3.1 (Info and Relationships)
+**File:** `ui/src/app/order-forms/allocate-form/repo/repo-allocation-form.component.html:20`
+**Issue:** The 'om-repo-trade-details' component does not have a clear indication of whether it provides accessible labels or roles for its content.
+**Suggestion:** Verify that 'om-repo-trade-details' includes accessible labels and roles for its content. If not, add them.
+
+### accessibility — WCAG 2.1 AA - 1.3.1 (Info and Relationships)
+**File:** `ui/src/app/order-forms/allocate-form/repo/repo-allocation-form.component.html:26`
+**Issue:** The 'om-collateral-details' component does not have a clear indication of whether it provides accessible labels or roles for its content.
+**Suggestion:** Verify that 'om-collateral-details' includes accessible labels and roles for its content. If not, add them.
+
+### accessibility — WCAG 2.1 AA - 1.3.1 (Info and Relationships)
+**File:** `ui/src/app/order-forms/allocate-form/repo/repo-allocation-form.component.html:32`
+**Issue:** The 'om-allocate-form-placement-information' component does not have a clear indication of whether it provides accessible labels or roles for its content.
+**Suggestion:** Verify that 'om-allocate-form-placement-information' includes accessible labels and roles for its content. If not, add them.
+
+### accessibility — WCAG 2.1 AA - 1.3.1 (Info and Relationships)
+**File:** `ui/src/app/order-forms/allocate-form/repo/repo-allocation-form.component.html:38`
+**Issue:** The 'om-trade-times' component does not have a clear indication of whether it provides accessible labels or roles for its content.
+**Suggestion:** Verify that 'om-trade-times' includes accessible labels and roles for its content. If not, add them.
+
+### accessibility — WCAG 2.1 AA - 1.3.1 (Info and Relationships)
+**File:** `ui/src/app/order-forms/allocate-form/repo/repo-allocation-form.component.html:42`
+**Issue:** The 'om-repo-competing-bids' component does not have a clear indication of whether it provides accessible labels or roles for its content.
+**Suggestion:** Verify that 'om-repo-competing-bids' includes accessible labels and roles for its content. If not, add them.
+
+### accessibility — WCAG 2.1 AA - 1.3.1 (Info and Relationships)
+**File:** `ui/src/app/order-forms/allocate-form/repo/repo-allocation-form.component.html:48`
+**Issue:** The 'om-portfolio-breakdown-form' component does not have a clear indication of whether it provides accessible labels or roles for its content.
+**Suggestion:** Verify that 'om-portfolio-breakdown-form' includes accessible labels and roles for its content. If not, add them.
+
+### accessibility — WCAG 2.1 AA - 1.3.1 (Info and Relationships)
+**File:** `ui/src/app/order-forms/allocate-form/repo/repo-allocation-form.component.html:54`
+**Issue:** The 'om-regulatory' component does not have a clear indication of whether it provides accessible labels or roles for its content.
+**Suggestion:** Verify that 'om-regulatory' includes accessible labels and roles for its content. If not, add them.
+
+### accessibility — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/order-forms/allocate-form/repo/repo-multi-edit-allocate-form/multi-edit-trade-details/multi-edit-trade-details.component.html:1`
+**Issue:** The 'om-sc-accordion' component does not have an accessible name or description for screen readers.
+**Suggestion:** Ensure the 'om-sc-accordion' component has an accessible name using 'aria-label' or 'aria-labelledby'.
+
+### accessibility — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/order-forms/allocate-form/repo/repo-multi-edit-allocate-form/multi-edit-trade-details/multi-edit-trade-details.component.html:12`
+**Issue:** The 'om-sc-date-picker' component does not have an accessible name or description for screen readers.
+**Suggestion:** Ensure the 'om-sc-date-picker' component has an accessible name using 'aria-label' or 'aria-labelledby'.
+
+### accessibility — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/order-forms/allocate-form/repo/repo-multi-edit-allocate-form/multi-edit-trade-details/multi-edit-trade-details.component.html:28`
+**Issue:** The 'om-sc-numberfield' component does not have an accessible name or description for screen readers.
+**Suggestion:** Ensure the 'om-sc-numberfield' component has an accessible name using 'aria-label' or 'aria-labelledby'.
+
+### accessibility — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/order-forms/allocate-form/repo/repo-multi-edit-allocate-form/multi-edit-trade-details/multi-edit-trade-details.component.html:47`
+**Issue:** The 'om-sc-textarea-field' component does not have an accessible name or description for screen readers.
+**Suggestion:** Ensure the 'om-sc-textarea-field' component has an accessible name using 'aria-label' or 'aria-labelledby'.
+
+### accessibility — WCAG 2.1 AA - 1.3.1 Info and Relationships
+**File:** `ui/src/app/order-forms/allocate-form/shared/comments/comments.component.html:2`
+**Issue:** The 'Comments' label is not associated with a semantic heading tag, which may impact screen reader navigation.
+**Suggestion:** Wrap the 'Comments' label in a semantic heading tag (e.g., <h2>) to improve accessibility and screen reader navigation.
+
+### accessibility — WCAG 2.1 AA - 4.1.2 Name, Role, Value
+**File:** `ui/src/app/order-forms/allocate-form/shared/comments/comments.component.html:2`
+**Issue:** The badge indicating an invalid form state does not have an accessible name or description.
+**Suggestion:** Add an 'aria-label' or 'aria-describedby' attribute to the 'om-sc-badge' to provide an accessible name or description for screen readers.
+
+### design-token — WCAG 2.1 AA 1.4.3
+**File:** `ui/src/app/order-forms/allocate-form/shared/placement-information/placement-information.component.html:5`
+**Issue:** The class 'interactive-negative30-color' is used for the icon, but it does not match any defined design tokens.
+**Suggestion:** Replace 'interactive-negative30-color' with a valid design token from the design system.
+
+### design-token — WCAG 2.1 AA 1.4.3
+**File:** `ui/src/app/order-forms/allocate-form/shared/placement-information/placement-information.component.html:8`
+**Issue:** The class 'interactive-warning30-color' is used for the icon, but it does not match any defined design tokens.
+**Suggestion:** Replace 'interactive-warning30-color' with a valid design token from the design system.
+
+### accessibility — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/order-forms/allocate-form/shared/placement-information/placement-information.component.html:5`
+**Issue:** The 'emergency_home' icon lacks an accessible label or description.
+**Suggestion:** Add an 'aria-label' or 'aria-labelledby' attribute to the 'om-sc-icon' component to provide a meaningful description.
+
+### accessibility — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/order-forms/allocate-form/shared/placement-information/placement-information.component.html:8`
+**Issue:** The 'warning' icon lacks an accessible label or description.
+**Suggestion:** Add an 'aria-label' or 'aria-labelledby' attribute to the 'om-sc-icon' component to provide a meaningful description.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/allocate-form/shared/placement-information/placement-information.component.html:13`
+**Issue:** The 'om-sc-inline-notification' component contains a list, but the list items are not properly labeled for screen readers.
+**Suggestion:** Ensure the <ul> and <li> elements within the 'om-sc-inline-notification' component are accessible by providing appropriate ARIA roles or labels.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/allocate-form/shared/placement-information/placement-information.component.html:23`
+**Issue:** The 'om-sc-textfield' component with label 'Routed to' is marked as 'readonly' and 'disabled', but it may not be clear to screen readers why it is disabled.
+**Suggestion:** Add an 'aria-describedby' attribute to explain why the field is disabled or provide additional context for screen readers.
+
+### accessibility — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/order-forms/allocate-form/shared/placement-information/placement-information.component.html:30`
+**Issue:** The 'om-sc-select-tree' component with label 'Routed to' does not have a clear accessible name or description for screen readers.
+**Suggestion:** Ensure the 'om-sc-select-tree' component has an 'aria-label' or 'aria-labelledby' attribute to provide a meaningful description.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/allocate-form/shared/placement-information/placement-information.component.html:38`
+**Issue:** The 'om-sc-textfield' component with label 'Broker' is marked as 'disabled', but it may not be clear to screen readers why it is disabled.
+**Suggestion:** Add an 'aria-describedby' attribute to explain why the field is disabled or provide additional context for screen readers.
+
+### accessibility — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/order-forms/allocate-form/shared/placement-information/placement-information.component.html:45`
+**Issue:** The 'om-sc-select-tree' component with label 'Broker' does not have a clear accessible name or description for screen readers.
+**Suggestion:** Ensure the 'om-sc-select-tree' component has an 'aria-label' or 'aria-labelledby' attribute to provide a meaningful description.
+
+### design-token
+**File:** `ui/src/app/order-forms/amend-allocations-form/amend-allocations-form-placement-information/amend-allocations-form-placement-information.component.html:2`
+**Issue:** The class 'position-relative' is used, but it is unclear if it aligns with the design system's spacing or positioning tokens.
+**Suggestion:** Replace 'position-relative' with a design system token or utility class if available.
+
+### design-token
+**File:** `ui/src/app/order-forms/amend-allocations-form/amend-allocations-form-placement-information/amend-allocations-form-placement-information.component.html:7`
+**Issue:** The class 'grid-container gap-xl' uses 'gap-xl', but it is unclear if this aligns with the design system's spacing tokens.
+**Suggestion:** Ensure 'gap-xl' is a valid design system token or replace it with an appropriate token like '--gap-xl'.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/amend-allocations-form/amend-allocations-form-placement-information/amend-allocations-form-placement-information.component.html:8`
+**Issue:** The 'om-sc-select' component for 'Trading platform' does not have an associated accessible label or description for screen readers.
+**Suggestion:** Ensure the 'label' property is correctly associated with the input element and is accessible to screen readers.
+
+### accessibility — WCAG 2.1 AA 3.3.1
+**File:** `ui/src/app/order-forms/amend-allocations-form/amend-allocations-form-placement-information/amend-allocations-form-placement-information.component.html:20`
+**Issue:** The 'om-sc-select' component for 'Broker' does not have an accessible error message for the 'Required' feedback.
+**Suggestion:** Ensure the error message is programmatically associated with the input field using 'aria-describedby' or similar attributes.
+
+### design-token
+**File:** `ui/src/app/order-forms/amend-allocations-form/amend-allocations-form-placement-information/amend-allocations-form-placement-information.component.html:37`
+**Issue:** The class 'grid-container gap-x1 margin-top-m' uses 'gap-x1' and 'margin-top-m', but it is unclear if these align with the design system's spacing tokens.
+**Suggestion:** Ensure 'gap-x1' and 'margin-top-m' are valid design system tokens or replace them with appropriate tokens like '--gap-xl' or '--margin-m'.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/amend-allocations-form/amend-allocations-form.component.html:3`
+**Issue:** The modal label is not associated with the modal dialog for accessibility.
+**Suggestion:** Use 'aria-labelledby' on the modal element and reference the ID of the label element to ensure proper accessibility.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/amend-allocations-form/amend-allocations-form.component.html:10`
+**Issue:** The 'om-trades-grid' component does not have an accessible name or description.
+**Suggestion:** Ensure the component has an accessible name using 'aria-label' or 'aria-labelledby'.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/amend-allocations-form/amend-allocations-form.component.html:15`
+**Issue:** The 'om-repo-multi-edit-allocate-form' component does not have an accessible name or description.
+**Suggestion:** Ensure the component has an accessible name using 'aria-label' or 'aria-labelledby'.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/amend-allocations-form/amend-allocations-form.component.html:24`
+**Issue:** The 'om-sc-tab-strip' component does not have an accessible name or description.
+**Suggestion:** Ensure the component has an accessible name using 'aria-label' or 'aria-labelledby'.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/amend-allocations-form/amend-allocations-form.component.html:34`
+**Issue:** The 'om-repo-trade-details' component does not have an accessible name or description.
+**Suggestion:** Ensure the component has an accessible name using 'aria-label' or 'aria-labelledby'.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/amend-allocations-form/amend-allocations-form.component.html:38`
+**Issue:** The 'om-collateral-details' component does not have an accessible name or description.
+**Suggestion:** Ensure the component has an accessible name using 'aria-label' or 'aria-labelledby'.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/amend-allocations-form/amend-allocations-form.component.html:43`
+**Issue:** The 'om-amend-allocations-form-placement-information' component does not have an accessible name or description.
+**Suggestion:** Ensure the component has an accessible name using 'aria-label' or 'aria-labelledby'.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/amend-allocations-form/amend-allocations-form.component.html:48`
+**Issue:** The 'om-trade-times' component does not have an accessible name or description.
+**Suggestion:** Ensure the component has an accessible name using 'aria-label' or 'aria-labelledby'.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/amend-allocations-form/amend-allocations-form.component.html:51`
+**Issue:** The 'om-repo-competing-bids' component does not have an accessible name or description.
+**Suggestion:** Ensure the component has an accessible name using 'aria-label' or 'aria-labelledby'.
+
+### accessibility — WCAG 2.1 SC 4.1.2
+**File:** `ui/src/app/order-forms/assign-order-form/assign-order-form.component.html:43`
+**Issue:** The <om-sc-select-field> component lacks an accessible name or description for screen readers.
+**Suggestion:** Ensure the <om-sc-select-field> component has an accessible label or aria-label.
+
+### accessibility — WCAG 2.1 SC 1.3.1
+**File:** `ui/src/app/order-forms/assign-order-form/assign-order-form.component.html:26`
+**Issue:** The <om-sc-radio-input> components lack proper grouping for related radio buttons.
+**Suggestion:** Wrap the radio buttons in a <fieldset> with a <legend> to provide context for screen readers.
+
+### design-token — Supernova-guideline
+**File:** `ui/src/app/order-forms/capture-form-placement-information/capture-form-placement-information.component.html:3`
+**Issue:** The class 'interactive-negative30-color' does not match any defined design tokens for color.
+**Suggestion:** Replace 'interactive-negative30-color' with a valid design token from the design system.
+
+### design-token — Supernova-guideline
+**File:** `ui/src/app/order-forms/capture-form-placement-information/capture-form-placement-information.component.html:3`
+**Issue:** The class 'size-3' does not match any defined design tokens for icon size.
+**Suggestion:** Replace 'size-3' with a valid design token such as '--icon-size-3'.
+
+### accessibility — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/order-forms/capture-form-placement-information/capture-form-placement-information.component.html:3`
+**Issue:** The icon 'emergency_home' lacks an accessible label or description.
+**Suggestion:** Add an 'aria-label' or 'aria-hidden' attribute to the icon to improve accessibility.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/capture-form-placement-information/capture-form-placement-information.component.html:17`
+**Issue:** The <om-sc-select> component for 'Trading platform' does not have an associated label element.
+**Suggestion:** Ensure the 'label' attribute is correctly associated with the input element for accessibility.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/capture-form-placement-information/capture-form-placement-information.component.html:30`
+**Issue:** The <om-sc-select> component for 'Broker' does not have an associated label element.
+**Suggestion:** Ensure the 'label' attribute is correctly associated with the input element for accessibility.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/capture-form-placement-information/capture-form-placement-information.component.html:43`
+**Issue:** The <om-sc-select> component for 'Counterparty' does not have an associated label element.
+**Suggestion:** Ensure the 'label' attribute is correctly associated with the input element for accessibility.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/change-desk-form/change-desk-form.component.html:22`
+**Issue:** The 'om-sc-select-tree' component does not have an accessible name or label.
+**Suggestion:** Add an aria-label or aria-labelledby attribute to the 'om-sc-select-tree' component to ensure it is accessible.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/change-desk-form/change-desk-form.component.html:30`
+**Issue:** The 'om-sc-button' with the text 'Cancel' does not have a clear accessible name.
+**Suggestion:** Ensure the button has an aria-label or aria-labelledby attribute to provide a clear accessible name.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/change-desk-form/change-desk-form.component.html:34`
+**Issue:** The 'om-sc-button' with the text 'Move Orders' does not have a clear accessible name.
+**Suggestion:** Ensure the button has an aria-label or aria-labelledby attribute to provide a clear accessible name.
+
+### accessibility — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/order-forms/competing-bids/competing-bids.component.html:8`
+**Issue:** The 'emergency_home' icon lacks an accessible label or description, which may cause issues for screen reader users.
+**Suggestion:** Add an 'aria-label' or 'aria-hidden' attribute to the icon to improve accessibility.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/competing-bids/competing-bids.component.html:20`
+**Issue:** The inline notification does not have a clear accessible description for screen readers.
+**Suggestion:** Ensure the notification has an appropriate 'aria-live' attribute and a descriptive text for screen readers.
+
+### accessibility — WCAG 2.1 AA 2.1.1
+**File:** `ui/src/app/order-forms/competing-bids/competing-bids.component.html:63`
+**Issue:** The 'Remove Selection' button does not have a keyboard-specific event handler. Relying on 'onKeyUp' may not be sufficient for accessibility.
+**Suggestion:** Use 'keydown' or 'keypress' events to ensure better keyboard accessibility.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/competing-bids/competing-bids.component.html:63`
+**Issue:** The 'Remove Selection' button does not have a clear accessible label or description for screen readers.
+**Suggestion:** Ensure the button has an appropriate 'aria-label' or 'aria-labelledby' attribute.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/competing-bids/competing-bids.component.html:68`
+**Issue:** The 'Add Quote' button does not have a clear accessible label or description for screen readers.
+**Suggestion:** Ensure the button has an appropriate 'aria-label' or 'aria-labelledby' attribute.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/fx-capture-form/fx-capture-form.component.html:2`
+**Issue:** The <span> element used for the modal label does not have an associated ARIA role or semantic heading.
+**Suggestion:** Use a semantic heading (e.g., <h1>, <h2>) or add an ARIA role (e.g., role='heading') to improve accessibility.
+
+### accessibility — WCAG 2.1 AA 3.2.2
+**File:** `ui/src/app/order-forms/fx-capture-form/fx-capture-form.component.html:9`
+**Issue:** The <form> element is missing a submit button, which is required for accessibility and usability.
+**Suggestion:** Add a submit button to the form to ensure it can be submitted by keyboard and assistive technologies.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/fx-capture-form/fx-capture-form.component.html:10`
+**Issue:** The <om-sc-tab-strip> component does not specify ARIA roles or properties for tabs, which may hinder screen reader navigation.
+**Suggestion:** Ensure <om-sc-tab-strip> includes appropriate ARIA roles (e.g., role='tablist', role='tab') and properties (e.g., aria-selected).
+
+### accessibility — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/order-forms/instrument-agnostic-regulatory/regulatory.component.html:9`
+**Issue:** Checkbox inputs lack explicit labels for screen readers.
+**Suggestion:** Ensure that the 'om-sc-checkbox-input' component supports and includes accessible labels (e.g., using 'aria-label' or 'aria-labelledby').
+
+### accessibility — WCAG 2.1 AA 2.4.7
+**File:** `ui/src/app/order-forms/instrument-agnostic-regulatory/regulatory.component.html:9`
+**Issue:** Checkbox inputs do not have a clear focus indicator.
+**Suggestion:** Ensure that the 'om-sc-checkbox-input' component provides a visible focus indicator when navigated to via keyboard.
+
+### accessibility — WCAG 2.1 AA 3.3.1
+**File:** `ui/src/app/order-forms/instrument-agnostic-regulatory/regulatory.component.html:37`
+**Issue:** The 'om-sc-text-field' component lacks an accessible error message for invalid input.
+**Suggestion:** Ensure that the 'om-sc-text-field' component provides an accessible error message (e.g., using 'aria-describedby' or similar).
+
+### accessibility — WCAG 2.1 1.1.1
+**File:** `ui/src/app/order-forms/irs-capture-form/irs-capture-form.component.html:2`
+**Issue:** The modal lacks an accessible name or description for screen readers.
+**Suggestion:** Ensure the modal has an accessible name using 'aria-labelledby' or 'aria-label' attributes.
+
+### accessibility — WCAG 2.1 1.3.1
+**File:** `ui/src/app/order-forms/irs-capture-form/irs-capture-form.component.html:20`
+**Issue:** The form element is missing an accessible name.
+**Suggestion:** Add an 'aria-labelledby' or 'aria-label' attribute to the form element to provide an accessible name.
+
+### accessibility — WCAG 2.1 4.1.2
+**File:** `ui/src/app/order-forms/irs-capture-form/irs-capture-form.component.html:50`
+**Issue:** The 'Order Not Found' message is not associated with an ARIA role or landmark.
+**Suggestion:** Wrap the message in an element with a role (e.g., 'alert' or 'status') to ensure it is announced by screen readers.
+
+### design-token — N/A
+**File:** `ui/src/app/order-forms/irs-capture-form/trade-details/irs-trade-details.component.html:2`
+**Issue:** The 'gap-xs' class is used, but it is unclear if it maps to a design token.
+**Suggestion:** Ensure 'gap-xs' is defined as a design token (e.g., --gap-xs) and is used consistently across the application.
+
+### design-token — N/A
+**File:** `ui/src/app/order-forms/irs-capture-form/trade-details/irs-trade-details.component.html:8`
+**Issue:** The 'gap-xl' class is used, but it is unclear if it maps to a design token.
+**Suggestion:** Ensure 'gap-xl' is defined as a design token (e.g., --gap-xl) and is used consistently across the application.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/irs-capture-form/trade-details/irs-trade-details.component.html:12`
+**Issue:** The 'Trade Date' date picker field is missing an associated accessible name.
+**Suggestion:** Ensure the 'label' attribute is correctly associated with the input field using 'for' and 'id' attributes or use aria-labelledby.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/irs-capture-form/trade-details/irs-trade-details.component.html:16`
+**Issue:** The 'Settlement Date' date picker field is missing an associated accessible name.
+**Suggestion:** Ensure the 'label' attribute is correctly associated with the input field using 'for' and 'id' attributes or use aria-labelledby.
+
+### color — WCAG 2.1 AA 1.4.3
+**File:** `ui/src/app/order-forms/irs-capture-form/trade-details/irs-trade-details.component.html:2`
+**Issue:** The 'interactive-negative30-color' class is used, but it is unclear if it meets WCAG 2.1 AA contrast requirements.
+**Suggestion:** Verify that the color contrast ratio of 'interactive-negative30-color' meets the minimum contrast ratio of 4.5:1 for text or 3:1 for UI components.
+
+### accessibility — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/order-forms/orders-grid/orders-grid.component.html:15`
+**Issue:** The `ag-grid-angular` component lacks an accessible name or description for screen readers.
+**Suggestion:** Ensure the grid has an appropriate `aria-label` or `aria-labelledby` attribute to describe its purpose.
+
+### design-token — N/A
+**File:** `ui/src/app/order-forms/place-form/components/instrument-agnostic-trade-details-form/instrument-agnostic-trade-details-form.component.html:2`
+**Issue:** The 'gap-m' class is used, but it is unclear if it maps to a design token.
+**Suggestion:** Ensure 'gap-m' maps to a design token such as '--gap-m' from the design system.
+
+### design-token — N/A
+**File:** `ui/src/app/order-forms/place-form/components/instrument-agnostic-trade-details-form/instrument-agnostic-trade-details-form.component.html:5`
+**Issue:** The 'interactive-negative30-color' class is used, but it is unclear if it maps to a design token.
+**Suggestion:** Ensure 'interactive-negative30-color' maps to a design token such as '--color-interactive-negative30' from the design system.
+
+### design-token — N/A
+**File:** `ui/src/app/order-forms/place-form/components/instrument-agnostic-trade-details-form/instrument-agnostic-trade-details-form.component.html:7`
+**Issue:** The 'interactive-warning30-color' class is used, but it is unclear if it maps to a design token.
+**Suggestion:** Ensure 'interactive-warning30-color' maps to a design token such as '--color-interactive-warning30' from the design system.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/place-form/components/instrument-agnostic-trade-details-form/instrument-agnostic-trade-details-form.component.html:1`
+**Issue:** The 'om-sc-accordion' component does not have an accessible name or ARIA attributes to indicate its state.
+**Suggestion:** Add ARIA attributes such as 'aria-expanded' and 'aria-controls' to improve accessibility.
+
+### accessibility — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/order-forms/place-form/components/instrument-agnostic-trade-details-form/instrument-agnostic-trade-details-form.component.html:5`
+**Issue:** The 'emergency_home' icon does not have an accessible label or alternative text.
+**Suggestion:** Add an 'aria-label' or 'aria-hidden="true"' attribute to the icon to ensure accessibility.
+
+### accessibility — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/order-forms/place-form/components/instrument-agnostic-trade-details-form/instrument-agnostic-trade-details-form.component.html:7`
+**Issue:** The 'warning' icon does not have an accessible label or alternative text.
+**Suggestion:** Add an 'aria-label' or 'aria-hidden="true"' attribute to the icon to ensure accessibility.
+
+### component-usage — N/A
+**File:** `ui/src/app/order-forms/place-form/components/place-form-order-details-grid/place-form-order-details-grid.component.html:3`
+**Issue:** The attribute 'omMenuItems' is not a valid property of the 'ag-grid-angular' component.
+**Suggestion:** Verify if 'omMenuItems' is a custom directive or remove it if not required.
+
+### component-usage — N/A
+**File:** `ui/src/app/order-forms/place-form/components/place-form-order-details-grid/place-form-order-details-grid.component.html:4`
+**Issue:** The attribute 'omCopyMenuItem' is not a valid property of the 'ag-grid-angular' component.
+**Suggestion:** Verify if 'omCopyMenuItem' is a custom directive or remove it if not required.
+
+### component-usage — Supernova-guideline
+**File:** `ui/src/app/order-forms/place-form/components/place-form-placement-time/place-form-placement-time.component.html:1`
+**Issue:** The component 'om-sc-accordion' is used with the '[alternative]' input, but it is unclear if this is a valid property according to the design system.
+**Suggestion:** Verify if the '[alternative]' input is part of the design system specification for 'om-sc-accordion'. If not, remove or replace it.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/place-form/components/place-form-placement-time/place-form-placement-time.component.html:6`
+**Issue:** The 'span' element with the 'slot="label"' attribute does not have a clear accessible name.
+**Suggestion:** Ensure the 'span' element has a clear accessible name by using ARIA attributes or ensuring the text content is descriptive.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/place-form/components/place-form-placement-time/place-form-placement-time.component.html:20`
+**Issue:** The 'om-sc-toggleswitch' component does not have an accessible name or description for screen readers.
+**Suggestion:** Ensure the 'label' attribute is properly localized and descriptive for screen readers.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/place-form/components/place-form-placement-time/place-form-placement-time.component.html:26`
+**Issue:** The 'om-sc-date-picker-field' component does not have a clear accessible name or description.
+**Suggestion:** Ensure the 'label' attribute is properly localized and descriptive for screen readers.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/place-form/components/place-form-placement-time/place-form-placement-time.component.html:33`
+**Issue:** The 'om-sc-textfield' component does not have a clear accessible name or description.
+**Suggestion:** Ensure the 'label' attribute is properly localized and descriptive for screen readers.
+
+### accessibility — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/order-forms/place-form/components/place-form-trade-details/place-form-trade-details.component.html:3`
+**Issue:** The badge indicating invalid trade details is not accessible to screen readers.
+**Suggestion:** Add an appropriate 'aria-label' or 'aria-describedby' attribute to the badge to provide context for screen readers.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/place-form/components/place-form-trade-details/place-form-trade-details.component.html:10`
+**Issue:** The 'om-sc-inline-notification' component does not have an accessible name or description for screen readers.
+**Suggestion:** Ensure the notification has an 'aria-label' or 'aria-describedby' attribute to provide context for screen readers.
+
+### accessibility — WCAG 2.1 AA 3.3.1
+**File:** `ui/src/app/order-forms/place-form/components/place-form-trade-details/place-form-trade-details.component.html:14`
+**Issue:** The 'om-sc-numberfield' component for 'Quantity' does not have an associated 'aria-describedby' attribute for error messages.
+**Suggestion:** Ensure that error messages are programmatically associated with the input field using 'aria-describedby'.
+
+### accessibility — WCAG 2.1 AA 3.3.1
+**File:** `ui/src/app/order-forms/place-form/components/place-form-trade-details/place-form-trade-details.component.html:27`
+**Issue:** The 'om-sc-select' component for 'Quantity type' does not have an associated 'aria-describedby' attribute for error messages.
+**Suggestion:** Ensure that error messages are programmatically associated with the select field using 'aria-describedby'.
+
+### accessibility — WCAG 1.3.1
+**File:** `ui/src/app/order-forms/place-form/equities/equities-place-form.html:3`
+**Issue:** The form element is missing an ARIA landmark role.
+**Suggestion:** Add a role attribute (e.g., role='form') to the form element to improve accessibility.
+
+### accessibility — WCAG 1.3.1
+**File:** `ui/src/app/order-forms/place-form/equities/equities-place-form.html:24`
+**Issue:** The checkbox input is missing an accessible label.
+**Suggestion:** Ensure the checkbox input has an accessible label by using the 'aria-label' or 'aria-labelledby' attribute.
+
+### accessibility — WCAG 3.3.2
+**File:** `ui/src/app/order-forms/place-form/equities/equities-place-form.html:36`
+**Issue:** The placeholder 'Enter Value' does not provide sufficient context for the input field.
+**Suggestion:** Provide a more descriptive placeholder or use an aria-label/aria-labelledby attribute to clarify the purpose of the input field.
+
+### accessibility — WCAG 1.3.1
+**File:** `ui/src/app/order-forms/place-form/equities/equities-place-form.html:42`
+**Issue:** The select tree component is missing an accessible label.
+**Suggestion:** Ensure the select tree component has an accessible label by using the 'aria-label' or 'aria-labelledby' attribute.
+
+### accessibility — WCAG 2.1 1.1.1
+**File:** `ui/src/app/order-forms/place-form/place-form.component.html:1`
+**Issue:** The modal component 'om-sc-modal' does not have an accessible name or description.
+**Suggestion:** Ensure the modal has an accessible name using 'aria-labelledby' or 'aria-label' attributes.
+
+### accessibility — WCAG 2.1 1.1.1
+**File:** `ui/src/app/order-forms/place-form/place-form.component.html:5`
+**Issue:** The 'ag-grid-angular' component does not have an accessible name or description.
+**Suggestion:** Ensure the grid has an accessible name using 'aria-labelledby' or 'aria-label' attributes.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/repo-capture-form/repo-capture-form.component.html`
+**Issue:** The `<form>` element is missing an accessible name or description.
+**Suggestion:** Add an `aria-label` or `aria-labelledby` attribute to the `<form>` element to provide an accessible name.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/repo-capture-form/repo-capture-form.component.html`
+**Issue:** The `<span>` element with text 'Order Not Found' is not associated with any ARIA role.
+**Suggestion:** Consider using an appropriate ARIA role (e.g., `role='alert'`) or wrapping the text in a semantic element like `<p>` to ensure accessibility.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/repo-capture-form/repo-capture-form.component.html`
+**Issue:** The `{{ selectedTrade?.side }} and Allocate` button may not have a clear accessible name due to dynamic content.
+**Suggestion:** Ensure the button has a clear accessible name by providing a fallback text or using `aria-label`.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/shared/components/accordion-header/accordion-header.component.html:1`
+**Issue:** The `<span>` element containing the heading does not have a semantic heading tag.
+**Suggestion:** Replace the `<span>` with a semantic heading tag (e.g., `<h1>`, `<h2>`, etc.) to improve accessibility.
+
+### component-usage — N/A
+**File:** `ui/src/app/order-forms/shared/components/errors-grid/errors-grid.component.html:3`
+**Issue:** The 'omMenuItems' and 'omCopyMenuItem' attributes are not valid or documented in the design system.
+**Suggestion:** Verify if these attributes are necessary and replace them with valid attributes or remove them.
+
+### accessibility — WCAG 4.1.1
+**File:** `ui/src/app/order-forms/shared/components/errors-grid/errors-grid.component.html:15`
+**Issue:** The 'id' attribute 'errors-grid' is not unique and may conflict with other elements.
+**Suggestion:** Ensure the 'id' attribute is unique across the page.
+
+### text-style — N/A
+**File:** `ui/src/app/order-forms/shared/components/grid-error-tooltip/grid-error-tooltip.component.html:5`
+**Issue:** The class 'typograthy-paragraph' appears to have a typo in its name.
+**Suggestion:** Correct the class name to 'typography-paragraph' or the appropriate design system class.
+
+### color — N/A
+**File:** `ui/src/app/order-forms/shared/instrument-agnostic-commission-detail-form/instrument-agnostic-commission-detail-form.html:5`
+**Issue:** The class 'interactive-negative30-color' does not appear to use a design token for color.
+**Suggestion:** Replace 'interactive-negative30-color' with a valid design token for color.
+
+### accessibility — WCAG 1.1.1
+**File:** `ui/src/app/order-forms/shared/instrument-agnostic-commission-detail-form/instrument-agnostic-commission-detail-form.html:5`
+**Issue:** The icon 'emergency_home' does not have an accessible label or alternative text.
+**Suggestion:** Add an 'aria-label' or 'aria-hidden' attribute to the icon for accessibility.
+
+### accessibility — WCAG 3.1.2
+**File:** `ui/src/app/order-forms/shared/instrument-agnostic-mandatory-comments/instrument-agnostic-mandatory-comments.component.html:6`
+**Issue:** The placeholder 'Enter message' is not localized and may not be accessible to all users.
+**Suggestion:** Use a localized string for the placeholder text.
+
+### design-token
+**File:** `ui/src/app/order-forms/shared/instrument-agnostic-portfolio-breakdown-form/instrument-agnostic-portfolio-breakdown-form.component.html:3`
+**Issue:** The 'gap-xs' class is used, but it is unclear if it maps to a design token.
+**Suggestion:** Ensure 'gap-xs' maps to a valid design token such as '--gap-xs'.
+
+### design-token
+**File:** `ui/src/app/order-forms/shared/instrument-agnostic-portfolio-breakdown-form/instrument-agnostic-portfolio-breakdown-form.component.html:12`
+**Issue:** The 'gap-l' class is used, but it is unclear if it maps to a design token.
+**Suggestion:** Ensure 'gap-l' maps to a valid design token such as '--gap-l'.
+
+### color
+**File:** `ui/src/app/order-forms/shared/instrument-agnostic-portfolio-breakdown-form/instrument-agnostic-portfolio-breakdown-form.component.html:5`
+**Issue:** The 'interactive-negative30-color' and 'interactive-warning30-color' classes are used, but it is unclear if they map to valid design tokens.
+**Suggestion:** Ensure these color classes map to valid design tokens such as '--color-interactive-negative30' and '--color-interactive-warning30'.
+
+### accessibility — WCAG 1.3.1
+**File:** `ui/src/app/order-forms/shared/instrument-agnostic-portfolio-breakdown-form/instrument-agnostic-portfolio-breakdown-form.component.html:22`
+**Issue:** The 'om-sc-select-field' component does not have an associated 'aria-label' or 'aria-labelledby' attribute for accessibility.
+**Suggestion:** Add an 'aria-label' or 'aria-labelledby' attribute to the 'om-sc-select-field' component.
+
+### accessibility — WCAG 1.3.1
+**File:** `ui/src/app/order-forms/shared/instrument-agnostic-portfolio-breakdown-form/instrument-agnostic-portfolio-breakdown-form.component.html:33`
+**Issue:** The 'om-sc-textarea-field' component does not have an associated 'aria-label' or 'aria-labelledby' attribute for accessibility.
+**Suggestion:** Add an 'aria-label' or 'aria-labelledby' attribute to the 'om-sc-textarea-field' component.
+
+## 🟡 Warnings (355)
 
 ### component-usage
 **File:** `ui/src/app/main-blotter/tabs/tab-settings-dialog/tab-settings.component.ts:53`
@@ -1171,310 +1857,245 @@ xt-line @angular-eslint/template/no-inline-styles -->
         [attr.style]="'fill:var(' + fillVar + ')'"
 ```
 
-### accessibility — WCAG 2.1 AA 2.4.3
-**File:** `ui/src/app/action-center/action-center.component.html:19`
-**Issue:** The `tabindex='0'` attribute is used on elements with `role='tab'`, but it is recommended to use `tabindex='-1'` for inactive tabs and `tabindex='0'` only for the active tab.
-**Suggestion:** Update the `tabindex` attributes to `-1` for inactive tabs and `0` for the active tab.
+### component-usage — Supernova-guideline
+**File:** `ui/src/app/action-center/action-center.component.html:10`
+**Issue:** The use of inline styles like 'display-flex-column align-items-flex-start justify-content-flex-end' is not recommended. Consider using design system tokens or predefined classes.
+**Suggestion:** Replace inline styles with design system tokens or predefined utility classes for consistency and maintainability.
 
-### design-token — Supernova guidelines
-**File:** `ui/src/app/action-center/action-center.component.html:19`
-**Issue:** The `padding-m` class is used, but it is unclear if it maps to a design token. Ensure it aligns with the design system tokens.
-**Suggestion:** Verify that `padding-m` corresponds to a design token, such as `--gap-m`, and update if necessary.
-
-### design-token — Supernova guidelines
-**File:** `ui/src/app/action-center/action-center.component.html:19`
-**Issue:** The `gap-s` class is used, but it is unclear if it maps to a design token. Ensure it aligns with the design system tokens.
-**Suggestion:** Verify that `gap-s` corresponds to a design token, such as `--gap-s`, and update if necessary.
-
-### design-token — Supernova guidelines
-**File:** `ui/src/app/action-center/action-center.component.html:19`
-**Issue:** The `surface-level1-background` class is used, but it is unclear if it maps to a design token. Ensure it aligns with the design system tokens.
-**Suggestion:** Verify that `surface-level1-background` corresponds to a design token, such as a color token, and update if necessary.
-
-### accessibility — WCAG 2.1 AA 4.1.2
-**File:** `ui/src/app/action-center/action-center.component.html:19`
-**Issue:** The `role='tab'` elements are missing `aria-label` or `aria-labelledby` attributes to provide accessible names.
-**Suggestion:** Add `aria-label` or `aria-labelledby` attributes to the `role='tab'` elements to provide accessible names.
+### design-token — Supernova-guideline
+**File:** `ui/src/app/action-center/action-center.component.html:24`
+**Issue:** The class 'padding-m' does not explicitly use a design token for spacing.
+**Suggestion:** Use a design token like '--gap-m' for consistent spacing.
 
 ### component-usage — WCAG 4.1.2
 **File:** `ui/src/app/action-center/change-request/amend-allocation-grid/actions-button/actions-button.component.html:5`
 **Issue:** The 'ariaReadOnly' attribute is not a standard ARIA attribute. Consider using 'aria-readonly' instead.
-**Suggestion:** Replace 'ariaReadOnly' with 'aria-readonly' to ensure compliance with ARIA standards.
+**Suggestion:** Replace 'ariaReadOnly' with 'aria-readonly'.
 
-### design-token — Supernova Design Tokens
+### design-token
 **File:** `ui/src/app/action-center/change-request/amend-allocation-grid/custom-status-panel/amend-allocation-btn.component.html:5`
-**Issue:** Custom class 'compact padding-sm margin-xs margin-bottom-m' is used for spacing and padding. Consider using design tokens for spacing.
-**Suggestion:** Replace 'compact padding-sm margin-xs margin-bottom-m' with design tokens like '--gap-s', '--margin-xs', '--margin-m', etc.
+**Issue:** Custom classes 'padding-sm', 'margin-xs', and 'margin-bottom-m' are used. Ensure these align with the design system tokens.
+**Suggestion:** Replace custom classes with design tokens such as '--margin-s', '--margin-xs', and '--margin-m' if available.
 
-### design-token — Supernova Design Tokens
+### design-token
 **File:** `ui/src/app/action-center/change-request/assignment-requests/assignment-requests-toolbar/assignment-requests-toolbar.component.html:4`
-**Issue:** Custom class 'compact margin-xs margin-bottom-m display-flex align-items-center' is used for spacing and alignment. Consider using design tokens for spacing and alignment.
-**Suggestion:** Replace 'compact margin-xs margin-bottom-m display-flex align-items-center' with design tokens like '--gap-s', '--margin-xs', '--margin-m', etc.
-
-### design-token — Supernova Design Tokens
-**File:** `ui/src/app/action-center/change-request/assignment-requests/assignment-requests-toolbar/assignment-requests-toolbar.component.html:13`
-**Issue:** Custom class 'compact margin-xs margin-bottom-m display-flex align-items-center' is used for spacing and alignment. Consider using design tokens for spacing and alignment.
-**Suggestion:** Replace 'compact margin-xs margin-bottom-m display-flex align-items-center' with design tokens like '--gap-s', '--margin-xs', '--margin-m', etc.
-
-### accessibility — WCAG 1.3.1
-**File:** `ui/src/app/action-center/change-request/amend-allocation-grid/amend-allocation-grid.component.html:5`
-**Issue:** The 'ag-grid-angular' component is missing ARIA attributes for accessibility. This may cause issues for screen reader users.
-**Suggestion:** Ensure that the grid has appropriate ARIA roles and properties, such as 'role="grid"', 'aria-rowcount', and 'aria-colcount'.
-
-### accessibility — WCAG 1.3.1
-**File:** `ui/src/app/action-center/change-request/assignment-requests/assignment-requests.component.html:5`
-**Issue:** The 'ag-grid-angular' component is missing ARIA attributes for accessibility. This may cause issues for screen reader users.
-**Suggestion:** Ensure that the grid has appropriate ARIA roles and properties, such as 'role="grid"', 'aria-rowcount', and 'aria-colcount'.
+**Issue:** Custom classes 'margin-xs', 'margin-bottom-m', and 'display-flex' are used. Ensure these align with the design system tokens.
+**Suggestion:** Replace custom classes with design tokens such as '--margin-xs', '--margin-m', and '--display-flex' if available.
 
 ### design-token
-**File:** `ui/src/app/action-center/change-request/change-request-grid/change-request-grid.component.html:4`
-**Issue:** The class `flex-main-container` is used, but it is unclear if it aligns with the design system's spacing tokens.
-**Suggestion:** Ensure that `flex-main-container` uses spacing tokens like `--gap-m` or `--margin-m`.
+**File:** `ui/src/app/action-center/change-request/assignment-requests/cell-renderer-assignment-control/cell-renderer-assignment-control.component.html:4`
+**Issue:** Custom class 'interactive-30-color' is used. Ensure this aligns with the design system tokens.
+**Suggestion:** Replace 'interactive-30-color' with a design token if available.
 
 ### design-token
-**File:** `ui/src/app/action-center/change-request/change-request-grid/reject-modal/reject-modal.component.html:2`
-**Issue:** The class `margin-top-s` is used, but it is unclear if it aligns with the design system's spacing tokens.
-**Suggestion:** Ensure that `margin-top-s` uses spacing tokens like `--margin-s`.
+**File:** `ui/src/app/action-center/change-request/assignment-requests/cell-renderer-assignment-control/cell-renderer-assignment-control.component.html:11`
+**Issue:** Custom class 'negative-30-color' is used. Ensure this aligns with the design system tokens.
+**Suggestion:** Replace 'negative-30-color' with a design token if available.
 
-### design-token
-**File:** `ui/src/app/action-center/change-request/change-request.component.html:1`
-**Issue:** The class `display-flex-column` is used, but it is unclear if it aligns with the design system's spacing tokens.
-**Suggestion:** Ensure that `display-flex-column` uses spacing tokens like `--gap-m` or `--margin-m`.
+### accessibility — WCAG 2.1.1
+**File:** `ui/src/app/action-center/change-request/amend-allocation-grid/amend-allocation-grid.component.html:7`
+**Issue:** Ensure the 'ag-grid-angular' component is accessible and supports keyboard navigation and screen readers.
+**Suggestion:** Verify that the 'ag-grid-angular' component is configured to support keyboard navigation and ARIA roles.
 
-### design-token
+### accessibility — WCAG 2.1.1
+**File:** `ui/src/app/action-center/change-request/assignment-requests/assignment-requests.component.html:7`
+**Issue:** Ensure the 'ag-grid-angular' component is accessible and supports keyboard navigation and screen readers.
+**Suggestion:** Verify that the 'ag-grid-angular' component is configured to support keyboard navigation and ARIA roles.
+
+### component-usage
+**File:** `ui/src/app/action-center/change-request/change-request-grid/change-request-grid.component.html:2`
+**Issue:** The `ag-grid-angular` component uses a custom `omGridDefaults` configuration. Ensure that the configuration aligns with the design system's grid component guidelines.
+**Suggestion:** Verify that `omGridDefaults` properties such as `rowClassPrefix` and `gridStateKey` are consistent with the design system's grid usage.
+
+### accessibility — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/action-center/change-request/change-request-grid/reject-modal/reject-modal.component.html:16`
+**Issue:** The `om-sc-button` component does not have a clear accessible name for the icon.
+**Suggestion:** Ensure the `om-sc-icon` inside the button has a descriptive `aria-label` or `aria-hidden` attribute if decorative.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/action-center/change-request/change-request-grid/request-handler/request-handler.component.html:1`
+**Issue:** The `om-sc-iconbutton` component has a tooltip but lacks a clear accessible name.
+**Suggestion:** Ensure the `iconLabel` or `tooltip` is programmatically associated with the button for screen readers.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/action-center/change-request/change-request-grid/request-handler/request-handler.component.html:10`
+**Issue:** The `om-sc-iconbutton` component has a tooltip but lacks a clear accessible name.
+**Suggestion:** Ensure the `iconLabel` or `tooltip` is programmatically associated with the button for screen readers.
+
+### component-usage
 **File:** `ui/src/app/action-center/placement-rejection/execution-exceptions-grid/execution-exceptions-grid.component.html:2`
-**Issue:** The class `margin-tb-m` is used, but it is unclear if it aligns with the design system's spacing tokens.
-**Suggestion:** Ensure that `margin-tb-m` uses spacing tokens like `--margin-m`.
+**Issue:** The `ag-grid-angular` component uses a custom `omGridDefaults` configuration. Ensure that the configuration aligns with the design system's grid component guidelines.
+**Suggestion:** Verify that `omGridDefaults` properties are consistent with the design system's grid usage.
 
-### design-token
+### component-usage
 **File:** `ui/src/app/action-center/placement-rejection/placement-rejection-grid/placement-rejection-grid.component.html:1`
-**Issue:** The class `flex-main-container` is used, but it is unclear if it aligns with the design system's spacing tokens.
-**Suggestion:** Ensure that `flex-main-container` uses spacing tokens like `--gap-m` or `--margin-m`.
+**Issue:** The `ag-grid-angular` component uses a custom `omGridDefaults` configuration. Ensure that the configuration aligns with the design system's grid component guidelines.
+**Suggestion:** Verify that `omGridDefaults` properties such as `rowClassPrefix` and `gridStateKey` are consistent with the design system's grid usage.
 
 ### component-usage
-**File:** `ui/src/app/action-center/placement-rejection/placement-rejection.component.html:3`
-**Issue:** The 'om-sc-tab-strip' component is used, but it is not listed in the provided components list.
-**Suggestion:** Ensure 'om-sc-tab-strip' is part of the design system or replace it with an equivalent component from the design system.
+**File:** `ui/src/app/action-center/placement-rejection/placement-rejection.component.html:2`
+**Issue:** The class 'display-flex-column' is used, but it is unclear if it is a design system class or a custom class. Ensure it aligns with the design system.
+**Suggestion:** Verify if 'display-flex-column' is a design system class or replace it with an equivalent design system class if available.
 
 ### component-usage
-**File:** `ui/src/app/action-center/placement-rejection/placement-rejection.component.html:20`
-**Issue:** The 'om-placement-rejection-grid' component is used, but it is not listed in the provided components list.
-**Suggestion:** Ensure 'om-placement-rejection-grid' is part of the design system or replace it with an equivalent component from the design system.
+**File:** `ui/src/app/action-center/placement-rejection/placement-rejection.component.html:2`
+**Issue:** The class 'all-height' is used, but it is unclear if it is a design system class or a custom class. Ensure it aligns with the design system.
+**Suggestion:** Verify if 'all-height' is a design system class or replace it with an equivalent design system class if available.
 
 ### component-usage
-**File:** `ui/src/app/action-center/placement-rejection/placement-rejection.component.html:36`
-**Issue:** The 'om-execution-exceptions-grid' component is used, but it is not listed in the provided components list.
-**Suggestion:** Ensure 'om-execution-exceptions-grid' is part of the design system or replace it with an equivalent component from the design system.
+**File:** `ui/src/app/action-center/placement-rejection/placement-rejection.component.html:2`
+**Issue:** The class 'all-width' is used, but it is unclear if it is a design system class or a custom class. Ensure it aligns with the design system.
+**Suggestion:** Verify if 'all-width' is a design system class or replace it with an equivalent design system class if available.
 
 ### design-token
-**File:** `ui/src/app/action-center/placement-rejection/placement-rejection.component.html:4`
-**Issue:** The class 'all-height' is used, but it is unclear if it maps to a design token.
-**Suggestion:** Verify that 'all-height' is defined using a design token or replace it with a token-compliant class.
-
-### design-token
-**File:** `ui/src/app/action-center/placement-rejection/placement-rejection.component.html:4`
-**Issue:** The class 'all-width' is used, but it is unclear if it maps to a design token.
-**Suggestion:** Verify that 'all-width' is defined using a design token or replace it with a token-compliant class.
-
-### design-token
-**File:** `ui/src/app/action-center/placement-rejection/placement-rejection.component.html:7`
+**File:** `ui/src/app/action-center/placement-rejection/placement-rejection.component.html:6`
 **Issue:** The class 'gap-m' is used, but it is unclear if it maps to a design token.
 **Suggestion:** Ensure 'gap-m' maps to a design token such as '--gap-m'.
 
 ### design-token
-**File:** `ui/src/app/action-center/placement-rejection/placement-rejection.component.html:7`
+**File:** `ui/src/app/action-center/placement-rejection/placement-rejection.component.html:6`
 **Issue:** The class 'padding-m' is used, but it is unclear if it maps to a design token.
-**Suggestion:** Ensure 'padding-m' maps to a design token or replace it with a token-compliant class.
+**Suggestion:** Ensure 'padding-m' maps to a design token such as '--margin-m' or '--gap-m'.
 
 ### design-token
-**File:** `ui/src/app/action-center/placement-rejection/placement-rejection.component.html:23`
+**File:** `ui/src/app/action-center/placement-rejection/placement-rejection.component.html:15`
 **Issue:** The class 'gap-m' is used, but it is unclear if it maps to a design token.
 **Suggestion:** Ensure 'gap-m' maps to a design token such as '--gap-m'.
 
 ### design-token
 **File:** `ui/src/app/action-center/placement-rejection/placement-rejection.component.html:23`
+**Issue:** The class 'compact' is used, but it is unclear if it maps to a design token or design system component.
+**Suggestion:** Ensure 'compact' is a valid design system class or replace it with an equivalent design system class if available.
+
+### design-token
+**File:** `ui/src/app/action-center/placement-rejection/placement-rejection.component.html:31`
+**Issue:** The class 'gap-m' is used, but it is unclear if it maps to a design token.
+**Suggestion:** Ensure 'gap-m' maps to a design token such as '--gap-m'.
+
+### design-token
+**File:** `ui/src/app/action-center/placement-rejection/placement-rejection.component.html:31`
 **Issue:** The class 'padding-m' is used, but it is unclear if it maps to a design token.
-**Suggestion:** Ensure 'padding-m' maps to a design token or replace it with a token-compliant class.
+**Suggestion:** Ensure 'padding-m' maps to a design token such as '--margin-m' or '--gap-m'.
 
-### accessibility — WCAG 2.1 AA 2.1.1
-**File:** `ui/src/app/action-center/placement-rejection/placement-rejection.component.html:14`
-**Issue:** The 'om-sc-button' component has both '(click)' and '(keyup)' events bound to the same handler.
-**Suggestion:** Ensure that the '(keyup)' event is necessary and does not duplicate the functionality of '(click)'.
+### design-token
+**File:** `ui/src/app/action-center/placement-rejection/placement-rejection.component.html:40`
+**Issue:** The class 'gap-m' is used, but it is unclear if it maps to a design token.
+**Suggestion:** Ensure 'gap-m' maps to a design token such as '--gap-m'.
 
-### accessibility — WCAG 2.1 AA 2.1.1
-**File:** `ui/src/app/action-center/placement-rejection/placement-rejection.component.html:30`
-**Issue:** The 'om-sc-button' component has both '(click)' and '(keyup)' events bound to the same handler.
-**Suggestion:** Ensure that the '(keyup)' event is necessary and does not duplicate the functionality of '(click)'.
+### design-token
+**File:** `ui/src/app/action-center/placement-rejection/placement-rejection.component.html:48`
+**Issue:** The class 'compact' is used, but it is unclear if it maps to a design token or design system component.
+**Suggestion:** Ensure 'compact' is a valid design system class or replace it with an equivalent design system class if available.
 
 ### component-usage
 **File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregate-controls/aggregate-controls.component.html:8`
-**Issue:** The 'om-sc-button' component uses a 'compact' class, which may not align with the design system if 'compact' is not a defined token or modifier.
-**Suggestion:** Verify if 'compact' is a valid modifier for 'om-sc-button' in the design system. If not, replace it with a valid modifier or remove it.
+**Issue:** The 'om-sc-button' component is used with a 'compact' class. Ensure that this class aligns with the design system's button size tokens.
+**Suggestion:** Verify if the 'compact' class is a valid design system modifier or replace it with a design token like '--components-minHeight' or '--components-minWidth'.
 
 ### spacing
 **File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregate-controls/aggregate-controls.component.html:8`
-**Issue:** The 'margin-xs' and 'margin-bottom-m' classes are used together, which may lead to inconsistent spacing if not defined in the design system.
-**Suggestion:** Ensure that 'margin-xs' and 'margin-bottom-m' are valid spacing tokens in the design system and are used consistently.
+**Issue:** The 'margin-xs' and 'margin-bottom-m' classes are used for spacing. Ensure these align with the design system's spacing tokens.
+**Suggestion:** Replace 'margin-xs' and 'margin-bottom-m' with design tokens like '--margin-s' or '--margin-m' for consistency.
 
-### accessibility — WCAG 2.1 AA 4.1.2
-**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregate-controls/aggregate-controls.component.html:8`
-**Issue:** The button does not have a clear accessible name or description for screen readers.
-**Suggestion:** Ensure the button has an accessible name or description, such as using 'aria-label' or 'aria-labelledby'.
+### spacing
+**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregate-into-cell-renderer/aggregate-into-cell-renderer.component.html:2`
+**Issue:** The 'agg-button' class is used for spacing. Ensure this aligns with the design system's spacing tokens.
+**Suggestion:** Replace 'agg-button' with a design token like '--gap-m' or '--gap-s' for consistency.
 
-### component-usage
-**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregate-controls/aggregate-controls.component.html:22`
-**Issue:** The 'om-sc-icon' component uses 'arrow_and_edge' as the slot content, which may not align with the design system's icon set.
-**Suggestion:** Verify if 'arrow_and_edge' is a valid icon name in the design system. If not, replace it with a valid icon.
+### component-usage — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregation-opportunities.component.html:3`
+**Issue:** The 'ag-grid-angular' component is used without specifying a clear accessible name or label for screen readers.
+**Suggestion:** Add an 'aria-label' or 'aria-labelledby' attribute to the 'ag-grid-angular' component to provide an accessible name.
 
-### text-style
-**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregate-controls/aggregate-controls.component.html:28`
-**Issue:** The 'typography-paragraph' class is used, but it is unclear if it aligns with the design system's text styles.
-**Suggestion:** Ensure 'typography-paragraph' is a valid text style token in the design system. If not, replace it with a valid text style.
+### component-usage — WCAG 2.1 AA 2.1.1
+**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregation-opportunities.component.html:3`
+**Issue:** The 'ag-grid-angular' component does not have a clear keyboard navigation strategy defined.
+**Suggestion:** Ensure that the grid supports keyboard navigation and that all interactive elements are accessible via the keyboard.
 
 ### accessibility — WCAG 2.1 AA 1.3.1
-**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregate-controls/aggregate-controls.component.html:33`
-**Issue:** The radio inputs do not have associated labels for screen readers.
-**Suggestion:** Ensure the radio inputs have accessible labels using 'aria-label', 'aria-labelledby', or a visible label.
-
-### component-usage
-**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregate-into-cell-renderer/aggregate-into-cell-renderer.component.html:2`
-**Issue:** The 'om-sc-button' component uses a 'compact' class, which may not align with the design system if 'compact' is not a defined token or modifier.
-**Suggestion:** Verify if 'compact' is a valid modifier for 'om-sc-button' in the design system. If not, replace it with a valid modifier or remove it.
-
-### accessibility — WCAG 2.1 AA 4.1.2
-**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregate-into-cell-renderer/aggregate-into-cell-renderer.component.html:2`
-**Issue:** The button does not have a clear accessible name or description for screen readers.
-**Suggestion:** Ensure the button has an accessible name or description, such as using 'aria-label' or 'aria-labelledby'.
-
-### component-usage
 **File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregation-opportunities.component.html:3`
-**Issue:** The 'ag-grid-angular' component is used but it is unclear if it adheres to the design system. Ensure that the component is styled and configured according to the design system guidelines.
-**Suggestion:** Verify that the 'ag-grid-angular' component uses design tokens for spacing, colors, and typography. Ensure it aligns with the design system's specifications.
-
-### design-token
-**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregation-opportunities.component.html:4`
-**Issue:** The class 'flex-main-container all-width' is used, but it is unclear if these classes are defined using design tokens.
-**Suggestion:** Ensure that the 'flex-main-container' and 'all-width' classes are defined using design tokens for spacing, layout, and other properties.
-
-### accessibility — WCAG 2.1 AA - 1.3.1 Info and Relationships
-**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregation-opportunities.component.html:3`
-**Issue:** The 'noRowsOverlayComponent' property is set to 'OverlayTemplateComponent', but it is unclear if this component provides meaningful feedback to users when no rows are available.
-**Suggestion:** Ensure that the 'OverlayTemplateComponent' provides accessible and meaningful feedback to users, such as a message indicating that no rows are available.
-
-### accessibility — WCAG 2.1 AA - 2.1.1 Keyboard
-**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregation-opportunities.component.html:3`
-**Issue:** The 'rowSelection' property includes 'headerCheckbox: false', which may make it difficult for users to select all rows at once.
-**Suggestion:** Consider enabling the header checkbox to allow users to select all rows at once, improving usability for users with motor impairments.
+**Issue:** The grid does not specify a 'noRowsOverlayComponent' that provides a meaningful message for empty states.
+**Suggestion:** Ensure that the 'noRowsOverlayComponent' displays a meaningful message for users when no rows are available in the grid.
 
 ### component-usage
 **File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregation-rules/aggregation-rules.component.html:3`
-**Issue:** The component <om-sc-task-frame> is used but it's not listed in the provided design system components. Ensure this component is part of the design system or document its usage.
+**Issue:** The component <om-sc-task-frame> is used, but it is not listed in the provided design system components. Ensure this is a valid component or replace it with a design system-compliant component.
 **Suggestion:** Verify if <om-sc-task-frame> is a custom component and ensure it adheres to the design system guidelines.
 
 ### component-usage
-**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregation-rules/aggregation-rules.component.html:6`
-**Issue:** The component <om-sc-pill> is used but it's not listed in the provided design system components. Ensure this component is part of the design system or document its usage.
+**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregation-rules/aggregation-rules.component.html:9`
+**Issue:** The component <om-sc-pill> is used, but it is not listed in the provided design system components. Ensure this is a valid component or replace it with a design system-compliant component.
 **Suggestion:** Verify if <om-sc-pill> is a custom component and ensure it adheres to the design system guidelines.
 
 ### component-usage
-**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregation-rules/aggregation-rules.component.html:22`
-**Issue:** The component <om-sc-icon> is used but it's not listed in the provided design system components. Ensure this component is part of the design system or document its usage.
+**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregation-rules/aggregation-rules.component.html:24`
+**Issue:** The component <om-sc-icon> is used, but it is not listed in the provided design system components. Ensure this is a valid component or replace it with a design system-compliant component.
 **Suggestion:** Verify if <om-sc-icon> is a custom component and ensure it adheres to the design system guidelines.
 
 ### component-usage
-**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregation-rules/aggregation-rules.component.html:50`
-**Issue:** The component <om-sc-button> is used but it's not listed in the provided design system components. Ensure this component is part of the design system or document its usage.
+**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregation-rules/aggregation-rules.component.html:54`
+**Issue:** The component <om-sc-button> is used, but it is not listed in the provided design system components. Ensure this is a valid component or replace it with a design system-compliant component.
 **Suggestion:** Verify if <om-sc-button> is a custom component and ensure it adheres to the design system guidelines.
-
-### accessibility — WCAG 1.1.1
-**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregation-rules/aggregation-rules.component.html:22`
-**Issue:** The <om-sc-icon> component is used to convey information but lacks an accessible name or description.
-**Suggestion:** Ensure the <om-sc-icon> component has an accessible name using aria-label, aria-labelledby, or a descriptive text.
 
 ### component-usage
 **File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/cell-renderer-aggregate-selection/cell-renderer-aggregate-selection.component.html:2`
-**Issue:** The component <om-sc-radiobutton> is used but it's not listed in the provided design system components. Ensure this component is part of the design system or document its usage.
+**Issue:** The component <om-sc-radiobutton> is used, but it is not listed in the provided design system components. Ensure this is a valid component or replace it with a design system-compliant component.
 **Suggestion:** Verify if <om-sc-radiobutton> is a custom component and ensure it adheres to the design system guidelines.
 
 ### component-usage
 **File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/cell-renderer-aggregate-selection/cell-renderer-aggregate-selection.component.html:7`
-**Issue:** The component <om-sc-checkbox-input> is used but it's not listed in the provided design system components. Ensure this component is part of the design system or document its usage.
+**Issue:** The component <om-sc-checkbox-input> is used, but it is not listed in the provided design system components. Ensure this is a valid component or replace it with a design system-compliant component.
 **Suggestion:** Verify if <om-sc-checkbox-input> is a custom component and ensure it adheres to the design system guidelines.
-
-### accessibility — WCAG 1.1.1
-**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/cell-renderer-aggregate-selection/cell-renderer-aggregate-selection.component.html:2`
-**Issue:** The <om-sc-radiobutton> component is missing an accessible label.
-**Suggestion:** Add an aria-label or aria-labelledby attribute to the <om-sc-radiobutton> component.
-
-### accessibility — WCAG 1.1.1
-**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/cell-renderer-aggregate-selection/cell-renderer-aggregate-selection.component.html:7`
-**Issue:** The <om-sc-checkbox-input> component is missing an accessible label.
-**Suggestion:** Add an aria-label or aria-labelledby attribute to the <om-sc-checkbox-input> component.
 
 ### component-usage
 **File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/create-block/create-block.component.html:3`
-**Issue:** The component <om-sc-button> is used but it's not listed in the provided design system components. Ensure this component is part of the design system or document its usage.
+**Issue:** The component <om-sc-button> is used, but it is not listed in the provided design system components. Ensure this is a valid component or replace it with a design system-compliant component.
 **Suggestion:** Verify if <om-sc-button> is a custom component and ensure it adheres to the design system guidelines.
 
-### accessibility — WCAG 1.1.1
-**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/create-block/create-block.component.html:3`
-**Issue:** The <om-sc-button> component is missing an accessible name.
-**Suggestion:** Ensure the <om-sc-button> component has an accessible name using aria-label, aria-labelledby, or a descriptive text.
-
-### component-usage — WCAG 2.1 AA 1.3.1
+### component-usage — WCAG 2.1 AA 1.1.1
 **File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/dealing-desk-dropdown/dealing-desk-dropdown.component.html:6`
-**Issue:** The `om-sc-context-menu` component is used without specifying an accessible label or description.
-**Suggestion:** Add an `aria-label` or `aria-labelledby` attribute to the `om-sc-context-menu` component to improve accessibility.
+**Issue:** The 'om-sc-context-menu' component is used without specifying an accessible label or aria-label. This may cause accessibility issues for screen reader users.
+**Suggestion:** Add an accessible label using 'aria-label' or 'aria-labelledby' to the 'om-sc-context-menu' component.
 
-### component-usage — WCAG 2.1 AA 4.1.2
+### component-usage — WCAG 2.1 AA 2.1.1
 **File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/dealing-desk-dropdown/dealing-desk-dropdown.component.html:10`
-**Issue:** The `om-sc-pill` component lacks an accessible name or description for screen readers.
-**Suggestion:** Ensure the `om-sc-pill` component has an `aria-label` or `aria-labelledby` attribute to describe its purpose.
-
-### text-style — WCAG 2.1 AA 1.3.1
-**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/overlay-template/overlay-template.component.html:2`
-**Issue:** The text inside the paragraph uses inline styles for bold text (`<b>` tag), which is not semantically correct.
-**Suggestion:** Use semantic HTML tags like `<strong>` for emphasizing text instead of `<b>` to improve accessibility and semantics.
+**Issue:** The 'om-sc-pill' component uses a click event to open the menu but does not have a keyboard accessible equivalent.
+**Suggestion:** Ensure the 'om-sc-pill' component is keyboard accessible by adding appropriate ARIA roles and keyboard event handlers.
 
 ### color — WCAG 2.1 AA 1.4.3
 **File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/suggested-group-block/suggested-group-block.component.html:4`
-**Issue:** The text with class `text-muted` may not meet the minimum contrast ratio requirement for WCAG 2.1 AA.
-**Suggestion:** Ensure the `text-muted` color meets a contrast ratio of at least 4.5:1 against its background.
+**Issue:** The 'text-muted' class is used for text color. Ensure the color contrast ratio meets WCAG 2.1 AA standards.
+**Suggestion:** Verify that the 'text-muted' color has a contrast ratio of at least 4.5:1 against its background.
 
-### component-usage — WCAG 2.1 AA 1.3.1
-**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/work-into-menu-renderer/work-into-menu-renderer.component.html:2`
-**Issue:** The `richTooltip` directive is used without a fallback accessible name or description.
-**Suggestion:** Provide an `aria-label` or `aria-describedby` attribute to ensure the tooltip content is accessible to screen readers.
+### component-usage — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/working-orders-link/working-orders-link.component.html:3`
+**Issue:** The 'om-sc-button' component uses a tooltip but does not specify an accessible label or aria-describedby for screen readers.
+**Suggestion:** Add an accessible label or aria-describedby attribute to the 'om-sc-button' component.
 
-### component-usage — WCAG 2.1 AA 2.5.3
-**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/working-orders-link/working-orders-link.component.html:4`
-**Issue:** The `om-sc-button` component is missing a clear accessible name for the tooltip.
-**Suggestion:** Ensure the `tooltip` attribute value is descriptive and meaningful for screen readers.
-
-### accessibility — WCAG 2.1 AA 1.3.1
-**File:** `ui/src/app/app.component.html:2`
-**Issue:** The `main` element is missing a `role="main"` attribute for better accessibility.
-**Suggestion:** Add a `role="main"` attribute to the `main` element to explicitly define the main content region.
+### accessibility — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/app.component.html:4`
+**Issue:** The 'om-sc-notification-center' component is used without specifying an accessible label or aria-label.
+**Suggestion:** Add an accessible label using 'aria-label' or 'aria-labelledby' to the 'om-sc-notification-center' component.
 
 ### component-usage — WCAG 2.1 AA 1.3.1
 **File:** `ui/src/app/audit/audit-detail-cell-renderer/audit-detail-cell-renderer.component.html:2`
-**Issue:** The 'ag-grid-angular' component is used without specifying accessible ARIA attributes for screen readers.
-**Suggestion:** Ensure that the grid has appropriate ARIA roles and labels (e.g., 'aria-label', 'aria-labelledby') to describe its purpose and content for assistive technologies.
+**Issue:** The 'ag-grid-angular' component is used without specifying accessible labels or ARIA attributes for screen readers.
+**Suggestion:** Add appropriate ARIA attributes (e.g., aria-label, aria-labelledby) or provide accessible labels for the grid to ensure it is usable by screen readers.
 
-### component-usage — WCAG 2.1 AA 2.2.1
+### component-usage — WCAG 2.1 AA 2.1.1
 **File:** `ui/src/app/audit/audit-detail-cell-renderer/audit-detail-cell-renderer.component.html:2`
-**Issue:** The 'ag-grid-angular' component uses 'tooltipShowDelay' set to 0, which may cause accessibility issues for users relying on assistive technologies.
-**Suggestion:** Consider increasing the tooltip delay to allow users sufficient time to interact with the content before the tooltip appears.
+**Issue:** The 'ag-grid-angular' component uses 'rowSelection="single"' but does not provide keyboard navigation instructions or focus management.
+**Suggestion:** Ensure keyboard navigation is implemented and provide instructions for users relying on assistive technologies.
 
 ### component-usage — WCAG 2.1 AA 4.1.2
 **File:** `ui/src/app/audit/audit-details-action/audit-details-action.component.html:2`
-**Issue:** The 'om-sc-button' component is used with a 'tertiary' variant, but no accessible label or description is provided for the button.
+**Issue:** The 'om-sc-button' component does not have an accessible label or ARIA attributes to describe its purpose.
 **Suggestion:** Add an accessible label using 'aria-label' or 'aria-labelledby' to describe the button's purpose for screen readers.
 
 ### component-usage — WCAG 2.1 AA 1.1.1
 **File:** `ui/src/app/audit/audit-details-action/audit-details-action.component.html:3`
-**Issue:** The 'om-sc-icon' component uses a class 'history-icon' but does not provide an accessible label or description.
-**Suggestion:** Add an 'aria-hidden="true"' attribute if the icon is decorative, or provide an accessible label using 'aria-label' or 'aria-labelledby' if it conveys meaningful information.
+**Issue:** The 'om-sc-icon' component uses an icon without providing a text alternative for screen readers.
+**Suggestion:** Add an accessible text alternative using 'aria-hidden="true"' if the icon is decorative, or use 'aria-label' or 'aria-labelledby' if it conveys meaningful information.
 
 ### component-usage
 **File:** `ui/src/app/audit/audit-modal-side-panel/audit-modal-side-panel.component.html:1`
@@ -1482,181 +2103,1191 @@ xt-line @angular-eslint/template/no-inline-styles -->
 **Suggestion:** Ensure 'om-sc-drawer' is a valid component in the design system or replace it with an equivalent component from the design system.
 
 ### component-usage
-**File:** `ui/src/app/audit/audit-modal-side-panel/audit-modal-side-panel.component.html:34`
+**File:** `ui/src/app/audit/audit-modal-side-panel/audit-modal-side-panel.component.html:38`
 **Issue:** The 'om-sc-accordion' component is used but it is not listed in the provided design system components.
 **Suggestion:** Ensure 'om-sc-accordion' is a valid component in the design system or replace it with an equivalent component from the design system.
 
 ### design-token
 **File:** `ui/src/app/audit/audit-modal-side-panel/audit-modal-side-panel.component.html:2`
 **Issue:** The class 'drawer' is used, but it is unclear if it adheres to the design system tokens.
-**Suggestion:** Verify that the 'drawer' class uses design tokens for spacing, colors, and typography.
+**Suggestion:** Verify that the 'drawer' class uses design system tokens for properties like spacing, colors, and typography.
 
 ### design-token
 **File:** `ui/src/app/audit/audit-modal-side-panel/audit-modal-side-panel.component.html:4`
-**Issue:** The class 'display-flex gap-s flex-wrap-wrap' is used, but 'gap-s' should map to a design token.
-**Suggestion:** Ensure 'gap-s' corresponds to a valid design token like '--gap-s: {dimension.2}'.
+**Issue:** The class 'display-flex gap-s flex-wrap-wrap' is used, but it is unclear if 'gap-s' corresponds to a valid design token.
+**Suggestion:** Ensure 'gap-s' maps to a valid design token such as '--gap-s: {dimension.2}'.
 
 ### design-token
-**File:** `ui/src/app/audit/audit-modal-side-panel/audit-modal-side-panel.component.html:28`
-**Issue:** The class 'gap-m' is used, but it should map to a design token.
-**Suggestion:** Ensure 'gap-m' corresponds to a valid design token like '--gap-m: {dimension.6}'.
+**File:** `ui/src/app/audit/audit-modal-side-panel/audit-modal-side-panel.component.html:18`
+**Issue:** The class 'typography-dataGrid' is used, but it is unclear if it adheres to the design system typography tokens.
+**Suggestion:** Verify that 'typography-dataGrid' uses valid typography tokens for font-size, font-weight, and line-height.
 
-### accessibility — WCAG 2.1 1.1.1
-**File:** `ui/src/app/audit/audit-modal-side-panel/audit-modal-side-panel.component.html:1`
-**Issue:** The 'om-sc-drawer' component is missing an accessible name or label.
-**Suggestion:** Ensure the 'om-sc-drawer' component has an accessible name or label using 'aria-label', 'aria-labelledby', or a visible label.
+### design-token
+**File:** `ui/src/app/audit/audit-modal-side-panel/audit-modal-side-panel.component.html:19`
+**Issue:** The class 'text-muted' is used, but it is unclear if it corresponds to a valid color token.
+**Suggestion:** Ensure 'text-muted' maps to a valid color token such as '--color-text-muted'.
 
-### accessibility — WCAG 2.1 1.1.1
-**File:** `ui/src/app/audit/audit-modal-side-panel/audit-modal-side-panel.component.html:34`
-**Issue:** The 'om-sc-accordion' component is missing an accessible name or label.
-**Suggestion:** Ensure the 'om-sc-accordion' component has an accessible name or label using 'aria-label', 'aria-labelledby', or a visible label.
+### design-token
+**File:** `ui/src/app/audit/audit-modal-side-panel/audit-modal-side-panel.component.html:20`
+**Issue:** The class 'text-default' is used, but it is unclear if it corresponds to a valid color token.
+**Suggestion:** Ensure 'text-default' maps to a valid color token such as '--color-text-default'.
 
-### accessibility — WCAG 2.1 1.3.1
-**File:** `ui/src/app/audit/audit-modal-side-panel/audit-modal-side-panel.component.html:6`
-**Issue:** The text '{{ titleId }}' does not have a clear context for screen readers.
-**Suggestion:** Ensure the text '{{ titleId }}' is associated with a label or context for screen readers.
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/audit/audit-modal-side-panel/audit-modal-side-panel.component.html:4`
+**Issue:** The 'headerslot' content uses 'span' elements for text, which may not be semantically appropriate.
+**Suggestion:** Consider using semantic HTML elements such as 'h1', 'h2', or 'p' for better accessibility and structure.
 
-### accessibility — WCAG 2.1 1.3.1
-**File:** `ui/src/app/audit/audit-modal-side-panel/audit-modal-side-panel.component.html:15`
-**Issue:** The text '{{ mapping[0] }}' does not have a clear context for screen readers.
-**Suggestion:** Ensure the text '{{ mapping[0] }}' is associated with a label or context for screen readers.
+### accessibility — WCAG 2.1 AA 1.4.3
+**File:** `ui/src/app/audit/audit-modal-side-panel/audit-modal-side-panel.component.html:18`
+**Issue:** The 'typography-dataGrid' class is used for text, but it is unclear if it provides sufficient color contrast.
+**Suggestion:** Verify that the text color used in 'typography-dataGrid' meets the minimum contrast ratio of 4.5:1 against its background.
 
-### accessibility — WCAG 2.1 1.3.1
-**File:** `ui/src/app/audit/audit-modal-side-panel/audit-modal-side-panel.component.html:17`
-**Issue:** The text '{{ value }}' does not have a clear context for screen readers.
-**Suggestion:** Ensure the text '{{ value }}' is associated with a label or context for screen readers.
+### accessibility — WCAG 2.1 AA 1.4.3
+**File:** `ui/src/app/audit/audit-modal-side-panel/audit-modal-side-panel.component.html:19`
+**Issue:** The 'text-muted' class is used for text, but it is unclear if it provides sufficient color contrast.
+**Suggestion:** Verify that the text color used in 'text-muted' meets the minimum contrast ratio of 4.5:1 against its background.
+
+### accessibility — WCAG 2.1 AA 1.4.3
+**File:** `ui/src/app/audit/audit-modal-side-panel/audit-modal-side-panel.component.html:20`
+**Issue:** The 'text-default' class is used for text, but it is unclear if it provides sufficient color contrast.
+**Suggestion:** Verify that the text color used in 'text-default' meets the minimum contrast ratio of 4.5:1 against its background.
 
 ### component-usage
 **File:** `ui/src/app/audit/audit.component.html:2`
-**Issue:** The component <om-sc-modal> is used but it's not listed in the provided design system components.
-**Suggestion:** Ensure that <om-sc-modal> is a valid component in the design system or replace it with an equivalent component from the design system.
-
-### component-usage
-**File:** `ui/src/app/audit/audit.component.html:5`
-**Issue:** The component <om-sc-button> is used but it's not listed in the provided design system components.
-**Suggestion:** Ensure that <om-sc-button> is a valid component in the design system or replace it with an equivalent component from the design system.
+**Issue:** The component <om-sc-modal> is used, but it is not listed in the provided design system components.
+**Suggestion:** Ensure that <om-sc-modal> is a valid component in the design system or replace it with an approved component.
 
 ### component-usage
 **File:** `ui/src/app/audit/audit.component.html:6`
-**Issue:** The component <om-sc-icon> is used but it's not listed in the provided design system components.
-**Suggestion:** Ensure that <om-sc-icon> is a valid component in the design system or replace it with an equivalent component from the design system.
+**Issue:** The component <om-sc-button> is used, but it is not listed in the provided design system components.
+**Suggestion:** Ensure that <om-sc-button> is a valid component in the design system or replace it with an approved component.
+
+### component-usage
+**File:** `ui/src/app/audit/audit.component.html:7`
+**Issue:** The component <om-sc-icon> is used, but it is not listed in the provided design system components.
+**Suggestion:** Ensure that <om-sc-icon> is a valid component in the design system or replace it with an approved component.
+
+### component-usage
+**File:** `ui/src/app/audit/audit.component.html:12`
+**Issue:** The component <ag-grid-angular> is used, but it is not listed in the provided design system components.
+**Suggestion:** Ensure that <ag-grid-angular> is a valid component in the design system or replace it with an approved component.
 
 ### component-usage
 **File:** `ui/src/app/audit/audit.component.html:20`
-**Issue:** The component <ag-grid-angular> is used but it's not listed in the provided design system components.
-**Suggestion:** Ensure that <ag-grid-angular> is a valid component in the design system or replace it with an equivalent component from the design system.
-
-### component-usage
-**File:** `ui/src/app/audit/audit.component.html:26`
-**Issue:** The component <om-sc-date-picker> is used but it's not listed in the provided design system components.
-**Suggestion:** Ensure that <om-sc-date-picker> is a valid component in the design system or replace it with an equivalent component from the design system.
+**Issue:** The component <om-sc-date-picker> is used, but it is not listed in the provided design system components.
+**Suggestion:** Ensure that <om-sc-date-picker> is a valid component in the design system or replace it with an approved component.
 
 ### component-usage
 **File:** `ui/src/app/audit/audit.component.html:28`
-**Issue:** The component <om-sc-button> is used but it's not listed in the provided design system components.
-**Suggestion:** Ensure that <om-sc-button> is a valid component in the design system or replace it with an equivalent component from the design system.
+**Issue:** The component <om-sc-button> is used, but it is not listed in the provided design system components.
+**Suggestion:** Ensure that <om-sc-button> is a valid component in the design system or replace it with an approved component.
 
 ### component-usage
-**File:** `ui/src/app/audit/audit.component.html:34`
-**Issue:** The component <om-sc-date-picker> is used but it's not listed in the provided design system components.
-**Suggestion:** Ensure that <om-sc-date-picker> is a valid component in the design system or replace it with an equivalent component from the design system.
-
-### component-usage
-**File:** `ui/src/app/audit/audit.component.html:36`
-**Issue:** The component <om-sc-button> is used but it's not listed in the provided design system components.
-**Suggestion:** Ensure that <om-sc-button> is a valid component in the design system or replace it with an equivalent component from the design system.
+**File:** `ui/src/app/audit/audit.component.html:33`
+**Issue:** The component <om-sc-date-picker> is used, but it is not listed in the provided design system components.
+**Suggestion:** Ensure that <om-sc-date-picker> is a valid component in the design system or replace it with an approved component.
 
 ### component-usage
 **File:** `ui/src/app/audit/audit.component.html:41`
-**Issue:** The component <om-sc-select> is used but it's not listed in the provided design system components.
-**Suggestion:** Ensure that <om-sc-select> is a valid component in the design system or replace it with an equivalent component from the design system.
+**Issue:** The component <om-sc-button> is used, but it is not listed in the provided design system components.
+**Suggestion:** Ensure that <om-sc-button> is a valid component in the design system or replace it with an approved component.
 
 ### component-usage
 **File:** `ui/src/app/audit/audit.component.html:46`
-**Issue:** The component <om-sc-text-field> is used but it's not listed in the provided design system components.
-**Suggestion:** Ensure that <om-sc-text-field> is a valid component in the design system or replace it with an equivalent component from the design system.
+**Issue:** The component <om-sc-select> is used, but it is not listed in the provided design system components.
+**Suggestion:** Ensure that <om-sc-select> is a valid component in the design system or replace it with an approved component.
 
 ### component-usage
-**File:** `ui/src/app/audit/audit.component.html:48`
-**Issue:** The component <om-sc-select> is used but it's not listed in the provided design system components.
-**Suggestion:** Ensure that <om-sc-select> is a valid component in the design system or replace it with an equivalent component from the design system.
+**File:** `ui/src/app/audit/audit.component.html:52`
+**Issue:** The component <om-sc-text-field> is used, but it is not listed in the provided design system components.
+**Suggestion:** Ensure that <om-sc-text-field> is a valid component in the design system or replace it with an approved component.
 
-### color — WCAG 2.1 AA 1.4.3
+### component-usage
+**File:** `ui/src/app/audit/audit.component.html:54`
+**Issue:** The component <om-sc-select> is used, but it is not listed in the provided design system components.
+**Suggestion:** Ensure that <om-sc-select> is a valid component in the design system or replace it with an approved component.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/audit/audit.component.html:6`
+**Issue:** The button with text 'Export' does not have a clear accessible name.
+**Suggestion:** Ensure the button has an accessible name using aria-label or aria-labelledby.
+
+### accessibility — WCAG 2.1 AA 1.3.1
 **File:** `ui/src/app/audit/audit.component.html:20`
-**Issue:** The component <ag-grid-angular> does not specify accessible color contrast for its content.
-**Suggestion:** Ensure that the grid content meets WCAG 2.1 AA contrast requirements.
+**Issue:** The date picker component <om-sc-date-picker> does not have an accessible description for screen readers.
+**Suggestion:** Add an aria-describedby attribute or ensure the label is programmatically associated.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/audit/audit.component.html:33`
+**Issue:** The date picker component <om-sc-date-picker> does not have an accessible description for screen readers.
+**Suggestion:** Add an aria-describedby attribute or ensure the label is programmatically associated.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/audit/audit.component.html:46`
+**Issue:** The select component <om-sc-select> does not have an accessible description for screen readers.
+**Suggestion:** Add an aria-describedby attribute or ensure the label is programmatically associated.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/audit/audit.component.html:54`
+**Issue:** The select component <om-sc-select> does not have an accessible description for screen readers.
+**Suggestion:** Add an aria-describedby attribute or ensure the label is programmatically associated.
 
 ### accessibility — WCAG 2.1 1.3.1
 **File:** `ui/src/app/core/components/confirm-dialog/confirm.component.html:2`
-**Issue:** The modal lacks a clear association between the title and the modal content for screen readers.
-**Suggestion:** Add an 'aria-labelledby' attribute to the modal and reference the ID of the title element.
+**Issue:** The modal component is missing an accessible name. Ensure the modal has an appropriate `aria-labelledby` or `aria-label` attribute.
+**Suggestion:** Add an `aria-labelledby` attribute to the modal and reference the `id` of the title element.
 
 ### accessibility — WCAG 2.1 4.1.2
 **File:** `ui/src/app/core/components/loading-spinner/loading-spinner.component.html:1`
-**Issue:** The spinner component does not provide a meaningful accessible name for screen readers.
-**Suggestion:** Add an 'aria-label' or 'aria-labelledby' attribute to describe the purpose of the spinner.
+**Issue:** The spinner component does not have an accessible name or description for screen readers.
+**Suggestion:** Add an `aria-label` or `aria-labelledby` attribute to the spinner to provide a meaningful description.
 
 ### accessibility — WCAG 2.1 1.3.1
 **File:** `ui/src/app/core/components/prompt-dialog/prompt.component.html:2`
-**Issue:** The modal lacks a clear association between the title and the modal content for screen readers.
-**Suggestion:** Add an 'aria-labelledby' attribute to the modal and reference the ID of the title element.
+**Issue:** The modal component is missing an accessible name. Ensure the modal has an appropriate `aria-labelledby` or `aria-label` attribute.
+**Suggestion:** Add an `aria-labelledby` attribute to the modal and reference the `id` of the title element.
 
 ### accessibility — WCAG 2.1 1.3.1
-**File:** `ui/src/app/core/components/prompt-dialog/prompt.component.html:5`
-**Issue:** The textarea field does not have an associated label for accessibility.
-**Suggestion:** Add a 'label' element or an 'aria-label' attribute to describe the purpose of the textarea.
+**File:** `ui/src/app/core/components/prompt-dialog/prompt.component.html:4`
+**Issue:** The textarea field is missing an accessible label.
+**Suggestion:** Add an `aria-label` or `aria-labelledby` attribute to the `om-sc-textarea-field` component.
 
-### accessibility — WCAG 2.1 4.1.2
+### accessibility — WCAG 2.1 1.3.1
 **File:** `ui/src/app/executions/executions.component.html:1`
-**Issue:** The grid component does not have an accessible name or description for screen readers.
-**Suggestion:** Add an 'aria-label' or 'aria-labelledby' attribute to describe the purpose of the grid.
+**Issue:** The grid component is missing an accessible name or description.
+**Suggestion:** Add an `aria-label` or `aria-labelledby` attribute to the `ag-grid-angular` component to describe its purpose.
 
 ### accessibility — WCAG 2.1 1.3.1
 **File:** `ui/src/app/main-blotter/cancellable-repo-tooltip-content/cancellable-repo-tooltip-content.component.html:1`
-**Issue:** The tooltip content is not accessible to screen readers.
-**Suggestion:** Ensure the tooltip content is programmatically associated with the triggering element using 'aria-describedby' or similar attributes.
+**Issue:** The tooltip content is missing an accessible name or description.
+**Suggestion:** Ensure the tooltip content is associated with the triggering element using `aria-describedby` or similar attributes.
 
-### accessibility — WCAG 2.1 4.1.2
+### accessibility — WCAG 2.1 1.3.1
 **File:** `ui/src/app/main-blotter/cell-renderer-error-icon/cell-renderer-error-icon.component.html:1`
-**Issue:** The error icon does not have an accessible name or description.
-**Suggestion:** Add an 'aria-label' or 'aria-labelledby' attribute to describe the purpose of the icon.
+**Issue:** The error icon is missing an accessible description for screen readers.
+**Suggestion:** Add an `aria-label` or `aria-describedby` attribute to the `om-sc-icon` component to describe the error.
 
 ### accessibility — WCAG 2.1 1.3.1
 **File:** `ui/src/app/main-blotter/cell-renderer-shaping/cell-renderer-shaping.component.html:1`
-**Issue:** The icon with tooltip lacks a clear programmatic association for screen readers.
-**Suggestion:** Ensure the tooltip is accessible by using 'aria-describedby' or similar attributes.
+**Issue:** The shaping opportunities icon is missing a clear accessible description.
+**Suggestion:** Ensure the `aria-label` or `tooltip` attribute provides a meaningful description for screen readers.
 
 ### accessibility — WCAG 2.1 1.3.1
 **File:** `ui/src/app/main-blotter/comments-modal/comments-modal.component.html:1`
-**Issue:** The modal lacks a clear association between the title and the modal content for screen readers.
-**Suggestion:** Add an 'aria-labelledby' attribute to the modal and reference the ID of the title element.
+**Issue:** The modal component is missing an accessible name. Ensure the modal has an appropriate `aria-labelledby` or `aria-label` attribute.
+**Suggestion:** Add an `aria-labelledby` attribute to the modal and reference the `id` of the title element.
+
+### design-token
+**File:** `ui/src/app/main-blotter/comments-tooltip-content/comments-tooltip-content.component.html:3`
+**Issue:** The class 'margin-lr-m' is used, but it is unclear if it maps to a design token. Ensure it aligns with the design system token '--margin-m'.
+**Suggestion:** Verify that 'margin-lr-m' corresponds to '--margin-m' or update the class to use the correct design token.
+
+### design-token
+**File:** `ui/src/app/main-blotter/comments-tooltip-content/comments-tooltip-content.component.html:4`
+**Issue:** The class 'margin-top-s' is used, but it is unclear if it maps to a design token. Ensure it aligns with the design system token '--margin-s'.
+**Suggestion:** Verify that 'margin-top-s' corresponds to '--margin-s' or update the class to use the correct design token.
+
+### design-token
+**File:** `ui/src/app/main-blotter/download/main-blotter-download.component.html:1`
+**Issue:** The size attribute 'icon-sm' on 'om-sc-iconbutton' should be verified to ensure it aligns with the design token '--icon-size-1'.
+**Suggestion:** Ensure 'icon-sm' corresponds to '--icon-size-1' or update the size attribute to use the correct design token.
+
+### accessibility — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/main-blotter/download/main-blotter-download.component.html:1`
+**Issue:** The 'aria-label' attribute is present, but ensure it provides sufficient context for screen readers.
+**Suggestion:** Verify that 'aria-label="Download Order Blotter Data"' is descriptive and meaningful for screen reader users.
+
+### design-token
+**File:** `ui/src/app/main-blotter/drag-preview-orders/drag-preview-blotter-order.component.html:2`
+**Issue:** The class 'interactive-brand30-background' is used, but it is unclear if it maps to a design token. Ensure it aligns with the design system token for background colors.
+**Suggestion:** Verify that 'interactive-brand30-background' corresponds to a design token or update the class to use the correct design token.
+
+### design-token
+**File:** `ui/src/app/main-blotter/drag-preview-orders/drag-preview-blotter-order.component.html:6`
+**Issue:** The class 'interactive-negative30-background' is used, but it is unclear if it maps to a design token. Ensure it aligns with the design system token for background colors.
+**Suggestion:** Verify that 'interactive-negative30-background' corresponds to a design token or update the class to use the correct design token.
+
+### accessibility — WCAG 2.1 AA 1.4.1
+**File:** `ui/src/app/main-blotter/drag-preview-orders/drag-preview-blotter-order.component.html:2`
+**Issue:** The 'cursor-grabbing' class may not provide sufficient visual indication for users relying on assistive technologies.
+**Suggestion:** Ensure that the 'cursor-grabbing' state is accompanied by additional visual or textual cues for accessibility.
+
+### accessibility — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/main-blotter/main-blotter.component.html:36`
+**Issue:** The 'aria-label' attribute is missing for the ag-grid-angular component. This may cause accessibility issues for screen reader users.
+**Suggestion:** Add an 'aria-label' or 'aria-labelledby' attribute to describe the purpose of the grid.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/main-blotter/main-blotter.component.html:67`
+**Issue:** The 'om-sc-spinner' component does not have an 'aria-label' or 'role' attribute to describe its purpose.
+**Suggestion:** Add an 'aria-label' or 'role' attribute to the spinner to ensure it is accessible to screen readers.
 
 ### component-usage — WCAG 2.1 AA 1.3.1
-**File:** `ui/src/app/main-blotter/comments-tooltip-content/comments-tooltip-content.component.html:2`
-**Issue:** The use of `h6` for the comment text may not be semantically appropriate. Headers should be used for section headings, not for regular text.
-**Suggestion:** Consider using a `div` or `span` with appropriate styling instead of `h6` for the comment text.
+**File:** `ui/src/app/main-blotter/tabs/rename-dialog/rename.component.html:6`
+**Issue:** The 'om-sc-textarea-field' component is missing a label or aria-label for accessibility.
+**Suggestion:** Add a label or aria-label to the 'om-sc-textarea-field' component to ensure it is accessible.
 
-### design-token — Supernova Design Token Usage
-**File:** `ui/src/app/main-blotter/comments-tooltip-content/comments-tooltip-content.component.html:3`
-**Issue:** The class `margin-lr-m` is used, but it is unclear if it maps to a design token.
-**Suggestion:** Ensure that `margin-lr-m` is mapped to a design token like `--margin-m` for consistent spacing.
+### accessibility — WCAG 2.1 AA 3.3.2
+**File:** `ui/src/app/main-blotter/tabs/rename-dialog/rename.component.html:6`
+**Issue:** The 'om-sc-textarea-field' component is missing an explicit association with its instructions.
+**Suggestion:** Use aria-describedby to associate the instructions ('Please enter the new name for the tab.') with the textarea field.
 
-### design-token — Supernova Design Token Usage
-**File:** `ui/src/app/main-blotter/drag-preview-orders/drag-preview-blotter-order.component.html:2`
-**Issue:** The class `interactive-brand30-background` is used, but it is unclear if it maps to a design token.
-**Suggestion:** Ensure that `interactive-brand30-background` is mapped to a design token for consistent color usage.
+### accessibility — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/main-blotter/tabs/tab-settings-dialog/tab-settings.component.html:7`
+**Issue:** The 'Add New' button has both a 'title' and 'aria-label' attribute. This is redundant and can cause confusion for screen readers.
+**Suggestion:** Remove the 'title' attribute or ensure it matches the 'aria-label' value.
 
-### design-token — Supernova Design Token Usage
-**File:** `ui/src/app/main-blotter/main-blotter.component.html:5`
-**Issue:** The class `flex-main-container` is used, but it is unclear if it maps to a design token.
-**Suggestion:** Ensure that `flex-main-container` is mapped to a design token for consistent layout spacing.
+### accessibility — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/main-blotter/tabs/tab-settings-dialog/tab-settings.component.html:14`
+**Issue:** The 'Reset Defaults' button has both a 'title' and 'aria-label' attribute. This is redundant and can cause confusion for screen readers.
+**Suggestion:** Remove the 'title' attribute or ensure it matches the 'aria-label' value.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/main-blotter/tabs/tab-settings-dialog/tab-settings.component.html:20`
+**Issue:** The 'ag-grid-angular' component is missing an aria-label or aria-labelledby attribute to describe its purpose.
+**Suggestion:** Add an aria-label or aria-labelledby attribute to the 'ag-grid-angular' component to ensure it is accessible.
+
+### accessibility — WCAG 2.1 AA 2.5.3
+**File:** `ui/src/app/main-blotter/tabs/tabs.component.html:8`
+**Issue:** The 'om-sc-button' with data-testid 'tab-settings' has an unclear aria-label.
+**Suggestion:** Update the aria-label to be more descriptive, such as 'Open Blotter Tab Settings'.
+
+### accessibility — WCAG 2.1 AA 2.5.3
+**File:** `ui/src/app/main-blotter/tabs/tabs.component.html:8`
+**Issue:** The 'om-sc-button' with data-testid 'tab-settings' is missing a title attribute.
+**Suggestion:** Add a 'title' attribute to the button to provide additional context for users.
+
+### component-usage
+**File:** `ui/src/app/order-details/order-details.component.html:5`
+**Issue:** The component 'om-sc-inline-notification' is used but not listed in the provided design system components.
+**Suggestion:** Ensure 'om-sc-inline-notification' is a valid component in the design system or replace it with an equivalent component from the design system.
+
+### text-style
+**File:** `ui/src/app/order-details/order-details.component.html:20`
+**Issue:** The class 'typography-heading-10' is used for the heading, but it is not listed in the provided design tokens.
+**Suggestion:** Verify if 'typography-heading-10' is a valid text style in the design system or replace it with an appropriate text style token.
+
+### text-style
+**File:** `ui/src/app/order-details/order-details.component.html:21`
+**Issue:** The class 'typography-paragraph' is used for the paragraph, but it is not listed in the provided design tokens.
+**Suggestion:** Verify if 'typography-paragraph' is a valid text style in the design system or replace it with an appropriate text style token.
+
+### spacing
+**File:** `ui/src/app/order-details/order-details.component.html:18`
+**Issue:** The class 'gap-s' is used for spacing, but it is not listed in the provided design tokens.
+**Suggestion:** Verify if 'gap-s' is a valid spacing token in the design system or replace it with an appropriate spacing token.
+
+### color
+**File:** `ui/src/app/order-details/order-details.component.html:35`
+**Issue:** The class 'text-muted' is used for text color, but it is not listed in the provided design tokens.
+**Suggestion:** Verify if 'text-muted' is a valid color token in the design system or replace it with an appropriate color token.
+
+### color
+**File:** `ui/src/app/order-details/order-details.component.html:36`
+**Issue:** The class 'text-default' is used for text color, but it is not listed in the provided design tokens.
+**Suggestion:** Verify if 'text-default' is a valid color token in the design system or replace it with an appropriate color token.
+
+### accessibility — WCAG 2.1 AA - 4.1.2
+**File:** `ui/src/app/order-details/order-details.component.html:36`
+**Issue:** The 'data-testid' attribute is used for testing purposes but does not provide semantic meaning for assistive technologies.
+**Suggestion:** Consider using ARIA attributes or native HTML elements to provide semantic meaning for assistive technologies.
+
+### component-usage
+**File:** `ui/src/app/order-forms/allocate-form/allocate-form-placement-information/allocate-form-placement-information.component.html:1`
+**Issue:** The component 'om-sc-accordion' uses the '[alternative]' input, but it is unclear if this adheres to the design system. Ensure this property is documented and aligns with the design system.
+**Suggestion:** Verify the '[alternative]' input usage with the design system documentation or remove it if unnecessary.
+
+### design-token
+**File:** `ui/src/app/order-forms/allocate-form/allocate-form-placement-information/allocate-form-placement-information.component.html:2`
+**Issue:** The class 'gap-xs' is used, but it is unclear if it maps to a design token.
+**Suggestion:** Ensure 'gap-xs' maps to a valid design token like '--gap-xs'.
+
+### design-token
+**File:** `ui/src/app/order-forms/allocate-form/allocate-form-placement-information/allocate-form-placement-information.component.html:10`
+**Issue:** The class 'margin-bottom-l' is used, but it is unclear if it maps to a design token.
+**Suggestion:** Ensure 'margin-bottom-l' maps to a valid design token like '--margin-l'.
+
+### design-token
+**File:** `ui/src/app/order-forms/allocate-form/allocate-form-placement-information/allocate-form-placement-information.component.html:14`
+**Issue:** The class 'gap-l' is used, but it is unclear if it maps to a design token.
+**Suggestion:** Ensure 'gap-l' maps to a valid design token like '--gap-l'.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/allocate-form/allocate-form-placement-information/allocate-form-placement-information.component.html:24`
+**Issue:** The 'om-sc-select' component for 'Broker' uses '[search]' but does not specify a label or description for the search input.
+**Suggestion:** Ensure the search input has an accessible label or description for screen readers.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/allocate-form/allocate-form-placement-information/allocate-form-placement-information.component.html:33`
+**Issue:** The 'om-sc-select' component for 'Counterparty' uses '[search]' but does not specify a label or description for the search input.
+**Suggestion:** Ensure the search input has an accessible label or description for screen readers.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/allocate-form/allocate-form.component.html:3`
+**Issue:** The <span> element used for the modal label does not have a semantic role or accessible attributes.
+**Suggestion:** Consider using a <h1>, <h2>, or <h3> element for the modal label or add a role attribute to the <span>.
+
+### component-usage — Supernova Design System Compliance
+**File:** `ui/src/app/order-forms/allocate-form/allocate-form.component.html:5`
+**Issue:** The class 'display-flex-column' is used instead of a design system utility class.
+**Suggestion:** Replace 'display-flex-column' with a design system token or utility class if available.
+
+### component-usage — Supernova Design System Compliance
+**File:** `ui/src/app/order-forms/allocate-form/allocate-form.component.html:5`
+**Issue:** The class 'all-width' is used instead of a design system utility class.
+**Suggestion:** Replace 'all-width' with a design system token or utility class if available.
+
+### component-usage — Supernova Design System Compliance
+**File:** `ui/src/app/order-forms/allocate-form/allocate-form.component.html:5`
+**Issue:** The class 'position-relative' is used instead of a design system utility class.
+**Suggestion:** Replace 'position-relative' with a design system token or utility class if available.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/allocate-form/allocate-form.component.html:20`
+**Issue:** The <om-trades-grid> component does not specify ARIA roles or properties for accessibility.
+**Suggestion:** Ensure the <om-trades-grid> component includes appropriate ARIA roles and properties for grid accessibility.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/allocate-form/allocate-form.component.html:30`
+**Issue:** The <om-equity-allocation-form> component does not specify ARIA roles or properties for accessibility.
+**Suggestion:** Ensure the <om-equity-allocation-form> component includes appropriate ARIA roles and properties for form accessibility.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/allocate-form/allocate-form.component.html:40`
+**Issue:** The <om-fx-allocation-form> component does not specify ARIA roles or properties for accessibility.
+**Suggestion:** Ensure the <om-fx-allocation-form> component includes appropriate ARIA roles and properties for form accessibility.
+
+### component-usage — Supernova Design System Compliance
+**File:** `ui/src/app/order-forms/allocate-form/allocate-form.component.html:50`
+**Issue:** The class 'all-width all-height' is used instead of a design system utility class.
+**Suggestion:** Replace 'all-width all-height' with design system tokens or utility classes if available.
+
+### component-usage
+**File:** `ui/src/app/order-forms/allocate-form/equity/commission-details/equity-commission-details.component.html:1`
+**Issue:** The component <om-sc-accordion> uses the [alternative] input, but it is unclear if this is a valid design system property.
+**Suggestion:** Verify if [alternative] is a valid input for <om-sc-accordion> as per the design system documentation.
+
+### accessibility — WCAG 1.1.1
+**File:** `ui/src/app/order-forms/allocate-form/equity/commission-details/equity-commission-details.component.html:5`
+**Issue:** The icon 'emergency_home' is used to indicate an error state, but there is no accompanying text for screen readers.
+**Suggestion:** Add an aria-label or aria-hidden attribute to the <om-sc-icon> to ensure accessibility for screen readers.
+
+### accessibility — WCAG 1.1.1
+**File:** `ui/src/app/order-forms/allocate-form/equity/commission-details/equity-commission-details.component.html:8`
+**Issue:** The icon 'warning' is used to indicate a warning state, but there is no accompanying text for screen readers.
+**Suggestion:** Add an aria-label or aria-hidden attribute to the <om-sc-icon> to ensure accessibility for screen readers.
+
+### spacing
+**File:** `ui/src/app/order-forms/allocate-form/equity/commission-details/equity-commission-details.component.html:20`
+**Issue:** The class 'gap-xl' is used, but it is unclear if it maps to a valid design token.
+**Suggestion:** Ensure 'gap-xl' is defined in the design tokens (e.g., --gap-xl).
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/allocate-form/equity/equity-allocation-form.component.html:1`
+**Issue:** The form element is missing an accessible name or label.
+**Suggestion:** Add an aria-label, aria-labelledby, or a visible label to the form element to improve accessibility.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/allocate-form/equity/equity-allocation-form.component.html:2`
+**Issue:** The div with class 'td-header' is used as a heading but lacks a semantic heading tag.
+**Suggestion:** Replace the div with an appropriate heading tag (e.g., <h1>, <h2>, etc.) to improve semantic structure and accessibility.
+
+### accessibility — WCAG 2.1 AA 1.4.10
+**File:** `ui/src/app/order-forms/allocate-form/equity/equity-allocation-form.component.html:3`
+**Issue:** The 'overflow-auto' class may cause content to be hidden or inaccessible when overflowing.
+**Suggestion:** Ensure that any content hidden by 'overflow-auto' is accessible via keyboard or other assistive technologies.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/allocate-form/equity/equity-allocation-form.component.html:36`
+**Issue:** The inline notification component 'om-sc-inline-notification' is missing an accessible name or description.
+**Suggestion:** Ensure the notification has an accessible name or description using aria-label, aria-labelledby, or visible text.
+
+### component-usage
+**File:** `ui/src/app/order-forms/allocate-form/equity/trade-details/equity-trade-details.component.html:1`
+**Issue:** The 'om-sc-accordion' component is used with the '[alternative]' input. Ensure this usage aligns with the design system's intended purpose for this property.
+**Suggestion:** Verify the design system documentation for 'om-sc-accordion' to confirm the correct usage of the '[alternative]' input.
+
+### design-token
+**File:** `ui/src/app/order-forms/allocate-form/equity/trade-details/equity-trade-details.component.html:3`
+**Issue:** The class 'size-3' is used for the icon size. Ensure this corresponds to a valid design token (e.g., '--icon-size-3').
+**Suggestion:** Replace 'size-3' with the appropriate design token '--icon-size-3' if available.
+
+### design-token
+**File:** `ui/src/app/order-forms/allocate-form/equity/trade-details/equity-trade-details.component.html:3`
+**Issue:** The class 'interactive-negative30-color' is used for the icon color. Ensure this corresponds to a valid design token.
+**Suggestion:** Replace 'interactive-negative30-color' with the appropriate design token if available.
+
+### design-token
+**File:** `ui/src/app/order-forms/allocate-form/equity/trade-details/equity-trade-details.component.html:6`
+**Issue:** The class 'interactive-warning30-color' is used for the icon color. Ensure this corresponds to a valid design token.
+**Suggestion:** Replace 'interactive-warning30-color' with the appropriate design token if available.
+
+### spacing
+**File:** `ui/src/app/order-forms/allocate-form/equity/trade-details/equity-trade-details.component.html:2`
+**Issue:** The class 'gap-xs' is used for spacing. Ensure this corresponds to a valid design token (e.g., '--gap-xs').
+**Suggestion:** Replace 'gap-xs' with the appropriate design token '--gap-xs' if available.
+
+### spacing
+**File:** `ui/src/app/order-forms/allocate-form/equity/trade-details/equity-trade-details.component.html:15`
+**Issue:** The class 'gap-xl' is used for spacing. Ensure this corresponds to a valid design token (e.g., '--gap-xl').
+**Suggestion:** Replace 'gap-xl' with the appropriate design token '--gap-xl' if available.
+
+### accessibility — WCAG 1.3.1
+**File:** `ui/src/app/order-forms/allocate-form/equity/trade-details/equity-trade-details.component.html:20`
+**Issue:** The 'om-sc-textfield' component does not have an explicit 'aria-describedby' attribute for error messages.
+**Suggestion:** Add an 'aria-describedby' attribute to associate the error message with the input field for better accessibility.
+
+### accessibility — WCAG 1.3.1
+**File:** `ui/src/app/order-forms/allocate-form/equity/trade-details/equity-trade-details.component.html:30`
+**Issue:** The 'om-sc-date-picker' component does not have an explicit 'aria-describedby' attribute for error messages.
+**Suggestion:** Add an 'aria-describedby' attribute to associate the error message with the input field for better accessibility.
+
+### component-usage — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/allocate-form/fx/fx-allocation-form.component.html:5`
+**Issue:** The 'form' element is missing an explicit 'aria-labelledby' or 'aria-describedby' attribute to provide context for assistive technologies.
+**Suggestion:** Add an 'aria-labelledby' or 'aria-describedby' attribute to the 'form' element to improve accessibility.
+
+### component-usage — WCAG 2.1 AA 1.3.5
+**File:** `ui/src/app/order-forms/allocate-form/fx/fx-allocation-form.component.html:6`
+**Issue:** The 'autocomplete="off"' attribute is used on the form element, which may hinder user experience for users relying on autofill functionality.
+**Suggestion:** Consider removing 'autocomplete="off"' unless there is a specific reason to disable autofill.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/allocate-form/fx/fx-allocation-form.component.html:8`
+**Issue:** The 'data-testid' attribute is used for testing purposes but does not contribute to accessibility.
+**Suggestion:** Consider adding meaningful ARIA attributes or labels to improve accessibility.
+
+### color — WCAG 2.1 AA 1.4.3
+**File:** `ui/src/app/order-forms/allocate-form/fx/fx-allocation-form.component.html:15`
+**Issue:** The 'showWarningIndicator' property is used, but there is no indication of whether the warning state adheres to color contrast requirements.
+**Suggestion:** Ensure that the warning indicator meets WCAG 2.1 AA color contrast requirements (minimum contrast ratio of 4.5:1 for text and 3:1 for non-text elements).
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/allocate-form/fx/fx-allocation-form.component.html:30`
+**Issue:** The 'ng-container' element with 'warning-container' lacks ARIA attributes to describe its purpose or content.
+**Suggestion:** Add ARIA attributes such as 'aria-live' or 'aria-describedby' to the 'ng-container' element to improve accessibility.
+
+### component-usage
+**File:** `ui/src/app/order-forms/allocate-form/fx/trade-details/fx-forward-trade-detail/fx-forward-trade-detail.html:2`
+**Issue:** The 'om-sc-accordion' component is used with the '[alternative]' input. Ensure that this usage aligns with the design system's intended use for alternative styling.
+**Suggestion:** Verify the design system documentation for 'om-sc-accordion' to confirm the correct usage of the '[alternative]' input.
+
+### spacing
+**File:** `ui/src/app/order-forms/allocate-form/fx/trade-details/fx-forward-trade-detail/fx-forward-trade-detail.html:18`
+**Issue:** The class 'gap-l' is used for spacing, but it is unclear if it maps to a design token.
+**Suggestion:** Ensure 'gap-l' is defined as a design token (e.g., '--gap-l') in the design system and is being used correctly.
+
+### spacing
+**File:** `ui/src/app/order-forms/allocate-form/fx/trade-details/fx-forward-trade-detail/fx-forward-trade-detail.html:19`
+**Issue:** The class 'gap-xl' is used for spacing, but it is unclear if it maps to a design token.
+**Suggestion:** Ensure 'gap-xl' is defined as a design token (e.g., '--gap-xl') in the design system and is being used correctly.
+
+### accessibility — WCAG 2.1 AA - 3.3.1 Error Identification
+**File:** `ui/src/app/order-forms/allocate-form/fx/trade-details/fx-forward-trade-detail/fx-forward-trade-detail.html:24`
+**Issue:** The 'Trade date' field does not have an explicit description for its 'invalid' state.
+**Suggestion:** Ensure that the 'validationMessageMethod' provides a clear and accessible error message for screen readers.
+
+### accessibility — WCAG 2.1 AA - 3.3.1 Error Identification
+**File:** `ui/src/app/order-forms/allocate-form/fx/trade-details/fx-forward-trade-detail/fx-forward-trade-detail.html:30`
+**Issue:** The 'Value date' field does not have an explicit description for its 'invalid' state.
+**Suggestion:** Ensure that the 'validationMessageMethod' provides a clear and accessible error message for screen readers.
+
+### accessibility — WCAG 2.1 AA - 3.3.1 Error Identification
+**File:** `ui/src/app/order-forms/allocate-form/fx/trade-details/fx-forward-trade-detail/fx-forward-trade-detail.html:36`
+**Issue:** The 'Fixing date' field does not have an explicit description for its 'invalid' state.
+**Suggestion:** Ensure that the 'validationMessageMethod' provides a clear and accessible error message for screen readers.
+
+### component-usage
+**File:** `ui/src/app/order-forms/allocate-form/fx/trade-details/fx-swap-trade-detail/fx-swap-trade-detail.html:1`
+**Issue:** The component <om-sc-accordion> is used with the [alternative] input set to true, but it is unclear if this is a valid design system usage. Ensure this aligns with the design system's intended usage.
+**Suggestion:** Verify the design system documentation for <om-sc-accordion> to confirm the correct usage of the [alternative] input.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/allocate-form/fx/trade-details/fx-swap-trade-detail/fx-swap-trade-detail.html:1`
+**Issue:** The accordion component <om-sc-accordion> does not have an accessible name or description explicitly defined.
+**Suggestion:** Ensure the accordion has an accessible name using aria-label or aria-labelledby attributes.
+
+### spacing — Supernova Design Tokens
+**File:** `ui/src/app/order-forms/allocate-form/fx/trade-details/fx-swap-trade-detail/fx-swap-trade-detail.html:15`
+**Issue:** The class 'gap-l' is used, but it is unclear if it maps to a valid design token.
+**Suggestion:** Ensure 'gap-l' maps to a valid design token such as --gap-l.
+
+### color — WCAG 2.1 AA 1.4.3
+**File:** `ui/src/app/order-forms/allocate-form/fx/trade-details/fx-swap-trade-detail/fx-swap-trade-detail.html:6`
+**Issue:** The color class 'interactive-negative30-color' may not meet WCAG contrast requirements.
+**Suggestion:** Verify the color contrast ratio of 'interactive-negative30-color' against its background to ensure it meets WCAG 2.1 AA standards.
+
+### color — WCAG 2.1 AA 1.4.3
+**File:** `ui/src/app/order-forms/allocate-form/fx/trade-details/fx-swap-trade-detail/fx-swap-trade-detail.html:8`
+**Issue:** The color class 'interactive-warning30-color' may not meet WCAG contrast requirements.
+**Suggestion:** Verify the color contrast ratio of 'interactive-warning30-color' against its background to ensure it meets WCAG 2.1 AA standards.
+
+### accessibility — WCAG 2.1 AA - 3.2.2 (On Input)
+**File:** `ui/src/app/order-forms/allocate-form/repo/repo-allocation-form.component.html:10`
+**Issue:** The form element is missing a submit button. Forms should have a submit button to ensure accessibility for keyboard and assistive technology users.
+**Suggestion:** Add a submit button to the form element.
+
+### accessibility — WCAG 2.1 AA - 1.3.1 (Info and Relationships)
+**File:** `ui/src/app/order-forms/allocate-form/repo/repo-allocation-form.component.html:10`
+**Issue:** The form element is missing an explicit label for the autocomplete attribute. This can cause issues for assistive technologies.
+**Suggestion:** Ensure that the autocomplete attribute is used correctly and that all form fields have explicit labels.
+
+### design-token — Supernova guidelines
+**File:** `ui/src/app/order-forms/allocate-form/repo/repo-allocation-form.component.html:12`
+**Issue:** The 'overflow-hidden' class might not be using a design token for spacing or layout.
+**Suggestion:** Verify if a design token exists for 'overflow-hidden' and replace the class with the token if applicable.
+
+### accessibility — WCAG 2.1 AA - 2.1.1 (Keyboard)
+**File:** `ui/src/app/order-forms/allocate-form/repo/repo-allocation-form.component.html:16`
+**Issue:** The 'order-form-fields' div has 'overflow-auto' class applied, which may cause issues for keyboard navigation if content is not fully accessible.
+**Suggestion:** Ensure that all content within the 'overflow-auto' container is accessible via keyboard and screen readers.
+
+### component-usage
+**File:** `ui/src/app/order-forms/allocate-form/repo/repo-multi-edit-allocate-form/multi-edit-trade-details/multi-edit-trade-details.component.html:1`
+**Issue:** The 'om-sc-accordion' component uses the 'alternative' property, but it is unclear if this aligns with the design system's intended usage. Ensure this property is documented and used correctly.
+**Suggestion:** Verify the 'alternative' property in the design system documentation and confirm its intended use.
+
+### component-usage
+**File:** `ui/src/app/order-forms/allocate-form/repo/repo-multi-edit-allocate-form/multi-edit-trade-details/multi-edit-trade-details.component.html:6`
+**Issue:** The 'om-sc-badge' component uses the 'variant="important"' property. Ensure this variant is defined in the design system and used appropriately.
+**Suggestion:** Check the design system documentation for the 'important' variant of 'om-sc-badge' and confirm its usage.
+
+### design-token
+**File:** `ui/src/app/order-forms/allocate-form/repo/repo-multi-edit-allocate-form/multi-edit-trade-details/multi-edit-trade-details.component.html:12`
+**Issue:** The 'gap-xl' class is used for spacing, but it is unclear if it maps to a design token.
+**Suggestion:** Ensure 'gap-xl' is defined as a design token in the design system and is used consistently.
+
+### design-token
+**File:** `ui/src/app/order-forms/allocate-form/repo/repo-multi-edit-allocate-form/multi-edit-trade-details/multi-edit-trade-details.component.html:47`
+**Issue:** The 'margin-top-xl' class is used for spacing, but it is unclear if it maps to a design token.
+**Suggestion:** Ensure 'margin-top-xl' is defined as a design token in the design system and is used consistently.
+
+### text-style
+**File:** `ui/src/app/order-forms/allocate-form/repo/repo-multi-edit-allocate-form/repo-multi-edit-allocate-form.component.html:1`
+**Issue:** The 'typography-body' class is used, but it is unclear if it aligns with the design system's text styles.
+**Suggestion:** Verify that 'typography-body' is a defined text style in the design system and is used correctly.
+
+### design-token
+**File:** `ui/src/app/order-forms/allocate-form/repo/repo-multi-edit-allocate-form/repo-multi-edit-allocate-form.component.html:1`
+**Issue:** The 'margin-m' class is used for spacing, but it is unclear if it maps to a design token.
+**Suggestion:** Ensure 'margin-m' is defined as a design token in the design system and is used consistently.
+
+### component-usage
+**File:** `ui/src/app/order-forms/allocate-form/shared/comments/comments.component.html:1`
+**Issue:** The 'om-sc-accordion' component is used with the 'alternative' input, but it's unclear if this is a valid property based on the provided component list.
+**Suggestion:** Verify if 'alternative' is a valid input for 'om-sc-accordion' and remove it if not applicable.
+
+### spacing
+**File:** `ui/src/app/order-forms/allocate-form/shared/comments/comments.component.html:2`
+**Issue:** The class 'badge-align' is used for spacing, but it is unclear if it adheres to the design system's spacing tokens.
+**Suggestion:** Ensure 'badge-align' uses spacing tokens from the design system, such as '--gap-s', '--gap-m', etc.
+
+### component-usage
+**File:** `ui/src/app/order-forms/allocate-form/shared/placement-information/placement-information.component.html:2`
+**Issue:** The 'alternative' input property on the 'om-sc-accordion' component is used, but its purpose and effect are unclear. Ensure this aligns with the design system's intended usage.
+**Suggestion:** Verify the 'alternative' property in the design system documentation and ensure it is used correctly.
+
+### accessibility — WCAG 2.1 AA 4.1.3
+**File:** `ui/src/app/order-forms/allocate-form/shared/placement-information/placement-information.component.html:13`
+**Issue:** The 'om-sc-inline-notification' component has a 'role="alert"', but it is unclear if it is dynamically updated. Alerts should only be used for dynamic content changes.
+**Suggestion:** Ensure the 'om-sc-inline-notification' component is used for dynamic updates and not static content.
+
+### design-token
+**File:** `ui/src/app/order-forms/allocate-form/shared/placement-information/placement-information.component.html:17`
+**Issue:** The class 'gap-xl' is used, but it is unclear if it maps to a valid design token.
+**Suggestion:** Verify that 'gap-xl' corresponds to a valid design token such as '--gap-xl'. If not, replace it with a valid token.
+
+### component-usage
+**File:** `ui/src/app/order-forms/amend-allocations-form/amend-allocations-form-placement-information/amend-allocations-form-placement-information.component.html:1`
+**Issue:** The 'om-sc-accordion' component is used with the '[alternative]' attribute, but it is unclear if this is a valid design system property. Verify if '[alternative]' is a supported property for this component.
+**Suggestion:** Check the design system documentation for 'om-sc-accordion' to confirm if '[alternative]' is a valid property and remove it if not.
+
+### accessibility — WCAG 2.1 AA 3.3.1
+**File:** `ui/src/app/order-forms/amend-allocations-form/amend-allocations-form-placement-information/amend-allocations-form-placement-information.component.html:33`
+**Issue:** The 'om-sc-select' component for 'Counterparty' does not include a required attribute or validation feedback, which may lead to accessibility issues.
+**Suggestion:** Add validation feedback or a required attribute if this field is mandatory.
+
+### component-usage — Supernova-guideline
+**File:** `ui/src/app/order-forms/amend-allocations-form/amend-allocations-form.component.html:2`
+**Issue:** The 'om-sc-modal' component is used with a hardcoded size value ('large').
+**Suggestion:** Consider using a design token for the size value to ensure consistency with the design system.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/amend-allocations-form/amend-allocations-form.component.html:20`
+**Issue:** The form element is missing a 'role' attribute.
+**Suggestion:** Add a 'role' attribute to the form element to explicitly define its purpose.
+
+### design-token — Supernova-guideline
+**File:** `ui/src/app/order-forms/amend-allocations-form/amend-allocations-form.component.html:22`
+**Issue:** The 'class' attribute uses custom CSS classes like 'position-relative' and 'display-flex'.
+**Suggestion:** Replace custom CSS classes with design system tokens or utility classes if available.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/amend-allocations-form/amend-allocations-form.component.html:26`
+**Issue:** The 'tabs.selectedTabId' value is used to determine the active tab, but there is no indication of the active tab for screen readers.
+**Suggestion:** Ensure the active tab is programmatically indicated using 'aria-selected' or similar attributes.
+
+### component-usage
+**File:** `ui/src/app/order-forms/assign-order-form/assign-order-form.component.html:1`
+**Issue:** Custom component <om-sc-task-frame> is used but not listed in the provided design system components.
+**Suggestion:** Ensure <om-sc-task-frame> adheres to the design system or replace it with a compliant component.
+
+### component-usage
+**File:** `ui/src/app/order-forms/assign-order-form/assign-order-form.component.html:10`
+**Issue:** Custom component <om-sc-inline-notification> is used but not listed in the provided design system components.
+**Suggestion:** Ensure <om-sc-inline-notification> adheres to the design system or replace it with a compliant component.
+
+### component-usage
+**File:** `ui/src/app/order-forms/assign-order-form/assign-order-form.component.html:26`
+**Issue:** Custom component <om-sc-radio-input> is used but not listed in the provided design system components.
+**Suggestion:** Ensure <om-sc-radio-input> adheres to the design system or replace it with a compliant component.
+
+### component-usage
+**File:** `ui/src/app/order-forms/assign-order-form/assign-order-form.component.html:43`
+**Issue:** Custom component <om-sc-select-field> is used but not listed in the provided design system components.
+**Suggestion:** Ensure <om-sc-select-field> adheres to the design system or replace it with a compliant component.
+
+### design-token
+**File:** `ui/src/app/order-forms/assign-order-form/assign-order-form.component.html:5`
+**Issue:** Custom spacing classes (e.g., 'padding-lr-l', 'gap-l') are used instead of design tokens.
+**Suggestion:** Replace custom spacing classes with design tokens like --gap-l or --margin-l.
+
+### design-token
+**File:** `ui/src/app/order-forms/assign-order-form/assign-order-form.component.html:10`
+**Issue:** Custom spacing class 'padding-tb-l' is used instead of design tokens.
+**Suggestion:** Replace 'padding-tb-l' with a design token like --padding-l.
+
+### design-token
+**File:** `ui/src/app/order-forms/assign-order-form/assign-order-form.component.html:26`
+**Issue:** Custom spacing class 'padding-tb-s' is used instead of design tokens.
+**Suggestion:** Replace 'padding-tb-s' with a design token like --padding-s.
+
+### text-style
+**File:** `ui/src/app/order-forms/assign-order-form/assign-order-form.component.html:19`
+**Issue:** Custom typography class 'typography-paragraph' is used instead of design tokens.
+**Suggestion:** Replace 'typography-paragraph' with a design token like --font-size or --line-height.
+
+### text-style
+**File:** `ui/src/app/order-forms/assign-order-form/assign-order-form.component.html:21`
+**Issue:** Custom typography class 'typography-block-title' is used instead of design tokens.
+**Suggestion:** Replace 'typography-block-title' with a design token like --font-size or --font-weight.
+
+### accessibility — WCAG 2.1 SC 1.3.1
+**File:** `ui/src/app/order-forms/assign-order-form/assign-order-form.component.html:1`
+**Issue:** The <span> element with slot='label' may not be semantically appropriate for labeling the <om-sc-task-frame>.
+**Suggestion:** Use a <label> or aria-labelledby attribute to ensure proper accessibility.
+
+### component-usage — Supernova-guideline
+**File:** `ui/src/app/order-forms/capture-form-placement-information/capture-form-placement-information.component.html:1`
+**Issue:** The component <om-sc-accordion> uses a custom property '[alternative]'. Ensure this property is defined in the design system and follows the guidelines.
+**Suggestion:** Verify if '[alternative]' is a valid property in the design system and document its usage.
+
+### spacing — Supernova-guideline
+**File:** `ui/src/app/order-forms/capture-form-placement-information/capture-form-placement-information.component.html:2`
+**Issue:** The class 'gap-xs' does not match any defined spacing tokens.
+**Suggestion:** Replace 'gap-xs' with a valid spacing token such as '--gap-xs'.
+
+### accessibility — WCAG 2.1 AA 3.3.2
+**File:** `ui/src/app/order-forms/capture-form-placement-information/capture-form-placement-information.component.html:17`
+**Issue:** The <om-sc-select> component for 'Trading platform' does not have a 'required' attribute, but it appears to be a mandatory field.
+**Suggestion:** Add the 'required' attribute to the <om-sc-select> component to indicate that it is a mandatory field.
+
+### accessibility — WCAG 2.1 AA 3.3.2
+**File:** `ui/src/app/order-forms/capture-form-placement-information/capture-form-placement-information.component.html:43`
+**Issue:** The <om-sc-select> component for 'Counterparty' does not have a 'required' attribute, but it appears to be a mandatory field.
+**Suggestion:** Add the 'required' attribute to the <om-sc-select> component to indicate that it is a mandatory field.
+
+### component-usage — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/change-desk-form/change-desk-form.component.html:2`
+**Issue:** The 'om-sc-modal' component is used without specifying a title or accessible name for screen readers.
+**Suggestion:** Add an accessible title or aria-label to the 'om-sc-modal' component to ensure it is properly identified by assistive technologies.
+
+### component-usage — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/change-desk-form/change-desk-form.component.html:13`
+**Issue:** The 'om-sc-inline-notification' component does not have an accessible name or description for screen readers.
+**Suggestion:** Ensure the 'om-sc-inline-notification' component has an aria-label or aria-describedby attribute to provide context for screen readers.
+
+### component-usage — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/competing-bids/actions-button/actions-button.component.html:2`
+**Issue:** The 'om-sc-button' component is used without specifying an accessible name or label.
+**Suggestion:** Add an aria-label or aria-labelledby attribute to the 'om-sc-button' component to ensure it is accessible.
+
+### component-usage — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/order-forms/competing-bids/actions-button/actions-button.component.html:3`
+**Issue:** The 'om-sc-icon' component does not have an accessible name or description.
+**Suggestion:** Ensure the 'om-sc-icon' component has an aria-label or aria-hidden attribute to provide context or hide it from assistive technologies.
+
+### component-usage — N/A
+**File:** `ui/src/app/order-forms/competing-bids/competing-bids.component.html:5`
+**Issue:** The 'alternative' input on the 'om-sc-accordion' component is not documented in the design system. Ensure this is a valid and supported property.
+**Suggestion:** Verify the 'alternative' input with the design system documentation or remove it if unsupported.
+
+### design-token — N/A
+**File:** `ui/src/app/order-forms/competing-bids/competing-bids.component.html:8`
+**Issue:** The 'gap-xs' class is used, but it is unclear if it maps to a design token. Ensure it aligns with the design system spacing tokens.
+**Suggestion:** Verify that 'gap-xs' corresponds to a valid design token like '--gap-xs'.
+
+### design-token — N/A
+**File:** `ui/src/app/order-forms/competing-bids/competing-bids.component.html:20`
+**Issue:** The 'margin-bottom-l' class is used, but it is unclear if it maps to a design token. Ensure it aligns with the design system spacing tokens.
+**Suggestion:** Verify that 'margin-bottom-l' corresponds to a valid design token like '--margin-l'.
+
+### design-token — N/A
+**File:** `ui/src/app/order-forms/competing-bids/competing-bids.component.html:63`
+**Issue:** The 'margin-left-m' class is used, but it is unclear if it maps to a design token. Ensure it aligns with the design system spacing tokens.
+**Suggestion:** Verify that 'margin-left-m' corresponds to a valid design token like '--margin-m'.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/competing-bids/repo-competing-bids/repo-competing-bids.component.html:1`
+**Issue:** The 'om-competing-bids' component has multiple inputs and outputs, but there is no indication of how they are announced to screen readers.
+**Suggestion:** Ensure that all inputs and outputs have appropriate ARIA roles, labels, and descriptions for accessibility.
+
+### component-usage — WCAG 2.1 AA 1.4.3
+**File:** `ui/src/app/order-forms/fx-capture-form/fx-capture-form.component.html:1`
+**Issue:** The component <om-sc-modal> is used, but it is unclear if it adheres to the design system's modal component specifications.
+**Suggestion:** Ensure <om-sc-modal> follows the design system's modal component guidelines, including size tokens and accessibility features.
+
+### spacing — Supernova guidelines
+**File:** `ui/src/app/order-forms/fx-capture-form/fx-capture-form.component.html:9`
+**Issue:** The class 'position-relative overflow-hidden display-flex all-width' is used, but it is unclear if spacing tokens from the design system are applied.
+**Suggestion:** Ensure spacing tokens (e.g., --gap-m, --margin-s) are used for consistent spacing.
+
+### color — WCAG 2.1 AA 1.4.3
+**File:** `ui/src/app/order-forms/fx-capture-form/fx-capture-form.component.html:11`
+**Issue:** The <div> with class 'order-form-fields' may not have sufficient color contrast for text and background.
+**Suggestion:** Verify that text and background colors meet the minimum contrast ratio of 4.5:1 for normal text.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/fx-capture-form/fx-capture-form.component.html:20`
+**Issue:** The <om-capture-form-placement-information> component does not specify ARIA roles or properties for accessibility.
+**Suggestion:** Ensure <om-capture-form-placement-information> includes appropriate ARIA roles and properties to support assistive technologies.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/fx-capture-form/fx-capture-form.component.html:25`
+**Issue:** The <om-trade-times> component does not specify ARIA roles or properties for accessibility.
+**Suggestion:** Ensure <om-trade-times> includes appropriate ARIA roles and properties to support assistive technologies.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/fx-capture-form/fx-capture-form.component.html:30`
+**Issue:** The <om-competing-bids> component does not specify ARIA roles or properties for accessibility.
+**Suggestion:** Ensure <om-competing-bids> includes appropriate ARIA roles and properties to support assistive technologies.
+
+### component-usage — Supernova-guideline
+**File:** `ui/src/app/order-forms/instrument-agnostic-regulatory/regulatory.component.html:5`
+**Issue:** The class 'display-flex-column' is used multiple times. Consider using a design system component or token for consistent layout.
+**Suggestion:** Replace 'display-flex-column' with a design system component or token that provides a consistent flex column layout.
+
+### design-token — Supernova-guideline
+**File:** `ui/src/app/order-forms/instrument-agnostic-regulatory/regulatory.component.html:5`
+**Issue:** Custom spacing classes 'gap-xl', 'padding-tb-m', and 'padding-lr-l' are used. Ensure these align with design system spacing tokens.
+**Suggestion:** Verify that 'gap-xl', 'padding-tb-m', and 'padding-lr-l' map to design system spacing tokens like '--gap-xl', '--margin-m', etc.
+
+### text-style — Supernova-guideline
+**File:** `ui/src/app/order-forms/instrument-agnostic-regulatory/regulatory.component.html:7`
+**Issue:** The class 'typography-body' is used for text styling. Ensure it aligns with the design system's text styles.
+**Suggestion:** Verify that 'typography-body' corresponds to a design system text style token.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/instrument-agnostic-regulatory/regulatory.component.html:7`
+**Issue:** The text 'MiFID II' is not associated with a semantic heading element.
+**Suggestion:** Use a semantic heading element (e.g., <h2>) instead of <span> for the 'MiFID II' text to improve accessibility and document structure.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/instrument-agnostic-regulatory/regulatory.component.html:23`
+**Issue:** The 'grid-container' class is used, but there is no indication of ARIA roles or attributes for accessibility.
+**Suggestion:** Ensure that the 'grid-container' class includes appropriate ARIA roles and properties to convey its purpose to assistive technologies.
+
+### component-usage
+**File:** `ui/src/app/order-forms/irs-capture-form/irs-capture-form.component.html:1`
+**Issue:** The 'om-sc-modal' component is used, but there is no indication of whether it complies with the design system's modal component specifications.
+**Suggestion:** Ensure 'om-sc-modal' adheres to the design system's modal component guidelines, including size, spacing, and accessibility features.
+
+### component-usage
+**File:** `ui/src/app/order-forms/irs-capture-form/irs-capture-form.component.html:7`
+**Issue:** The 'om-orders-grid' component is used, but its design system compliance is unclear.
+**Suggestion:** Verify that 'om-orders-grid' follows the design system's grid component specifications, including spacing, alignment, and responsiveness.
+
+### text-style
+**File:** `ui/src/app/order-forms/irs-capture-form/irs-capture-form.component.html:2`
+**Issue:** The text 'Capture Trade' is not explicitly styled using design system tokens.
+**Suggestion:** Apply typography tokens from the design system to ensure consistent text styling.
+
+### spacing
+**File:** `ui/src/app/order-forms/irs-capture-form/irs-capture-form.component.html:8`
+**Issue:** The 'position-relative' class is used, but spacing tokens are not explicitly applied.
+**Suggestion:** Use spacing tokens (e.g., --gap-m, --margin-s) from the design system to ensure consistent spacing.
+
+### accessibility — WCAG 2.1 2.4.7
+**File:** `ui/src/app/order-forms/irs-capture-form/irs-capture-form.component.html:28`
+**Issue:** The 'om-sc-tab-strip' component may not have sufficient focus indicators for keyboard navigation.
+**Suggestion:** Ensure the tab strip component has visible focus indicators and supports keyboard navigation.
+
+### component-usage — N/A
+**File:** `ui/src/app/order-forms/irs-capture-form/trade-details/irs-trade-details.component.html:1`
+**Issue:** The 'om-sc-accordion' component uses the 'alternative' property, but it is unclear if this property aligns with the design system's guidelines.
+**Suggestion:** Verify if the 'alternative' property is part of the design system and ensure its usage is consistent with the guidelines.
+
+### accessibility — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/order-forms/irs-capture-form/trade-details/irs-trade-details.component.html:2`
+**Issue:** The 'emergency_home' icon lacks an accessible label or description.
+**Suggestion:** Add an aria-label or aria-labelledby attribute to provide a meaningful description for screen readers.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/irs-capture-form/trade-details/irs-trade-details.component.html:20`
+**Issue:** The 'Net Payment' number field has a placeholder but no associated accessible name.
+**Suggestion:** Ensure the 'label' attribute is correctly associated with the input field using 'for' and 'id' attributes or use aria-labelledby.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/irs-capture-form/trade-details/irs-trade-details.component.html:28`
+**Issue:** The 'FX Rate' number field has a placeholder but no associated accessible name.
+**Suggestion:** Ensure the 'label' attribute is correctly associated with the input field using 'for' and 'id' attributes or use aria-labelledby.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/irs-capture-form/trade-details/irs-trade-details.component.html:38`
+**Issue:** The 'om-sc-inline-notification' component does not have a clear mechanism for screen readers to access the notification content.
+**Suggestion:** Ensure the notification content is accessible by adding appropriate ARIA roles and properties, such as 'role="alert"' or 'aria-live="polite"'.
+
+### component-usage — WCAG 2.1 AA 3.1.2
+**File:** `ui/src/app/order-forms/orders-grid/orders-grid.component.html:2`
+**Issue:** The use of `textContent` binding for dynamic content may not be ideal for localization or accessibility.
+**Suggestion:** Consider using Angular's interpolation syntax (e.g., `{{ selectedOrderCount + ' order selected' }}`) to ensure better compatibility with localization and accessibility tools.
+
+### design-token — Supernova Design Token Compliance
+**File:** `ui/src/app/order-forms/orders-grid/orders-grid.component.html:2`
+**Issue:** The class `padding-tb-s` suggests spacing is hardcoded or not using design tokens.
+**Suggestion:** Ensure spacing values are derived from design tokens (e.g., `--gap-s`) to maintain design system compliance.
+
+### text-style — Supernova Text Style Compliance
+**File:** `ui/src/app/order-forms/orders-grid/orders-grid.component.html:2`
+**Issue:** The class `typography-body` is used, but it is unclear if it aligns with the design system's text styles.
+**Suggestion:** Verify that `typography-body` adheres to the design system's defined text styles.
+
+### accessibility — WCAG 2.1 AA 3.3.2
+**File:** `ui/src/app/order-forms/orders-grid/orders-grid.component.html:15`
+**Issue:** The `rowSelection` attribute is set to `single`, but there is no indication of how this is communicated to users.
+**Suggestion:** Provide additional context or instructions for users on how to interact with single-selection rows, such as using `aria-describedby`.
 
 ### accessibility — WCAG 2.1 AA 2.5.1
-**File:** `ui/src/app/main-blotter/main-blotter.component.html:5`
-**Issue:** The `tooltipShowDelay` value of 500ms may be too short for users with motor impairments.
-**Suggestion:** Consider increasing the `tooltipShowDelay` to at least 1000ms to accommodate users with motor impairments.
+**File:** `ui/src/app/order-forms/orders-grid/orders-grid.component.html:15`
+**Issue:** The `tooltipShowDelay` attribute is set to `0`, which may cause tooltips to appear too quickly and disrupt user experience.
+**Suggestion:** Consider increasing the `tooltipShowDelay` value to provide a better user experience, especially for users with motor impairments.
 
-## ℹ️ Infos (2264)
+### component-usage — N/A
+**File:** `ui/src/app/order-forms/place-form/components/instrument-agnostic-trade-details-form/instrument-agnostic-trade-details-form.component.html:1`
+**Issue:** The 'om-sc-accordion' component uses the '[alternative]' input, but it's unclear if this is a design-system-compliant property.
+**Suggestion:** Verify if '[alternative]' is a valid and documented property for 'om-sc-accordion' in the design system.
+
+### spacing — N/A
+**File:** `ui/src/app/order-forms/place-form/components/instrument-agnostic-trade-details-form/instrument-agnostic-trade-details-form.component.html:12`
+**Issue:** The 'margin-bottom-l' class is used, but it is unclear if it maps to a design token.
+**Suggestion:** Ensure 'margin-bottom-l' maps to a design token such as '--margin-l' from the design system.
+
+### spacing — N/A
+**File:** `ui/src/app/order-forms/place-form/components/instrument-agnostic-trade-details-form/instrument-agnostic-trade-details-form.component.html:15`
+**Issue:** The 'gap-xl' class is used, but it is unclear if it maps to a design token.
+**Suggestion:** Ensure 'gap-xl' maps to a design token such as '--gap-xl' from the design system.
+
+### accessibility — WCAG 2.1 AA 3.3.1
+**File:** `ui/src/app/order-forms/place-form/components/instrument-agnostic-trade-details-form/instrument-agnostic-trade-details-form.component.html:25`
+**Issue:** The 'om-sc-number-field' component does not have an explicit 'aria-describedby' attribute for error messages.
+**Suggestion:** Ensure that error messages are associated with the input field using 'aria-describedby'.
+
+### accessibility — WCAG 2.1 AA 3.3.1
+**File:** `ui/src/app/order-forms/place-form/components/instrument-agnostic-trade-details-form/instrument-agnostic-trade-details-form.component.html:33`
+**Issue:** The 'om-sc-select-tree' component does not have an explicit 'aria-describedby' attribute for error messages.
+**Suggestion:** Ensure that error messages are associated with the input field using 'aria-describedby'.
+
+### accessibility — WCAG 2.1 AA 3.3.1
+**File:** `ui/src/app/order-forms/place-form/components/instrument-agnostic-trade-details-form/instrument-agnostic-trade-details-form.component.html:41`
+**Issue:** The 'om-sc-date-picker-field' component does not have an explicit 'aria-describedby' attribute for error messages.
+**Suggestion:** Ensure that error messages are associated with the input field using 'aria-describedby'.
+
+### design-token — N/A
+**File:** `ui/src/app/order-forms/place-form/components/place-form-placement-information/place-form-placement-information.component.html:6`
+**Issue:** The class 'gap-m' does not use a design token for spacing.
+**Suggestion:** Replace 'gap-m' with a design token such as '--gap-m'.
+
+### design-token — N/A
+**File:** `ui/src/app/order-forms/place-form/components/place-form-placement-information/place-form-placement-information.component.html:20`
+**Issue:** The class 'gap-xl' does not use a design token for spacing.
+**Suggestion:** Replace 'gap-xl' with a design token such as '--gap-xl'.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/place-form/components/place-form-placement-information/place-form-placement-information.component.html:12`
+**Issue:** The 'om-sc-select-tree' component is missing an accessible name for the search input.
+**Suggestion:** Ensure the search input has an accessible name using 'aria-label' or 'aria-labelledby'.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/place-form/components/place-form-placement-information/place-form-placement-information.component.html:27`
+**Issue:** The 'om-sc-textarea-field' component is missing an accessible description for the 'Notes' field.
+**Suggestion:** Provide an accessible description using 'aria-describedby' or ensure the label is sufficient.
+
+### accessibility — WCAG 2.1 AA 1.1.1
+**File:** `ui/src/app/order-forms/place-form/components/place-form-placement-information/place-form-placement-information.component.html:6`
+**Issue:** The icons used for error and warning states do not have accessible labels.
+**Suggestion:** Add 'aria-label' or 'aria-hidden' attributes to the icons to ensure accessibility.
+
+### component-usage — Supernova-guideline
+**File:** `ui/src/app/order-forms/place-form/components/place-form-placement-time/place-form-placement-time.component.html:4`
+**Issue:** The 'om-sc-badge' component is used without specifying a design token for spacing or alignment.
+**Suggestion:** Use design tokens for spacing and alignment, such as '--components-badgeSpacing' or '--gap-xs', to ensure consistency.
+
+### design-token — Supernova-guideline
+**File:** `ui/src/app/order-forms/place-form/components/place-form-placement-time/place-form-placement-time.component.html:11`
+**Issue:** The class 'display-flex-column' is used for layout, but it is unclear if it aligns with the design system's spacing tokens.
+**Suggestion:** Replace 'display-flex-column' with a design token-based spacing class, such as '--gap-xl' or '--gap-m', if applicable.
+
+### design-token — Supernova-guideline
+**File:** `ui/src/app/order-forms/place-form/components/place-form-placement-time/place-form-placement-time.component.html:13`
+**Issue:** The class 'gap-xl' is used for spacing, but it is unclear if it maps to a design token.
+**Suggestion:** Ensure 'gap-xl' corresponds to a design token like '--gap-xl'. If not, replace it with the appropriate token.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/place-form/components/place-form-placement-time/place-form-placement-time.component.html:33`
+**Issue:** The 'om-sc-textfield' component uses '[readonly]' attribute, but it is unclear if this state is communicated to assistive technologies.
+**Suggestion:** Ensure the 'readonly' state is properly conveyed to assistive technologies using ARIA attributes if necessary.
+
+### accessibility — WCAG 2.1 AA 4.1.3
+**File:** `ui/src/app/order-forms/place-form/components/place-form-placement-time/place-form-placement-time.component.html:39`
+**Issue:** The error messages inside 'om-sc-feedback' components are conditionally rendered, which may not be announced to screen readers.
+**Suggestion:** Use ARIA live regions to ensure error messages are announced to screen readers when they appear.
+
+### component-usage
+**File:** `ui/src/app/order-forms/place-form/components/place-form-trade-details/place-form-trade-details.component.html:1`
+**Issue:** The 'om-sc-accordion' component uses the '[alternative]' input, but it is unclear if this is a valid design system property.
+**Suggestion:** Verify if '[alternative]' is a valid property for 'om-sc-accordion' in the design system. If not, remove or replace it.
+
+### design-token
+**File:** `ui/src/app/order-forms/place-form/components/place-form-trade-details/place-form-trade-details.component.html:3`
+**Issue:** The 'badge-align' class is used, but it is unclear if it adheres to the design system's spacing tokens.
+**Suggestion:** Ensure that the 'badge-align' class uses spacing tokens from the design system, such as '--gap-s', '--gap-m', etc.
+
+### design-token
+**File:** `ui/src/app/order-forms/place-form/components/place-form-trade-details/place-form-trade-details.component.html:10`
+**Issue:** The 'margin-bottom-l' class is used, but it is unclear if it adheres to the design system's spacing tokens.
+**Suggestion:** Ensure that the 'margin-bottom-l' class uses spacing tokens from the design system, such as '--margin-l', '--margin-m', etc.
+
+### design-token
+**File:** `ui/src/app/order-forms/place-form/components/place-form-trade-details/place-form-trade-details.component.html:14`
+**Issue:** The 'gap-xl' class is used in the 'grid-container', but it is unclear if it adheres to the design system's spacing tokens.
+**Suggestion:** Ensure that the 'gap-xl' class uses spacing tokens from the design system, such as '--gap-xl'.
+
+### accessibility — WCAG 2.1 AA 4.1.3
+**File:** `ui/src/app/order-forms/place-form/components/place-form-trade-details/place-form-trade-details.component.html`
+**Issue:** The use of '@if' conditional rendering may lead to dynamic content updates that are not announced to screen readers.
+**Suggestion:** Ensure that dynamic content updates are announced to assistive technologies using ARIA live regions or similar techniques.
+
+### component-usage — WCAG 4.1.2
+**File:** `ui/src/app/order-forms/place-form/equities/equities-place-form.html:3`
+**Issue:** The form element is missing a 'name' attribute.
+**Suggestion:** Add a 'name' attribute to the form element to ensure proper identification and accessibility.
+
+### design-token — Supernova Design Token Usage
+**File:** `ui/src/app/order-forms/place-form/equities/equities-place-form.html:11`
+**Issue:** The class 'gap-xl' is used but not mapped to a design token.
+**Suggestion:** Replace 'gap-xl' with a design token such as '--gap-xl' to ensure consistency with the design system.
+
+### design-token — Supernova Design Token Usage
+**File:** `ui/src/app/order-forms/place-form/equities/equities-place-form.html:30`
+**Issue:** The class 'gap-xl' is used but not mapped to a design token.
+**Suggestion:** Replace 'gap-xl' with a design token such as '--gap-xl' to ensure consistency with the design system.
+
+### accessibility — WCAG 1.3.1
+**File:** `ui/src/app/order-forms/place-form/equities/equities-place-form.html:36`
+**Issue:** The date picker field is missing an accessible label.
+**Suggestion:** Ensure the date picker field has an accessible label by using the 'aria-label' or 'aria-labelledby' attribute.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/place-form/fx/fx-place-form.component.html:1`
+**Issue:** The form element is missing a descriptive label or title attribute.
+**Suggestion:** Add a descriptive label or title attribute to the form element to improve accessibility.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/place-form/fx/fx-place-form.component.html:1`
+**Issue:** The form element is missing an ARIA role or landmark to improve navigation for assistive technologies.
+**Suggestion:** Add a role attribute (e.g., role='form') or use a landmark element (e.g., <main>, <section>) to improve accessibility.
+
+### accessibility — WCAG 2.1 AA 1.3.5
+**File:** `ui/src/app/order-forms/place-form/fx/fx-place-form.component.html:2`
+**Issue:** The 'autocomplete' attribute is set to 'off', which may hinder users relying on autofill functionality.
+**Suggestion:** Consider enabling autocomplete for the form fields to improve usability and accessibility.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/place-form/fx/fx-place-form.component.html:30`
+**Issue:** The inline notification component 'om-sc-inline-notification' is used but its ARIA roles and attributes are not verified.
+**Suggestion:** Ensure that 'om-sc-inline-notification' uses appropriate ARIA roles (e.g., role='alert') and is keyboard accessible.
+
+### design-token
+**File:** `ui/src/app/order-forms/place-form/fx/fx-place-form.component.html:30`
+**Issue:** The class 'margin-bottom-m' is used but its mapping to a design token is not verified.
+**Suggestion:** Ensure that 'margin-bottom-m' is mapped to a design token (e.g., --margin-m) from the design system.
+
+### component-usage — Supernova-guidelines
+**File:** `ui/src/app/order-forms/place-form/place-form.component.html:1`
+**Issue:** The 'om-sc-modal' component is used, but it is not listed in the provided design system components.
+**Suggestion:** Ensure that 'om-sc-modal' is a valid component in the design system or replace it with an equivalent design system component if available.
+
+### design-token — Supernova-guidelines
+**File:** `ui/src/app/order-forms/place-form/place-form.component.html:4`
+**Issue:** The class 'gap-l' is used, but it is unclear if it maps to the design token '--gap-l'.
+**Suggestion:** Verify that 'gap-l' corresponds to the design token '--gap-l' and update if necessary.
+
+### design-token — Supernova-guidelines
+**File:** `ui/src/app/order-forms/place-form/place-form.component.html:4`
+**Issue:** The class 'all-height' is used, but it does not appear to correspond to any design token.
+**Suggestion:** Ensure that 'all-height' is defined in the design system or replace it with a valid design token.
+
+### accessibility — WCAG 2.1 2.5.1
+**File:** `ui/src/app/order-forms/place-form/place-form.component.html:5`
+**Issue:** The 'ag-grid-angular' component uses 'tooltipShowDelay' set to 0, which may cause accessibility issues for users with motor impairments.
+**Suggestion:** Consider increasing the 'tooltipShowDelay' to allow users sufficient time to interact with the grid.
+
+### accessibility — WCAG 2.1 1.3.1
+**File:** `ui/src/app/order-forms/place-form/place-form.component.html:5`
+**Issue:** The 'ag-grid-angular' component uses 'suppressColumnVirtualisation', which may impact screen reader users by making it difficult to navigate through the grid.
+**Suggestion:** Ensure that suppressing column virtualization does not negatively impact screen reader users. Test with assistive technologies.
+
+### accessibility — WCAG 2.1 2.1.1
+**File:** `ui/src/app/order-forms/place-form/place-form.component.html:5`
+**Issue:** The 'ag-grid-angular' component does not specify keyboard navigation support.
+**Suggestion:** Ensure that the grid is fully navigable using a keyboard and complies with WCAG 2.1 2.1.1.
+
+### accessibility — WCAG 2.1 1.3.1
+**File:** `ui/src/app/order-forms/place-form/place-form.component.html:3`
+**Issue:** The 'span' element with slot='label' does not have a role or ARIA attributes to indicate its purpose.
+**Suggestion:** Add a role or ARIA attributes to ensure the label is accessible to assistive technologies.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/place-form/repo/repo-place-form.component.html:2`
+**Issue:** The form element is missing a descriptive label or accessible name.
+**Suggestion:** Add an aria-label, aria-labelledby, or a visible label to describe the purpose of the form.
+
+### accessibility — WCAG 2.1 AA 1.3.5
+**File:** `ui/src/app/order-forms/place-form/repo/repo-place-form.component.html:2`
+**Issue:** The form element has autocomplete set to 'off', which may hinder accessibility for users relying on autofill.
+**Suggestion:** Consider using 'autocomplete' with appropriate values for input fields instead of disabling it.
+
+### accessibility — WCAG 2.1 AA 2.4.7
+**File:** `ui/src/app/order-forms/place-form/repo/repo-place-form.component.html:4`
+**Issue:** The div element with class 'order-form-fields' has 'overflow-auto', which may cause content to be hidden from screen readers.
+**Suggestion:** Ensure that all content within the scrollable region is accessible via keyboard and screen readers.
+
+### component-usage — Supernova Design System Compliance
+**File:** `ui/src/app/order-forms/regulatory/regulatory.component.html:3`
+**Issue:** The 'gap-xl', 'gap-m', 'padding-tb-m', and 'padding-lr-l' classes are used but their corresponding design tokens are not explicitly referenced.
+**Suggestion:** Ensure that these spacing classes map to design tokens like --gap-xl, --gap-m, --margin-m, etc., for consistency with the design system.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/regulatory/regulatory.component.html:7`
+**Issue:** The checkbox inputs lack associated labels for accessibility.
+**Suggestion:** Ensure that each checkbox input has a properly associated label using 'for' and 'id' attributes or ARIA attributes.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/regulatory/regulatory.component.html:7`
+**Issue:** The 'data-testid' attribute is used for testing but does not contribute to accessibility.
+**Suggestion:** Consider adding 'aria-label' or 'aria-labelledby' attributes to improve screen reader support.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/regulatory/regulatory.component.html:15`
+**Issue:** The 'sc-divider inverted' element is used for visual separation but lacks semantic meaning.
+**Suggestion:** Consider using semantic HTML elements like <hr> for dividers and ensure they are styled appropriately.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/regulatory/regulatory.component.html:20`
+**Issue:** The 'grid-container' div lacks ARIA roles or semantic structure for accessibility.
+**Suggestion:** Add appropriate ARIA roles or use semantic HTML elements like <ul> and <li> for better accessibility.
+
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/regulatory/regulatory.component.html:36`
+**Issue:** The 'textboxes-container' div groups form fields but lacks ARIA roles or landmarks.
+**Suggestion:** Consider adding a role='group' or a fieldset with a legend to provide better context for assistive technologies.
+
+### component-usage
+**File:** `ui/src/app/order-forms/repo-capture-form/repo-capture-form.component.html:1`
+**Issue:** The custom component `<om-sc-modal>` does not appear to use design tokens for spacing, colors, or typography.
+**Suggestion:** Ensure that `<om-sc-modal>` adheres to the design system by using appropriate design tokens for spacing, colors, and typography.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/repo-capture-form/repo-capture-form.component.html`
+**Issue:** The `Cancel` button does not have a clear accessible name.
+**Suggestion:** Ensure the `Cancel` button has a clear accessible name by using `aria-label` or `aria-labelledby` if the `i18n` attribute does not provide sufficient context.
+
+### design-token
+**File:** `ui/src/app/order-forms/repo-capture-form/repo-capture-form.component.html`
+**Issue:** The class `position-relative` is used, but it is unclear if it adheres to the design system.
+**Suggestion:** Replace `position-relative` with a design token or ensure it is defined in the design system.
+
+### design-token
+**File:** `ui/src/app/order-forms/repo-capture-form/repo-capture-form.component.html`
+**Issue:** The class `overflow-hidden` is used, but it is unclear if it adheres to the design system.
+**Suggestion:** Replace `overflow-hidden` with a design token or ensure it is defined in the design system.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/shared/components/accordion-header/accordion-header.component.html:1`
+**Issue:** The `<om-sc-icon>` component does not have an accessible name or description.
+**Suggestion:** Add an `aria-label` or `aria-labelledby` attribute to the `<om-sc-icon>` component to provide an accessible name.
+
+### design-token
+**File:** `ui/src/app/order-forms/shared/components/broker-option/broker-option.component.html:1`
+**Issue:** The class `align-items-center` is used, but it is unclear if it adheres to the design system.
+**Suggestion:** Replace `align-items-center` with a design token or ensure it is defined in the design system.
+
+### design-token
+**File:** `ui/src/app/order-forms/shared/components/broker-option/broker-option.component.html:1`
+**Issue:** The class `display-flex` is used, but it is unclear if it adheres to the design system.
+**Suggestion:** Replace `display-flex` with a design token or ensure it is defined in the design system.
+
+### accessibility — WCAG 2.1 AA 4.1.2
+**File:** `ui/src/app/order-forms/shared/components/broker-option/broker-option.component.html`
+**Issue:** The `<om-sc-icon>` component with class `phone` does not have an accessible name or description.
+**Suggestion:** Add an `aria-label` or `aria-labelledby` attribute to the `<om-sc-icon>` component to provide an accessible name.
+
+### design-token — N/A
+**File:** `ui/src/app/order-forms/shared/components/errors-grid/errors-grid.component.html:8`
+**Issue:** The class 'all-height padding-bottom-xl' uses custom spacing instead of design tokens.
+**Suggestion:** Replace 'padding-bottom-xl' with '--gap-xl' or an equivalent design token.
+
+### spacing — N/A
+**File:** `ui/src/app/order-forms/shared/components/grid-error-tooltip/grid-error-tooltip.component.html:7`
+**Issue:** The class 'margin-left-s' uses custom spacing instead of design tokens.
+**Suggestion:** Replace 'margin-left-s' with '--margin-s' or an equivalent design token.
+
+### accessibility — WCAG 1.3.1
+**File:** `ui/src/app/order-forms/shared/components/grid-error-tooltip/grid-error-tooltip.component.html:11`
+**Issue:** The use of '&#8226;' for bullet points may not be accessible for screen readers.
+**Suggestion:** Use semantic HTML lists (<ul> and <li>) for better accessibility.
+
+### design-token — N/A
+**File:** `ui/src/app/order-forms/shared/instrument-agnostic-commission-detail-form/instrument-agnostic-commission-detail-form.html:6`
+**Issue:** The class 'gap-m' uses custom spacing instead of design tokens.
+**Suggestion:** Replace 'gap-m' with '--gap-m' or an equivalent design token.
+
+### design-token — N/A
+**File:** `ui/src/app/order-forms/shared/instrument-agnostic-mandatory-comments/instrument-agnostic-mandatory-comments.component.html:3`
+**Issue:** The class 'gap-xl' uses custom spacing instead of design tokens.
+**Suggestion:** Replace 'gap-xl' with '--gap-xl' or an equivalent design token.
+
+### component-usage
+**File:** `ui/src/app/order-forms/shared/instrument-agnostic-portfolio-breakdown-form/instrument-agnostic-portfolio-breakdown-form.component.html:1`
+**Issue:** The 'om-sc-accordion' component uses the '[alternative]' input, but it is unclear if this adheres to the design system. Ensure this input is documented and compliant.
+**Suggestion:** Verify the '[alternative]' input usage in the design system documentation or consult the design team.
+
+### accessibility — WCAG 1.1.1
+**File:** `ui/src/app/order-forms/shared/instrument-agnostic-portfolio-breakdown-form/instrument-agnostic-portfolio-breakdown-form.component.html:5`
+**Issue:** Icons used for error and warning states do not have accessible labels or ARIA attributes.
+**Suggestion:** Add 'aria-label' or 'aria-hidden' attributes to the icons to ensure accessibility.
+
+### accessibility — WCAG 1.3.1
+**File:** `ui/src/app/order-forms/shared/instrument-agnostic-portfolio-breakdown-form/instrument-agnostic-portfolio-breakdown-form.component.html:39`
+**Issue:** The 'om-sc-checkbox-input' component does not have an accessible label or 'aria-labelledby' attribute.
+**Suggestion:** Ensure the checkbox has an accessible label or 'aria-labelledby' attribute.
+
+### accessibility — WCAG 4.1.2
+**File:** `ui/src/app/order-forms/shared/instrument-agnostic-portfolio-breakdown-form/instrument-agnostic-portfolio-breakdown-form.component.html:45`
+**Issue:** The 'ag-grid-angular' component does not have sufficient information about its accessibility support.
+**Suggestion:** Ensure the grid is accessible by providing ARIA roles, properties, and states as necessary.
+
+## ℹ️ Infos (2298)
 
 ### spacing
 **File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/create-block/create-block.component.scss:2`
@@ -38738,82 +40369,252 @@ if (l) {
         var e = ie.
 ```
 
-### component-usage
-**File:** `ui/src/app/action-center/change-request/change-request-grid/change-request-grid.component.html:2`
-**Issue:** The component `<om-acr-filtered-count-view>` is used but its compliance with the design system is not verifiable from the provided code.
-**Suggestion:** Ensure that `<om-acr-filtered-count-view>` adheres to the design system guidelines.
+### general — Angular-best-practices
+**File:** `ui/src/app/action-center/action-center.component.html:54`
+**Issue:** The use of '@if' syntax is not standard Angular syntax.
+**Suggestion:** Consider using Angular's *ngIf directive for conditional rendering.
+
+### design-token
+**File:** `ui/src/app/action-center/change-request/change-request-grid/reject-modal/reject-modal.component.html:4`
+**Issue:** The class `margin-top-s` is used for spacing. Ensure it maps to a design token like `--gap-s`.
+**Suggestion:** Verify that `margin-top-s` is defined in the design system tokens.
 
 ### component-usage
-**File:** `ui/src/app/action-center/change-request/change-request-grid/change-request-grid.component.html:3`
-**Issue:** The component `<ag-grid-angular>` is used with custom properties like `omMenuItems` and `omCopyMenuItem`. Ensure these properties are compliant with the design system.
-**Suggestion:** Verify that `omMenuItems` and `omCopyMenuItem` are implemented according to the design system.
+**File:** `ui/src/app/action-center/change-request/change-request.component.html:2`
+**Issue:** The `om-sc-tab-strip` component is used with dynamic tabs. Ensure the tabs are accessible and follow the design system's tab guidelines.
+**Suggestion:** Verify that the `tabs` object includes accessible properties like `aria-label` or `aria-labelledby` for each tab.
 
-### spacing — Supernova Guidelines
+### component-usage
+**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregate-into-cell-renderer/aggregate-into-cell-renderer.component.html:2`
+**Issue:** The 'om-sc-button' component is used with a 'compact' class. Ensure that this class aligns with the design system's button size tokens.
+**Suggestion:** Verify if the 'compact' class is a valid design system modifier or replace it with a design token like '--components-minHeight' or '--components-minWidth'.
+
+### design-token — Supernova guidelines
+**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregation-opportunities.component.html:3`
+**Issue:** The class 'flex-main-container all-width' is used, but it is unclear if these styles are derived from design tokens.
+**Suggestion:** Verify that the styles for 'flex-main-container' and 'all-width' are defined using design tokens to ensure design system compliance.
+
+### accessibility — WCAG 2.1 AA 2.5.3
+**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/aggregation-opportunities.component.html:3`
+**Issue:** The tooltip delay is set to 0, which may cause tooltips to appear too quickly and potentially interfere with user interaction.
+**Suggestion:** Consider increasing the tooltip delay to a value that provides a better user experience, such as 500ms.
+
+### text-style
+**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/overlay-template/overlay-template.component.html:2`
+**Issue:** The 'typography-paragraph' class is used, but it is unclear if it adheres to the design system's text styles.
+**Suggestion:** Verify that 'typography-paragraph' aligns with the design system's text style tokens.
+
+### spacing
 **File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/overlay-template/overlay-template.component.html:1`
-**Issue:** The class `margin-top-xl` and `padding-top-xl` are used redundantly on the same element.
-**Suggestion:** Consider combining or simplifying the spacing classes to avoid redundancy and improve maintainability.
+**Issue:** The 'margin-top-xl' and 'padding-top-xl' classes are used. Ensure these spacing tokens are defined in the design system.
+**Suggestion:** Verify that 'margin-top-xl' and 'padding-top-xl' are valid design system tokens.
 
-### text-style — Supernova Guidelines
-**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/work-into-menu-renderer/work-into-menu-renderer.component.html:6`
-**Issue:** The `<br />` tag is used for layout purposes, which is not semantically correct.
-**Suggestion:** Use CSS for spacing instead of `<br />` tags to separate content.
+### spacing
+**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/suggested-group-block/suggested-group-block.component.html:2`
+**Issue:** The 'margin-inline-m' and 'padding-lr-m' classes are used. Ensure these spacing tokens are defined in the design system.
+**Suggestion:** Verify that 'margin-inline-m' and 'padding-lr-m' are valid design system tokens.
 
-### spacing — Supernova Guidelines
-**File:** `ui/src/app/action-center/shaping-opportunities/shaping-opportunities.component.html:5`
-**Issue:** The class `all-height all-width` is used redundantly on the same element.
-**Suggestion:** Consider combining or simplifying the spacing classes to avoid redundancy and improve maintainability.
+### spacing
+**File:** `ui/src/app/action-center/shaping-opportunities/aggregation-opportunities/working-orders-link/working-orders-link.component.html:2`
+**Issue:** The 'padding-bottom-xs' class is used. Ensure this spacing token is defined in the design system.
+**Suggestion:** Verify that 'padding-bottom-xs' is a valid design system token.
+
+### general — WCAG 2.1 AA 2.4.3
+**File:** `ui/src/app/action-center/shaping-opportunities/shaping-opportunities.component.html:2`
+**Issue:** The 'om-sc-tab-strip' component is used. Ensure it adheres to the design system's tab component guidelines and is accessible.
+**Suggestion:** Verify that 'om-sc-tab-strip' follows the design system and includes appropriate ARIA roles and keyboard navigation.
+
+### component-usage — WCAG 2.1 AA 2.2.1
+**File:** `ui/src/app/audit/audit-detail-cell-renderer/audit-detail-cell-renderer.component.html:2`
+**Issue:** The 'tooltipShowDelay' is set to 0, which may cause tooltips to appear too quickly and potentially overwhelm users.
+**Suggestion:** Consider increasing the 'tooltipShowDelay' value to provide a better user experience, especially for users with motor impairments.
+
+### spacing
+**File:** `ui/src/app/audit/audit.component.html:3`
+**Issue:** The class 'margin-right-m' is used, but it is unclear if it maps to a design token.
+**Suggestion:** Verify that 'margin-right-m' corresponds to a design token like --margin-m.
+
+### spacing
+**File:** `ui/src/app/audit/audit.component.html:3`
+**Issue:** The class 'margin-left-auto' is used, but it is unclear if it maps to a design token.
+**Suggestion:** Verify that 'margin-left-auto' corresponds to a design token or is necessary for layout.
+
+### spacing
+**File:** `ui/src/app/audit/audit.component.html:10`
+**Issue:** The class 'gap-l' is used, but it is unclear if it maps to a design token.
+**Suggestion:** Verify that 'gap-l' corresponds to a design token like --gap-l.
+
+### color
+**File:** `ui/src/app/audit/audit.component.html`
+**Issue:** No explicit color tokens are used in the file.
+**Suggestion:** Ensure that all colors used in the components are mapped to design tokens.
+
+### design-token — Supernova guidelines
+**File:** `ui/src/app/core/components/confirm-dialog/confirm.component.html:3`
+**Issue:** The `typography-paragraph` class is used, but it's unclear if it maps to a design token.
+**Suggestion:** Ensure `typography-paragraph` is mapped to a design token for consistent typography.
+
+### design-token — Supernova guidelines
+**File:** `ui/src/app/main-blotter/cancellable-repo-tooltip-content/cancellable-repo-tooltip-content.component.html:5`
+**Issue:** The `typography-dataGrid` class is used, but it's unclear if it maps to a design token.
+**Suggestion:** Ensure `typography-dataGrid` is mapped to a design token for consistent typography.
+
+### design-token — Supernova guidelines
+**File:** `ui/src/app/main-blotter/cell-renderer-error-icon/cell-renderer-error-icon.component.html:2`
+**Issue:** The `text-negative` class is used, but it's unclear if it maps to a design token.
+**Suggestion:** Ensure `text-negative` is mapped to a design token for consistent color usage.
+
+### design-token — Supernova guidelines
+**File:** `ui/src/app/main-blotter/cell-renderer-shaping/cell-renderer-shaping.component.html:2`
+**Issue:** The `text-info` class is used, but it's unclear if it maps to a design token.
+**Suggestion:** Ensure `text-info` is mapped to a design token for consistent color usage.
+
+### design-token — Supernova guidelines
+**File:** `ui/src/app/main-blotter/cell-renderer-shaping/cell-renderer-shaping.component.html:2`
+**Issue:** The `cursor-pointer` class is used, but it's unclear if it maps to a design token.
+**Suggestion:** Ensure `cursor-pointer` is mapped to a design token for consistent cursor styling.
+
+### accessibility — WCAG 2.1 AA 2.1.1
+**File:** `ui/src/app/main-blotter/main-blotter.component.html:36`
+**Issue:** The 'tooltipShowDelay' attribute is set to 500ms. Ensure this delay is appropriate for users with motor impairments.
+**Suggestion:** Consider testing the tooltip delay with users to ensure it provides sufficient time for interaction.
+
+### design-token — Supernova Design Token Usage
+**File:** `ui/src/app/main-blotter/tabs/rename-dialog/rename.component.html:3`
+**Issue:** The 'margin-top-s' class is used, but it is unclear if it maps to a design token.
+**Suggestion:** Ensure 'margin-top-s' is mapped to a design token like '--margin-s'.
+
+### design-token — Supernova Design Token Usage
+**File:** `ui/src/app/main-blotter/tabs/tab-settings-dialog/tab-settings.component.html:5`
+**Issue:** The 'gap-m' and 'margin-tb-m' classes are used, but it is unclear if they map to design tokens.
+**Suggestion:** Ensure 'gap-m' and 'margin-tb-m' are mapped to design tokens like '--gap-m' and '--margin-m'.
+
+### design-token — Supernova Design Token Usage
+**File:** `ui/src/app/main-blotter/tabs/tab-settings-dialog/tab-settings.component.html:11`
+**Issue:** The 'gap-l' class is used, but it is unclear if it maps to a design token.
+**Suggestion:** Ensure 'gap-l' is mapped to a design token like '--gap-l'.
+
+### design-token — Supernova Design Token Usage
+**File:** `ui/src/app/main-blotter/tabs/tabs.component.html:2`
+**Issue:** The 'all-height' and 'align-items-center' classes are used, but it is unclear if they map to design tokens.
+**Suggestion:** Ensure 'all-height' and 'align-items-center' are mapped to design tokens.
+
+### design-token — Supernova Design System Compliance
+**File:** `ui/src/app/order-forms/allocate-form/equity/equity-allocation-form.component.html`
+**Issue:** Custom classes like 'position-relative', 'overflow-hidden', and 'display-flex' are used instead of design system tokens.
+**Suggestion:** Replace custom classes with equivalent design system tokens or components to ensure consistency.
+
+### design-token — Supernova Design System Compliance
+**File:** `ui/src/app/order-forms/allocate-form/equity/equity-allocation-form.component.html`
+**Issue:** Custom class 'td-container' is used, which may not align with design system spacing tokens.
+**Suggestion:** Verify and replace 'td-container' with appropriate design system spacing tokens if available.
+
+### design-token — Supernova guidelines
+**File:** `ui/src/app/order-forms/allocate-form/fx/fx-allocation-form.component.html:7`
+**Issue:** The class 'position-relative' is used, but it is unclear if it adheres to the design system's spacing tokens.
+**Suggestion:** Ensure that 'position-relative' aligns with the design system's spacing tokens or replace it with an appropriate token.
+
+### design-token — Supernova guidelines
+**File:** `ui/src/app/order-forms/allocate-form/fx/fx-allocation-form.component.html:7`
+**Issue:** The class 'overflow-hidden' is used, but it is unclear if it adheres to the design system's overflow handling guidelines.
+**Suggestion:** Verify that 'overflow-hidden' is consistent with the design system's guidelines or replace it with an appropriate token.
+
+### design-token — Supernova guidelines
+**File:** `ui/src/app/order-forms/allocate-form/fx/fx-allocation-form.component.html:7`
+**Issue:** The class 'display-flex' is used, but it is unclear if it adheres to the design system's layout tokens.
+**Suggestion:** Ensure that 'display-flex' aligns with the design system's layout tokens or replace it with an appropriate token.
+
+### component-usage — Supernova guidelines
+**File:** `ui/src/app/order-forms/allocate-form/repo/repo-allocation-form.component.html:12`
+**Issue:** The class 'position-relative overflow-hidden display-flex all-width' is applied directly. Consider using design system tokens or utility classes if available.
+**Suggestion:** Replace custom classes with design system tokens or utility classes to ensure consistency.
 
 ### component-usage
-**File:** `ui/src/app/audit/audit-detail-cell-renderer/audit-detail-cell-renderer.component.html:2`
-**Issue:** The 'ag-grid-angular' component uses 'columnMenu' set to 'legacy'.
-**Suggestion:** Verify if the 'legacy' column menu meets the design system and accessibility requirements. Consider using a modern alternative if available.
+**File:** `ui/src/app/order-forms/allocate-form/shared/comments/comments.component.html:2`
+**Issue:** The 'om-sc-badge' component is used with the 'variant="important"' property, but the design system does not specify if 'important' is a valid variant.
+**Suggestion:** Confirm if 'important' is a valid variant for 'om-sc-badge' in the design system and update if necessary.
 
-### text-style
-**File:** `ui/src/app/audit/audit-modal-side-panel/audit-modal-side-panel.component.html:5`
-**Issue:** The class 'typography-paragraph text-muted' is used for text styling.
-**Suggestion:** Verify that 'typography-paragraph' and 'text-muted' are mapped to design system text styles and color tokens.
-
-### text-style
-**File:** `ui/src/app/audit/audit-modal-side-panel/audit-modal-side-panel.component.html:6`
-**Issue:** The class 'typography-paragraph text-default' is used for text styling.
-**Suggestion:** Verify that 'typography-paragraph' and 'text-default' are mapped to design system text styles and color tokens.
-
-### text-style
-**File:** `ui/src/app/audit/audit-modal-side-panel/audit-modal-side-panel.component.html:15`
-**Issue:** The class 'typography-dataGrid text-muted' is used for text styling.
-**Suggestion:** Verify that 'typography-dataGrid' and 'text-muted' are mapped to design system text styles and color tokens.
-
-### text-style
-**File:** `ui/src/app/audit/audit-modal-side-panel/audit-modal-side-panel.component.html:17`
-**Issue:** The class 'typography-dataGrid text-default' is used for text styling.
-**Suggestion:** Verify that 'typography-dataGrid' and 'text-default' are mapped to design system text styles and color tokens.
-
-### spacing
-**File:** `ui/src/app/audit/audit.component.html:3`
-**Issue:** The class 'margin-right-m' is used but it's unclear if it maps to a design token.
-**Suggestion:** Verify that 'margin-right-m' maps to a design token like --margin-m or replace it with a valid token.
-
-### spacing
-**File:** `ui/src/app/audit/audit.component.html:3`
-**Issue:** The class 'margin-left-auto' is used but it's unclear if it maps to a design token.
-**Suggestion:** Verify that 'margin-left-auto' maps to a design token or replace it with a valid token.
-
-### spacing
-**File:** `ui/src/app/audit/audit.component.html:9`
-**Issue:** The class 'gap-l' is used but it's unclear if it maps to a design token.
-**Suggestion:** Verify that 'gap-l' maps to a design token like --gap-l or replace it with a valid token.
+### accessibility — WCAG 2.1 AA 1.3.1
+**File:** `ui/src/app/order-forms/amend-allocations-form/amend-allocations-form-placement-information/amend-allocations-form-placement-information.component.html:39`
+**Issue:** The 'om-sc-toggleswitch' component does not have an accessible name or description for screen readers.
+**Suggestion:** Ensure the 'label' property is correctly associated with the toggle switch and is accessible to screen readers.
 
 ### design-token — Supernova guidelines
-**File:** `ui/src/app/core/components/confirm-dialog/confirm.component.html:4`
-**Issue:** The button spacing and typography do not explicitly use design tokens.
-**Suggestion:** Ensure the button styles (e.g., spacing, typography) are aligned with design tokens.
+**File:** `ui/src/app/order-forms/change-desk-form/change-desk-form.component.html:14`
+**Issue:** The class 'padding-tb-l' is used, but it is unclear if it maps to a design token.
+**Suggestion:** Verify that 'padding-tb-l' corresponds to a design token from the design system.
 
 ### design-token — Supernova guidelines
-**File:** `ui/src/app/core/components/loading-spinner/loading-spinner.component.html:1`
-**Issue:** The spinner size and color do not explicitly use design tokens.
-**Suggestion:** Ensure the spinner size and color are aligned with design tokens.
+**File:** `ui/src/app/order-forms/change-desk-form/change-desk-form.component.html:20`
+**Issue:** The class 'display-flex align-items-center gap-m' is used, but it is unclear if it maps to design tokens.
+**Suggestion:** Ensure that 'display-flex', 'align-items-center', and 'gap-m' are defined as design tokens in the design system.
+
+### component-usage — Supernova guidelines
+**File:** `ui/src/app/order-forms/fx-capture-form/fx-capture-form.component.html:6`
+**Issue:** The <om-orders-grid> component is used with the [showErrors] input. Ensure it is styled and behaves according to the design system.
+**Suggestion:** Verify that <om-orders-grid> aligns with the design system's grid component specifications.
+
+### component-usage — Supernova guidelines
+**File:** `ui/src/app/order-forms/fx-capture-form/fx-capture-form.component.html:12`
+**Issue:** The <om-fx-swap-trade-details> component is conditionally rendered. Ensure it adheres to the design system's component guidelines.
+**Suggestion:** Verify that <om-fx-swap-trade-details> follows the design system's specifications for trade details components.
+
+### component-usage — Supernova guidelines
+**File:** `ui/src/app/order-forms/fx-capture-form/fx-capture-form.component.html:15`
+**Issue:** The <om-fx-trade-details> component is conditionally rendered. Ensure it adheres to the design system's component guidelines.
+**Suggestion:** Verify that <om-fx-trade-details> follows the design system's specifications for trade details components.
+
+### component-usage
+**File:** `ui/src/app/order-forms/place-form/fx/fx-place-form.component.html:3`
+**Issue:** The component 'om-instrument-agnostic-trade-details-form' is used but its compliance with the design system is not verified.
+**Suggestion:** Ensure that 'om-instrument-agnostic-trade-details-form' adheres to the design system guidelines.
+
+### component-usage
+**File:** `ui/src/app/order-forms/place-form/fx/fx-place-form.component.html:15`
+**Issue:** The component 'om-place-form-placement-information' is used but its compliance with the design system is not verified.
+**Suggestion:** Ensure that 'om-place-form-placement-information' adheres to the design system guidelines.
+
+### component-usage
+**File:** `ui/src/app/order-forms/place-form/fx/fx-place-form.component.html:17`
+**Issue:** The component 'om-place-form-placement-time' is used but its compliance with the design system is not verified.
+**Suggestion:** Ensure that 'om-place-form-placement-time' adheres to the design system guidelines.
+
+### component-usage
+**File:** `ui/src/app/order-forms/place-form/fx/fx-place-form.component.html:19`
+**Issue:** The component 'om-instrument-agnostic-portfolio-breakdown-form' is used but its compliance with the design system is not verified.
+**Suggestion:** Ensure that 'om-instrument-agnostic-portfolio-breakdown-form' adheres to the design system guidelines.
+
+### accessibility — WCAG 2.1 4.1.3
+**File:** `ui/src/app/order-forms/place-form/place-form.component.html:5`
+**Issue:** The 'ag-grid-angular' component uses 'omGridErrorCol', but it is unclear if error states are communicated to assistive technologies.
+**Suggestion:** Verify that error states are announced to screen readers using ARIA roles or properties.
 
 ### design-token — Supernova guidelines
-**File:** `ui/src/app/main-blotter/cancellable-repo-tooltip-content/cancellable-repo-tooltip-content.component.html:1`
-**Issue:** The typography styles for the tooltip content do not explicitly use design tokens.
-**Suggestion:** Ensure the typography styles (e.g., font size, weight) are aligned with design tokens.
+**File:** `ui/src/app/order-forms/place-form/repo/repo-place-form.component.html:2`
+**Issue:** The class 'position-relative' does not appear to use a design token for positioning.
+**Suggestion:** Replace 'position-relative' with a design token-based class if available in the design system.
+
+### design-token — Supernova guidelines
+**File:** `ui/src/app/order-forms/place-form/repo/repo-place-form.component.html:2`
+**Issue:** The class 'overflow-hidden' does not appear to use a design token for overflow behavior.
+**Suggestion:** Replace 'overflow-hidden' with a design token-based class if available in the design system.
+
+### design-token — Supernova guidelines
+**File:** `ui/src/app/order-forms/place-form/repo/repo-place-form.component.html:2`
+**Issue:** The class 'display-flex' does not appear to use a design token for display properties.
+**Suggestion:** Replace 'display-flex' with a design token-based class if available in the design system.
+
+### design-token — Supernova guidelines
+**File:** `ui/src/app/order-forms/place-form/repo/repo-place-form.component.html:2`
+**Issue:** The class 'all-width' does not appear to use a design token for width.
+**Suggestion:** Replace 'all-width' with a design token-based class if available in the design system.
+
+### component-usage — Supernova Design System Compliance
+**File:** `ui/src/app/order-forms/regulatory/regulatory.component.html:6`
+**Issue:** The 'typography-body' class is used for text styling.
+**Suggestion:** Verify that 'typography-body' aligns with the design system's text style tokens for body text.
+
+### component-usage — Supernova Design System Compliance
+**File:** `ui/src/app/order-forms/regulatory/regulatory.component.html:37`
+**Issue:** The 'om-sc-text-field' component is used but its compliance with the design system is not verified.
+**Suggestion:** Ensure that 'om-sc-text-field' adheres to the design system's guidelines for text fields, including spacing, typography, and interaction states.

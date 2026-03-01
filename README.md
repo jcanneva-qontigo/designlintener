@@ -59,6 +59,9 @@ npx ts-node src/cli.ts review \
   --repo ./path/to/local/project \
   --provider local \
   --output markdown
+
+# Open report in local web viewer
+npx ts-node src/cli.ts view --file design-review-report.md
 ```
 
 After build:
@@ -66,6 +69,7 @@ After build:
 ```bash
 npm run build
 node dist/cli.js review --config my-config.yaml
+node dist/cli.js view --file design-review-report.md
 ```
 
 ## Architecture

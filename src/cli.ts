@@ -2,9 +2,14 @@
 
 import { Command } from 'commander';
 import * as dotenv from 'dotenv';
+import * as fs from 'fs';
+import * as path from 'path';
+import { exec } from 'node:child_process';
 import { DesignReviewAgent } from './index';
 import { loadConfig } from './config';
+import { ReportGenerator } from './report';
 import { AgentConfig } from './types';
+import type { ViewerPayload } from './web/viewer';
 
 dotenv.config();
 
@@ -85,6 +90,87 @@ program
   });
 
 program
+  .command('view')
+  .description('Open a local web page to view a report file or generate and view one in-memory')
+  .option('-f, --file <path>', 'Report file path')
+  .option('-c, --config <path>', 'Path to config file (used when generating report for viewer)')
+  .option('-r, --repo <url>', 'Target repository URL or local path (used when generating report for viewer)')
+  .option('-b, --branch <branch>', 'Branch to review', 'main')
+  .option('--provider <provider>', 'Repository provider: github | azure-devops | local')
+  .option('-d, --design-system <url>', 'Design system repo URL or local path')
+  .option('-s, --storybook <url>', 'Storybook instance URL')
+  .option('-g, --guidelines <path>', 'Supernova guidelines file path')
+  .option('-a, --a11y-level <level>', 'WCAG level: A | AA | AAA', 'AA')
+  .option('-m, --model <model>', 'AI model to use', 'gpt-4o')
+  .option('--no-ai', 'Skip AI-powered analysis')
+  .option('--import-md <path>', 'Use Import button to load a pre-generated report file (POC mode)')
+  .option('-p, --port <port>', 'Port for local web viewer', '4173')
+  .action(async (opts) => {
+    const chalk = await getChalk();
+    const { startReportViewer, startReportViewerWithImportAction } = await import('./web/viewer');
+
+    const port = Number(opts.port);
+    if (!Number.isFinite(port) || port < 1 || port > 65535) {
+      console.error(chalk.red(`Invalid port: ${opts.port}`));
+      process.exit(1);
+    }
+
+    let viewer;
+    if (opts.file && fs.existsSync(opts.file)) {
+      viewer = await startReportViewer(opts.file, port);
+      console.log(chalk.gray(`Viewing file: ${opts.file}`));
+    } else {
+      const baseConfig = loadConfig(opts.config);
+      const config = mergeCliOptions(baseConfig, opts);
+
+      if (!config.targetRepo.url) {
+        console.error(chalk.red('Error: Target repository URL is required. Use --repo <url> or provide a config file.'));
+        process.exit(1);
+      }
+
+      viewer = await startReportViewerWithImportAction(async () => {
+        if (opts.importMd) {
+          return createViewerPayloadFromFile(opts.importMd);
+        }
+
+        const agent = new DesignReviewAgent(config);
+        const report = await agent.run();
+        const reportGenerator = new ReportGenerator();
+        const markdownContent = await reportGenerator.generate(report, 'markdown');
+
+        return {
+          format: 'markdown',
+          content: markdownContent,
+          fileName: 'in-memory-report.md',
+          filePath: '<in-memory>',
+        };
+      }, port);
+      if (opts.importMd) {
+        console.log(chalk.gray(`Viewer is ready. Click "Import Repository" to load ${opts.importMd}.`));
+      } else {
+        console.log(chalk.gray('Viewer is ready. Click "Import Repository" in the browser to generate the report.'));
+      }
+    }
+
+    console.log(chalk.green(`Report viewer running at ${viewer.url}`));
+    const opened = await openUrlInBrowser(viewer.url);
+    if (opened) {
+      console.log(chalk.gray('Opened in your default browser.'));
+    } else {
+      console.log(chalk.gray(`Open this URL manually: ${viewer.url}`));
+    }
+    console.log(chalk.gray('Press Ctrl+C to stop.'));
+
+    const stop = async () => {
+      await viewer.close();
+      process.exit(0);
+    };
+
+    process.on('SIGINT', stop);
+    process.on('SIGTERM', stop);
+  });
+
+program
   .command('init')
   .description('Create a sample configuration file')
   .option('-f, --format <format>', 'Config format: json | yaml', 'yaml')
@@ -138,6 +224,49 @@ function mergeCliOptions(config: AgentConfig, opts: any): AgentConfig {
   }
 
   return config;
+}
+
+function openUrlInBrowser(url: string): Promise<boolean> {
+  const escapedUrl = String(url).replace(/"/g, '\\"');
+  let command = '';
+
+  if (process.platform === 'win32') {
+    command = `start "" "${escapedUrl}"`;
+  } else if (process.platform === 'darwin') {
+    command = `open "${escapedUrl}"`;
+  } else {
+    command = `xdg-open "${escapedUrl}"`;
+  }
+
+  return new Promise((resolve) => {
+    exec(command, (error) => {
+      resolve(!error);
+    });
+  });
+}
+
+function createViewerPayloadFromFile(filePath: string): ViewerPayload {
+  const resolvedPath = path.resolve(String(filePath));
+  if (!fs.existsSync(resolvedPath)) {
+    throw new Error(`Report file does not exist: ${resolvedPath}`);
+  }
+
+  const fileName = path.basename(resolvedPath);
+  const ext = path.extname(fileName).toLowerCase();
+  let format: ViewerPayload['format'] = 'markdown';
+
+  if (ext === '.json') {
+    format = 'json';
+  } else if (ext === '.html' || ext === '.htm') {
+    format = 'html';
+  }
+
+  return {
+    format,
+    content: fs.readFileSync(resolvedPath, 'utf-8'),
+    fileName,
+    filePath: resolvedPath,
+  };
 }
 
 const SAMPLE_CONFIG = {
