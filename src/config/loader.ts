@@ -70,8 +70,12 @@ function normalizeConfig(raw: Record<string, any>): AgentConfig {
       rules: raw.accessibility?.rules,
     },
     ai: {
+      endpoint: raw.ai?.endpoint,
       apiKey: raw.ai?.apiKey,
-      model: raw.ai?.model || 'gpt-4o',
+      agentName: raw.ai?.agentName || 'Design Review Agent',
+      tenantId: raw.ai?.tenantId,
+      clientId: raw.ai?.clientId,
+      clientSecret: raw.ai?.clientSecret,
     },
     output: {
       format: raw.output?.format || 'markdown',

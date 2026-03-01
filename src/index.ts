@@ -97,13 +97,9 @@ export class DesignReviewAgent {
     allFindings.push(...a11yValidator.validate(repoContext.files));
 
     // ── Step 7: AI-powered deep review ──────────────────────
-    logger.info('═══ Bonus: Running AI-powered deep review…');
+    logger.info('═══ Bonus: Running AI-powered deep review via Copilot Studio…');
     const aiEngine = new AIReviewEngine(this.config.ai);
-    const aiFindings = await aiEngine.review(
-      repoContext.files,
-      designSystem,
-      guidelinesSet,
-    );
+    const aiFindings = await aiEngine.review(repoContext.files, designSystem);
     allFindings.push(...aiFindings);
 
     // ── Build report ────────────────────────────────────────

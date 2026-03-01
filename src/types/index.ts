@@ -7,17 +7,13 @@ export type Severity = 'error' | 'warning' | 'info';
 
 /** Category of review finding */
 export type FindingCategory =
-  | 'component-usage'
-  | 'design-token'
-  | 'text-style'
-  | 'spacing'
-  | 'color'
+  | 'accessibility'
+  | 'design-tokens'
   | 'typography'
   | 'iconography'
+  | 'surfaces'
   | 'layout'
-  | 'supernova-guideline'
-  | 'accessibility'
-  | 'general';
+  | 'colors';
 
 /** A single deviation / finding produced by any validator */
 export interface ReviewFinding {
@@ -219,12 +215,20 @@ export interface AgentConfig {
     rules?: Record<string, boolean>;
   };
 
-  /** AI provider config — uses GitHub Copilot (GitHub Models endpoint) */
+  /** AI provider config — uses Copilot Studio agent via Direct Line API */
   ai: {
-    /** GitHub personal access token (or set GITHUB_TOKEN env var) */
+    /** Copilot Studio token endpoint or Direct Line endpoint URL */
+    endpoint?: string;
+    /** Direct Line secret / API key (or set COPILOT_STUDIO_API_KEY env var) */
     apiKey?: string;
-    /** Model name available on GitHub Models (default: gpt-4o) */
-    model?: string;
+    /** Friendly name for the agent (logging only) */
+    agentName?: string;
+    /** Entra ID (Azure AD) tenant ID for OAuth authentication */
+    tenantId?: string;
+    /** Entra ID application (client) ID */
+    clientId?: string;
+    /** Entra ID client secret */
+    clientSecret?: string;
   };
 
   /** Output config */

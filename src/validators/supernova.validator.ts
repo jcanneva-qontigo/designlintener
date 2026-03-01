@@ -134,7 +134,7 @@ export class SupernovaValidator {
             const line = file.content.slice(0, match.index).split('\n').length;
             findings.push({
               id: uid(),
-              category: 'supernova-guideline',
+              category: 'surfaces',
               severity: 'warning',
               file: file.path,
               line,
@@ -165,7 +165,7 @@ export class SupernovaValidator {
           const line = file.content.slice(0, match.index).split('\n').length;
           findings.push({
             id: uid(),
-            category: 'supernova-guideline',
+            category: 'surfaces',
             severity: 'warning',
             file: file.path,
             line,

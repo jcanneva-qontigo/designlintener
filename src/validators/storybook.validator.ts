@@ -71,7 +71,7 @@ export class StorybookValidator {
           if (usage.name[0] === usage.name[0].toUpperCase() && usage.name.length > 1) {
             findings.push({
               id: uid(),
-              category: 'component-usage',
+              category: 'surfaces',
               severity: 'info',
               file: file.path,
               line: usage.line,

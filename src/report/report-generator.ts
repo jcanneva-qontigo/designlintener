@@ -5,6 +5,7 @@ import {
   ReviewFinding,
   ReviewSummary,
   FindingCategory,
+  Severity,
 } from '../types';
 import { logger } from '../utils/logger';
 
@@ -145,29 +146,79 @@ export class ReportGenerator {
     }
     lines.push('');
 
-    // Group findings by severity
-    const grouped: Record<string, ReviewFinding[]> = {
-      error: findings.filter((f) => f.severity === 'error'),
-      warning: findings.filter((f) => f.severity === 'warning'),
-      info: findings.filter((f) => f.severity === 'info'),
+    // ── Group findings by category → issue message ──────────
+    // Within each category, findings with the same message are
+    // collapsed into one entry listing all affected files.
+    const categoryOrder: FindingCategory[] = [
+      'accessibility', 'design-tokens', 'typography', 'iconography',
+      'surfaces', 'layout', 'colors',
+    ];
+    const categoryIcons: Record<string, string> = {
+      accessibility: '♿', 'design-tokens': '🎨', typography: '🔤',
+      iconography: '🖼️', surfaces: '🧩', layout: '📐', colors: '🎨',
     };
 
-    for (const [sev, items] of Object.entries(grouped)) {
-      if (items.length === 0) continue;
-      const icon = sev === 'error' ? '🔴' : sev === 'warning' ? '🟡' : 'ℹ️';
-      lines.push(`## ${icon} ${sev.charAt(0).toUpperCase() + sev.slice(1)}s (${items.length})`);
+    for (const cat of categoryOrder) {
+      const catFindings = findings.filter((f) => f.category === cat);
+      if (catFindings.length === 0) continue;
+
+      const icon = categoryIcons[cat] || '📋';
+      lines.push(`## ${icon} ${cat.charAt(0).toUpperCase() + cat.slice(1)} (${catFindings.length})`);
       lines.push('');
 
-      for (const f of items) {
-        const location = f.line ? `${f.file}:${f.line}` : f.file;
-        lines.push(`### ${f.category}${f.rule ? ` — ${f.rule}` : ''}`);
-        lines.push(`**File:** \`${location}\``);
-        if (f.component) lines.push(`**Component:** \`${f.component}\``);
-        lines.push(`**Issue:** ${f.message}`);
-        if (f.suggestion) lines.push(`**Suggestion:** ${f.suggestion}`);
-        if (f.snippet) {
+      // Group by normalised issue message
+      const groups = new Map<string, { severity: Severity; message: string; suggestion?: string; rule?: string; files: { path: string; line?: number; snippet?: string; component?: string }[] }>();
+
+      for (const f of catFindings) {
+        // Normalise: strip file-specific paths from the message to group similar issues
+        const normMsg = f.message
+          .replace(/["']?[\w/\\.-]+\.[a-z]{1,5}(:\d+)?["']?/gi, '<file>')
+          .replace(/line\s*\d+/gi, 'line <n>')
+          .trim();
+        const key = `${f.severity}::${normMsg}::${f.rule || ''}`;
+
+        if (!groups.has(key)) {
+          groups.set(key, {
+            severity: f.severity,
+            message: f.message,
+            suggestion: f.suggestion,
+            rule: f.rule,
+            files: [],
+          });
+        }
+        groups.get(key)!.files.push({
+          path: f.file,
+          line: f.line,
+          snippet: f.snippet,
+          component: f.component,
+        });
+      }
+
+      for (const [, group] of groups) {
+        const sevIcon = group.severity === 'error' ? '🔴' : group.severity === 'warning' ? '🟡' : 'ℹ️';
+        lines.push(`### ${sevIcon} ${group.message}${group.rule ? ` (${group.rule})` : ''}`);
+        if (group.suggestion) lines.push(`> 💡 **Suggestion:** ${group.suggestion}`);
+        lines.push('');
+
+        if (group.files.length === 1) {
+          const f = group.files[0];
+          const loc = f.line ? `${f.path}:${f.line}` : f.path;
+          lines.push(`- \`${loc}\`${f.component ? ` (\`${f.component}\`)` : ''}`);
+        } else {
+          lines.push(`**Affected files (${group.files.length}):**`);
+          lines.push('');
+          for (const f of group.files) {
+            const loc = f.line ? `${f.path}:${f.line}` : f.path;
+            lines.push(`- \`${loc}\`${f.component ? ` (\`${f.component}\`)` : ''}`);
+          }
+        }
+
+        // Show at most one snippet as example
+        const exampleSnippet = group.files.find((f) => f.snippet)?.snippet;
+        if (exampleSnippet) {
+          lines.push('');
           lines.push('```');
-          lines.push(f.snippet);
+          lines.push(exampleSnippet);
           lines.push('```');
         }
         lines.push('');

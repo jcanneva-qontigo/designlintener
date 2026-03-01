@@ -45,7 +45,7 @@ export class DesignSystemValidator {
         const displayName = comp.tagName || comp.name;
         findings.push({
           id: uid(),
-          category: 'component-usage',
+          category: 'surfaces',
           severity: 'error',
           file: file.path,
           line,
@@ -78,7 +78,7 @@ export class DesignSystemValidator {
         const line = this.getLineNumber(file.content, match.index);
         findings.push({
           id: uid(),
-          category: 'component-usage',
+          category: 'surfaces',
           severity: 'warning',
           file: file.path,
           line,
@@ -132,7 +132,7 @@ export class DesignSystemValidator {
       const line = this.getLineNumber(file.content, match.index);
       findings.push({
         id: uid(),
-        category: 'color',
+        category: 'colors',
         severity: matchingToken ? 'warning' : 'info',
         file: file.path,
         line,
@@ -161,7 +161,7 @@ export class DesignSystemValidator {
         const line = this.getLineNumber(file.content, match.index);
         findings.push({
           id: uid(),
-          category: 'spacing',
+          category: 'layout',
           severity: 'info',
           file: file.path,
           line,

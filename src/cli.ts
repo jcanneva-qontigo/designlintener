@@ -38,7 +38,8 @@ program
   .option('-s, --storybook <url>', 'Storybook instance URL')
   .option('-g, --guidelines <path>', 'Supernova guidelines file path')
   .option('-a, --a11y-level <level>', 'WCAG level: A | AA | AAA', 'AA')
-  .option('-m, --model <model>', 'AI model to use', 'gpt-4o')
+  .option('--agent-endpoint <url>', 'Copilot Studio agent endpoint URL')
+  .option('--agent-key <key>', 'Copilot Studio Direct Line API key')
   .option('-o, --output <format>', 'Output format: json | markdown | html', 'markdown')
   .option('-f, --file <path>', 'Output file path')
   .option('--no-ai', 'Skip AI-powered analysis')
@@ -129,7 +130,8 @@ function mergeCliOptions(config: AgentConfig, opts: any): AgentConfig {
   if (opts.a11yLevel) {
     config.accessibility.level = opts.a11yLevel.toUpperCase() as 'A' | 'AA' | 'AAA';
   }
-  if (opts.model) config.ai.model = opts.model;
+  if (opts.agentEndpoint) config.ai.endpoint = opts.agentEndpoint;
+  if (opts.agentKey) config.ai.apiKey = opts.agentKey;
   if (opts.output) {
     config.output = { ...config.output, format: opts.output };
   }
@@ -164,7 +166,8 @@ const SAMPLE_CONFIG = {
     level: 'AA',
   },
   ai: {
-    model: 'gpt-4o',
+    agentName: 'Design Review Agent',
+    // endpoint and apiKey are set via env vars COPILOT_STUDIO_ENDPOINT and COPILOT_STUDIO_API_KEY
   },
   output: {
     format: 'markdown',
